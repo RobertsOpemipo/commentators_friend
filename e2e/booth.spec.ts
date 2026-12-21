@@ -15,7 +15,7 @@ test.describe("booth: 2022 World Cup final", () => {
     await expect(cards.first()).toContainText(/26th World Cup appearance/);
 
     await page.keyboard.press("Space"); // pause so cards stay put
-    const firstText = (await cards.first().locator("p").first().textContent())!;
+    const firstText = (await cards.first().getByTestId("fact-text").textContent())!;
     const before = await cards.count();
     await page.keyboard.press("1");
     await expect(page.getByTestId("said-log")).toContainText(firstText);

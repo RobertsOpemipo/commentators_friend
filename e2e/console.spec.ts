@@ -66,3 +66,20 @@ test.describe("console interactions", () => {
     expect(longTasks, `long tasks (ms): ${longTasks.join(", ")}`).toEqual([]);
   });
 });
+
+test.describe("AI phraser without a key", () => {
+  test("the route says it is off, and cards keep their template text", async ({ page, request }) => {
+    const res = await request.post("/api/phrase", {
+      data: { fixtureId: "2022-wc-final", factId: "note:x", text: "anything" },
+    });
+    expect(res.status()).toBe(204);
+    expect(res.headers()["x-phraser"]).toBe("off");
+
+    await page.goto("/booth/football/2022-wc-final");
+    await expect(page.locator("html")).toHaveAttribute("data-sport", "football");
+    await page.keyboard.press("Space");
+    await expect(page.getByTestId("fact-text").first()).toContainText(/26th World Cup appearance/);
+    await expect(page.getByText("AI wording, numbers checked")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /AI wording on/ })).toHaveAttribute("aria-pressed", "true");
+  });
+});

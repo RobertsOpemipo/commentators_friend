@@ -27,8 +27,11 @@ export type ConsoleState = {
   consoleMs: number;
   /** UI sounds for new cards and milestones. Off by default (spec). */
   sound: boolean;
+  /** Ask the AI phraser to reword cards (numbers checked). On by default; no-op without AI Gateway. */
+  aiWording: boolean;
 
   toggleSound: () => void;
+  toggleAiWording: () => void;
   play: () => void;
   pause: () => void;
   toggle: () => void;
@@ -82,6 +85,7 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       ranker: initialRankerState(),
       consoleMs: 0,
       sound: false,
+      aiWording: true,
       ...derived(store, -1),
 
       play: () => {
@@ -94,6 +98,7 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       },
       toggle: () => (source.playing ? get().pause() : get().play()),
       toggleSound: () => set({ sound: !get().sound }),
+      toggleAiWording: () => set({ aiWording: !get().aiWording }),
       setSpeed: (speed) => {
         source.setSpeed(speed);
         sync();

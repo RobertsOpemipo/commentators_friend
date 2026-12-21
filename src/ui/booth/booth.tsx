@@ -76,6 +76,8 @@ function Header() {
   const playing = useConsole((s) => s.playing);
   const sound = useConsole((s) => s.sound);
   const toggleSound = useConsole((s) => s.toggleSound);
+  const aiWording = useConsole((s) => s.aiWording);
+  const toggleAiWording = useConsole((s) => s.toggleAiWording);
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -90,6 +92,15 @@ function Header() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <CommandPalette />
+        <button
+          type="button"
+          onClick={toggleAiWording}
+          aria-pressed={aiWording}
+          title="Reword cards with AI. Numbers are checked; if a check fails, the original wording stays."
+          className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+        >
+          AI wording {aiWording ? "on" : "off"}
+        </button>
         <button
           type="button"
           onClick={toggleSound}

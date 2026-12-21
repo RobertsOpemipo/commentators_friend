@@ -62,7 +62,7 @@ Rules: 60fps target, only transform/opacity animated, **`prefers-reduced-motion`
 - **Motion** (`motion/react`, formerly Framer Motion) for UI animation and layout transitions. **GSAP** only if the landing hero needs timeline work Motion can't do (ask first).
 - **Zustand** for console state (one store, slices per module).
 - **Visx or Recharts** for the momentum chart (choose by the `dataviz` skill's guidance).
-- **AI SDK 7 + Vercel AI Gateway** for the phraser, with a fast, cheap model via `"provider/model"` string. The route streams.
+- **AI SDK 7 + Vercel AI Gateway** for the phraser, with a fast, cheap model via `"provider/model"` string. The route returns the whole checked line rather than streaming tokens: the numeric guard needs the full sentence, and unchecked text must never reach the screen.
 - **Web Speech API** (`SpeechRecognition`, `speechSynthesis`) for mic listener and pronunciations. Feature-detect it and hide it in unsupported browsers.
 - **Zod** to validate fixture files and LLM output.
 - **Vitest** (unit) + **Playwright** (e2e).

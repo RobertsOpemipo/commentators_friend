@@ -14,6 +14,7 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
+    "ai": "^7.1.17",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",

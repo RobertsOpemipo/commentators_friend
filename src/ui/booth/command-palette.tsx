@@ -52,6 +52,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const fixture = useConsole((s) => s.store.fixture);
   const sound = useConsole((s) => s.sound);
+  const aiWording = useConsole((s) => s.aiWording);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -79,6 +80,7 @@ function Palette({ onClose }: { onClose: () => void }) {
       { id: "play", group: "Replay", label: store.getState().playing ? "Pause" : "Play", hint: "Space", run: s.toggle },
       ...SPEEDS.map((sp) => ({ id: `speed-${sp}`, group: "Replay", label: `Speed ${sp}×`, run: () => s.setSpeed(sp) })),
       { id: "sound", group: "Settings", label: sound ? "Turn UI sounds off" : "Turn UI sounds on", run: s.toggleSound },
+      { id: "ai", group: "Settings", label: aiWording ? "Turn AI wording off" : "Turn AI wording on", run: s.toggleAiWording },
       ...fixture.participants
         .filter((p) => involved.has(p.id))
         .map((p) => ({ id: `player-${p.id}`, group: "Players", label: p.name, hint: "Jump to next moment", run: jumpTo(p.id) })),
@@ -86,7 +88,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         .filter((f) => f.id !== fixture.id)
         .map((f) => ({ id: `match-${f.id}`, group: "Matches", label: f.title, hint: f.competition, run: () => router.push(`/booth/${f.sport}/${f.id}`) })),
     ];
-  }, [store, fixture, sound, router]);
+  }, [store, fixture, sound, aiWording, router]);
 
   const q = fold(query.trim());
   const results = q ? commands.filter((c) => fold(`${c.label} ${c.group} ${c.hint ?? ""}`).includes(q)) : commands;

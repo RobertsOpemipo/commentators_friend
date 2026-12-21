@@ -87,10 +87,12 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 5 — AI phraser
 
-- [ ] **T5.1 Numeric guard + templates**: number + number-word extraction; adversarial test set (changed, added, rounded, spelled-out numbers). Coverage ≥ 90%.
+- [x] **T5.1 Numeric guard + templates**: number + number-word extraction; adversarial test set (changed, added, rounded, spelled-out numbers). Coverage ≥ 90%.
   - Files: `src/phraser/guard.ts`, `src/phraser/templates.ts`, `tests/phraser/guard.test.ts`
-- [ ] **T5.2 `/api/phrase` route** via `vercel:ai-sdk` + `vercel:ai-gateway`: streams, fast model, ≤ 15 words, validated with Zod + guard; returns nothing when there's no key.
-- [ ] **T5.3 In-place upgrade** in the card (template → LLM cross-fade), settings toggle; e2e passes with no key. **Needs AI Gateway set up on your Vercel project.**
+  - Done: numbers must match as a multiset (digits, words, ordinals, "hat-trick"); 35 cases incl. every rule-produced fact. Coverage: guard 100% lines, 88% branches.
+- [x] **T5.2 `/api/phrase` route** via `vercel:ai-sdk` + `vercel:ai-gateway`: streams, fast model, ≤ 15 words, validated with Zod + guard; returns nothing when there's no key.
+  - Done with two deliberate changes: it does **not** stream (the guard needs the whole sentence; unchecked tokens must never reach the screen), and it only phrases facts the server can rebuild from its own fixtures (no free-text prompts; one call per fact, cached). Model `anthropic/claude-haiku-5.5`, overridable with `AI_GATEWAY_MODEL`; `PHRASER=off` disables it.
+- [x] **T5.3 In-place upgrade** in the card (template → LLM cross-fade), settings toggle; e2e passes with no key. **Needs AI Gateway set up on your Vercel project.**
 
 ## Phase 6 — Spotting board
 

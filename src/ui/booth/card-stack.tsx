@@ -3,7 +3,8 @@
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useContext, useState } from "react";
 import type { Card } from "@/ranker";
-import { cardVariants, spring, swipe } from "../motion";
+import { cardVariants, duration, spring, swipe } from "../motion";
+import { usePhrasing } from "../use-phrasing";
 import { ConsoleContext, useConsole } from "./console-context";
 
 /** Shared between a card and its Said-log entry, so a used card flies to the log. */
@@ -41,6 +42,9 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
   // If the card mounts after it was shown (e.g. remounted), start the countdown part-way through.
   const [elapsed] = useState(() => Math.max(0, store.getState().consoleMs - card.shownAt));
   const milestone = card.kind === "milestone";
+  const fixtureId = useConsole((s) => s.store.fixture.id);
+  const aiWording = useConsole((s) => s.aiWording);
+  const words = usePhrasing(fixtureId, card.id, card.text, aiWording);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x < -swipe.distance || info.velocity.x < -swipe.velocity) {
@@ -77,7 +81,23 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
       <div className="flex min-w-0 flex-1 flex-col gap-1 py-3 pr-2 pl-4 sm:flex-row sm:items-start sm:gap-3">
         <div className="min-w-0 flex-1">
           {milestone && <p className="mb-0.5 text-xs font-semibold text-accent">Coming up</p>}
-          <p className="text-lg leading-snug text-pretty sm:text-xl">{card.text}</p>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.p
+              key={words.text}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: duration.slow } }}
+              exit={{ opacity: 0, transition: { duration: duration.fast } }}
+              data-testid="fact-text"
+              className="text-lg leading-snug text-pretty sm:text-xl"
+            >
+              {words.text}
+            </motion.p>
+          </AnimatePresence>
+          {words.by === "ai" && (
+            <p className="mt-1 text-xs text-ink-muted" title="Reworded by AI. The numbers were checked against the original fact.">
+              AI wording, numbers checked
+            </p>
+          )}
           {card.pinned && <p className="mt-1 text-xs text-ink-muted">Pinned: stays until you use or dismiss it</p>}
         </div>
         <div className="-ml-2.5 flex shrink-0 gap-0.5 sm:ml-0">
