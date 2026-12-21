@@ -1,0 +1,105 @@
+# Tasks: Spotter — V1
+
+Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, ends with `pnpm test && pnpm typecheck` green and a commit.
+
+## Phase 0 — Scaffold
+
+- [ ] **T0.1 Next.js app skeleton**
+  - Acceptance: Next 16 + TS strict + Tailwind 4 + pnpm; `pnpm dev` serves a placeholder page; folder layout from the spec exists.
+  - Verify: `pnpm build && pnpm typecheck && pnpm lint`
+  - Files: `package.json`, `tsconfig.json`, `app/layout.tsx`, `app/(marketing)/page.tsx`, `app/globals.css`
+- [ ] **T0.2 Test tooling**
+  - Acceptance: Vitest and Playwright configured; one sample test each passes; `pnpm test` and `pnpm e2e` scripts exist.
+  - Verify: `pnpm test && pnpm e2e --trace off`
+  - Files: `vitest.config.ts`, `playwright.config.ts`, `tests/smoke.test.ts`, `e2e/smoke.spec.ts`, `package.json`
+- [ ] **T0.3 First preview deploy**
+  - Acceptance: placeholder deployed to a Vercel preview URL (uses `vercel:deploy`). **Needs your Vercel login.**
+  - Verify: preview URL returns 200.
+  - Files: none or `vercel.ts`
+
+## Phase 1 — Engine (football)
+
+- [ ] **T1.1 Core types + Zod schemas** (`stats-store`)
+  - Acceptance: `Fact`, `MatchEvent`, `Player`/`Team`/`Fighter`, `Fixture` types and schemas; sport is a discriminated union.
+  - Verify: unit tests parse a valid fixture and reject a broken one.
+  - Files: `src/stats-store/types.ts`, `src/stats-store/schema.ts`, `tests/stats-store/schema.test.ts`
+- [ ] **T1.2 Football fixture: 2022 World Cup final**
+  - Acceptance: players, lineups, ~60 key events (goals, cards, subs, big chances, penalties, shootout), `history` block with records/streaks used by facts; labelled demo data; checked against public match reports.
+  - Verify: fixture passes the schema test; event times strictly increase.
+  - Files: `src/stats-store/fixtures/football/2022-wc-final.json`, `tests/stats-store/fixtures.test.ts`
+- [ ] **T1.3 Store loader + query functions**
+  - Acceptance: `loadFixture(id)` builds indexes; queries such as `goalsInMatch`, `scoringStreak`, `firstSince`, `headToHead` return numbers plus source.
+  - Verify: unit tests with known answers from the fixture.
+  - Files: `src/stats-store/index.ts`, `src/stats-store/queries.ts`, `tests/stats-store/queries.test.ts`
+- [ ] **T1.4 Replay source** (`match-engine`)
+  - Acceptance: `MatchSource` interface; `ReplaySource` emits events for a time window, supports play/pause/seek/speed (1×/4×/16×), and is driven by an injected clock; it tracks the score and game state.
+  - Verify: unit tests with a fake clock: seeking and speed changes emit the right events once, with no duplicates.
+  - Files: `src/match-engine/types.ts`, `src/match-engine/replay-source.ts`, `src/match-engine/index.ts`, `tests/match-engine/replay-source.test.ts`
+- [ ] **T1.5 Football trigger rules + milestone watchers** (`trigger-engine`)
+  - Acceptance: rules for goal, card, sub, penalty, big chance, period start/end; ≥ 10 fact types; watchers (e.g. "1 yellow from suspension", "brace → hat-trick watch") that fire before the milestone.
+  - Verify: unit tests per rule; every fact's `numbers` match its `text`.
+  - Files: `src/trigger-engine/types.ts`, `src/trigger-engine/rules/football.ts`, `src/trigger-engine/watchers.ts`, `src/trigger-engine/index.ts`, `tests/trigger-engine/football.test.ts`
+- [ ] **T1.6 Ranker**
+  - Acceptance: interest score (rarity, recency, stakes, match moment); dedupe by fact id + similar-tag window; cooldown; max 3 visible; `markSaid(factId | tags)` hook ready for the mic.
+  - Verify: unit tests, coverage ≥ 90% for `trigger-engine` and `ranker`.
+  - Files: `src/ranker/score.ts`, `src/ranker/queue.ts`, `src/ranker/config.ts`, `src/ranker/index.ts`, `tests/ranker/ranker.test.ts`
+
+## Phase 2 — First clickable demo  ⟶ **checkpoint 1**
+
+- [ ] **T2.1 Console store + replay loop**
+  - Acceptance: Zustand store wiring ReplaySource → triggers → ranker; one rAF loop; batching per frame.
+  - Verify: unit test of the store with a fake clock.
+  - Files: `src/ui/console-store.ts`, `src/ui/use-replay-loop.ts`, `tests/ui/console-store.test.ts`
+- [ ] **T2.2 Bare booth page**
+  - Acceptance: `/booth/football/2022-wc-final` shows score, clock, replay controls, card stack (3 max), Said log; keyboard shortcuts from the spec; tap targets; "Replay · demo data" label.
+  - Verify: Playwright: play at 16× → card appears → `1` moves it to Said → `X` dismisses.
+  - Files: `app/booth/[sport]/[matchId]/page.tsx`, `src/ui/booth/card-stack.tsx`, `src/ui/booth/controls.tsx`, `src/ui/use-shortcuts.ts`, `e2e/booth.spec.ts`
+- [ ] **T2.3 Preview deploy + your review**
+  - Acceptance: preview URL shared; you flag dull or wrong facts; ranker config adjusted.
+
+## Phase 3 — All three sports
+
+- [ ] **T3.1 Basketball fixture: 2016 NBA Finals Game 7** + rules (scoring runs, 3PT, blocks, fouls, lead changes, clutch time; milestone watchers such as triple-double and point totals).
+  - Verify: schema + rule unit tests; e2e plays it.
+  - Files: fixture JSON, `rules/basketball.ts`, tests (≤ 5)
+- [ ] **T3.2 UFC fixture: UFC 205 main event** + rules (knockdowns, significant strikes, takedowns, round summaries, finish history; "never past round N" watcher).
+  - Verify: as above.
+  - Files: fixture JSON, `rules/ufc.ts`, tests (≤ 5)
+- [ ] **T3.3 Sport/match picker** at `/booth`.
+  - Verify: e2e switches between all 3 matches.
+  - Acceptance check: ≥ 25 fact types across sports, ≥ 1 milestone each (spec criterion 3).
+
+## Phase 4 — Design & motion  ⟶ **checkpoint 2**
+
+- [ ] **T4.1 Visual direction** using `frontend-design` + `ui-ux-pro-max`: type, colour tokens, per-sport themes as CSS variables, written into `src/ui/theme.css` + a short `spec/DESIGN.md`.
+- [ ] **T4.2 Motion system**: `src/ui/motion.ts` tokens + reduced-motion variants; card enter/countdown/used/dismiss animations.
+- [ ] **T4.3 Scoreboard**: odometer digits, accent flash on score change.
+- [ ] **T4.4 Event timeline rail**: event markers sized by importance; scrub with `←/→`.
+- [ ] **T4.5 Momentum chart** using `dataviz` (xG / scoring run / sig. strikes).
+- [ ] **T4.6 Sport-switch transition + ⌘K command palette + swipe-to-dismiss.**
+- [ ] **T4.7 Polish pass**: `impeccable` audit; e2e under reduced motion; long-task check at 4× (spec criterion 6).
+
+## Phase 5 — AI phraser
+
+- [ ] **T5.1 Numeric guard + templates**: number + number-word extraction; adversarial test set (changed, added, rounded, spelled-out numbers). Coverage ≥ 90%.
+  - Files: `src/phraser/guard.ts`, `src/phraser/templates.ts`, `tests/phraser/guard.test.ts`
+- [ ] **T5.2 `/api/phrase` route** via `vercel:ai-sdk` + `vercel:ai-gateway`: streams, fast model, ≤ 15 words, validated with Zod + guard; returns nothing when there's no key.
+- [ ] **T5.3 In-place upgrade** in the card (template → LLM cross-fade), settings toggle; e2e passes with no key. **Needs AI Gateway set up on your Vercel project.**
+
+## Phase 6 — Spotting board
+
+- [ ] **T6.1 `/prep/[sport]/[matchId]`**: roster/fight card, numbers, positions, form, storylines from fixture; notes saved to localStorage.
+- [ ] **T6.2 Pronunciation** (fixture field + `speechSynthesis` play button) and milestone pulse rings; `S` toggles board in the booth.
+
+## Phase 7 — Mic listener
+
+- [ ] **T7.1 Speech hook**: feature-detected `SpeechRecognition`, permission handling, `M` toggle, hidden when unsupported.
+- [ ] **T7.2 Said-log matcher**: matches transcript to fact tags/numbers → `ranker.markSaid`; topic boost. Unit tests with sample transcripts.
+
+## Phase 8 — Landing + ship  ⟶ **checkpoint 3**
+
+- [ ] **T8.1 Landing**: hero with looped self-playing mini console, how-it-works, competitors/positioning, CTA to the demo.
+- [ ] **T8.2 Optional UI sounds** with `sound-studio` (off by default, toggle in settings).
+- [ ] **T8.3 Quality gate**: Lighthouse ≥ 90 perf + a11y, LCP < 2.5s, full e2e, `code-review` on the repo.
+- [ ] **T8.4 Production deploy** with `vercel:deploy prod`; README with screenshots and live link.
+- [ ] **T8.5 Showreel**: 30–60s portfolio video with `motion-showreel`.

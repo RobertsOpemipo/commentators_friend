@@ -66,7 +66,7 @@ Rules: 60fps target, only transform/opacity animated, **`prefers-reduced-motion`
 - **Web Speech API** (`SpeechRecognition`, `speechSynthesis`) for mic listener and pronunciations. Feature-detect it and hide it in unsupported browsers.
 - **Zod** to validate fixture files and LLM output.
 - **Vitest** (unit) + **Playwright** (e2e).
-- Node 24+, pnpm.
+- Node ≥ 22 (Vercel builds on its default), pnpm.
 
 ## Commands
 
