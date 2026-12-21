@@ -7,7 +7,7 @@ import { checkNumbers } from "./guard";
 import { MAX_WORDS, wordCount } from "./templates";
 
 /** A fast, cheap model; override with AI_GATEWAY_MODEL. */
-const MODEL = process.env.AI_GATEWAY_MODEL ?? "anthropic/claude-haiku-5.5";
+export const MODEL = process.env.AI_GATEWAY_MODEL ?? "anthropic/claude-haiku-5.5";
 const TIMEOUT_MS = 4000;
 
 const INSTRUCTIONS = `You help a live TV sports commentator. Rewrite the fact you are given as one line they could say on air.
@@ -30,9 +30,19 @@ const Rewrite = z
       .refine((s) => wordCount(s) <= MAX_WORDS, `at most ${MAX_WORDS} words`),
   );
 
-/** Is there a way to reach AI Gateway here? A key locally, or OIDC on Vercel. */
-export const phraserAvailable = () =>
-  process.env.PHRASER !== "off" && Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL);
+export type GatewayAuth = "api-key" | "oidc" | "none";
+
+/**
+ * How this request could reach AI Gateway: an API key, or Vercel's OIDC token. On Vercel the
+ * token arrives as a request header (that is where the gateway reads it), or in the environment.
+ */
+export function gatewayAuth(headers?: Headers): GatewayAuth {
+  if (process.env.AI_GATEWAY_API_KEY) return "api-key";
+  if (headers?.has("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN) return "oidc";
+  return "none";
+}
+
+export const phraserAvailable = (headers?: Headers) => process.env.PHRASER !== "off" && gatewayAuth(headers) !== "none";
 
 /** fixtureId → fact id → the texts the rules produce for it (milestones can repeat with new text). */
 const known = new Map<string, Map<string, Set<string>>>();

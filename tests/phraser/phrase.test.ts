@@ -78,11 +78,12 @@ describe("findFact", () => {
 });
 
 describe("phraserAvailable", () => {
-  it("needs a key or Vercel, and can be switched off", () => {
+  it("needs a key or Vercel's OIDC token, and can be switched off", () => {
     vi.stubEnv("AI_GATEWAY_API_KEY", "");
-    vi.stubEnv("VERCEL", "");
-    expect(phraserAvailable()).toBe(false);
-    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("VERCEL_OIDC_TOKEN", "");
+    expect(phraserAvailable(new Headers())).toBe(false);
+    expect(phraserAvailable(new Headers({ "x-vercel-oidc-token": "t" }))).toBe(true);
+    vi.stubEnv("AI_GATEWAY_API_KEY", "k");
     expect(phraserAvailable()).toBe(true);
     vi.stubEnv("PHRASER", "off");
     expect(phraserAvailable()).toBe(false);
