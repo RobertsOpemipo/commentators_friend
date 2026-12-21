@@ -69,14 +69,17 @@ export function findFact(fixtureId: string, factId: string, text: string): Pick<
   return byId.get(factId)?.has(text) ? { id: factId, text } : null;
 }
 
-/** One rewrite per fact per server instance: bounded cost, instant repeats. */
-const cache = new Map<string, Promise<string | null>>();
+/** What one model call came to. `error` is the gateway's message, never a secret. */
+export type Attempt =
+  | { outcome: "ok"; text: string }
+  | { outcome: "rejected"; reply: string; reason: string }
+  | { outcome: "error"; error: string };
 
-/**
- * An AI rewrite of a known fact, or null. Null whenever the model is unavailable, slow, fails,
- * or returns anything the schema or the numeric guard rejects: the card keeps its template.
- */
-export function phrase(sport: string, fact: Pick<Fact, "id" | "text">): Promise<string | null> {
+/** One rewrite per fact per server instance: bounded cost, instant repeats. */
+const cache = new Map<string, Promise<Attempt>>();
+
+/** Like phrase, with the reason when there is no rewrite. Shares phrase's cache. */
+export function attempt(sport: string, fact: Pick<Fact, "id" | "text">): Promise<Attempt> {
   const key = `${fact.id}\n${fact.text}`;
   let hit = cache.get(key);
   if (!hit) {
@@ -86,7 +89,16 @@ export function phrase(sport: string, fact: Pick<Fact, "id" | "text">): Promise<
   return hit;
 }
 
-async function rewrite(sport: string, text: string): Promise<string | null> {
+/**
+ * An AI rewrite of a known fact, or null. Null whenever the model is unavailable, slow, fails,
+ * or returns anything the schema or the numeric guard rejects: the card keeps its template.
+ */
+export async function phrase(sport: string, fact: Pick<Fact, "id" | "text">): Promise<string | null> {
+  const out = await attempt(sport, fact);
+  return out.outcome === "ok" ? out.text : null;
+}
+
+async function rewrite(sport: string, text: string): Promise<Attempt> {
   try {
     const { text: out } = await generateText({
       model: MODEL,
@@ -96,10 +108,12 @@ async function rewrite(sport: string, text: string): Promise<string | null> {
       timeout: TIMEOUT_MS,
     });
     const parsed = Rewrite.safeParse(out);
-    if (!parsed.success) return null;
-    return checkNumbers(text, parsed.data).ok ? parsed.data : null;
+    if (!parsed.success) return { outcome: "rejected", reply: out, reason: parsed.error.issues[0]?.message ?? "shape" };
+    const check = checkNumbers(text, parsed.data);
+    return check.ok ? { outcome: "ok", text: parsed.data } : { outcome: "rejected", reply: parsed.data, reason: check.reason };
   } catch (error) {
-    console.warn("phraser: falling back to template", error instanceof Error ? error.message : error);
-    return null;
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn("phraser: falling back to template", message);
+    return { outcome: "error", error: message };
   }
 }

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { loadFixture } from "@/stats-store";
-import { findFact, gatewayAuth, MODEL, phrase, phraserAvailable } from "@/phraser/phrase";
+import { attempt, findFact, gatewayAuth, MODEL, phrase, phraserAvailable } from "@/phraser/phrase";
 
 const Body = z.object({
   fixtureId: z.string().max(64),
@@ -34,12 +34,25 @@ export async function POST(request: Request) {
   return out ? answer("ok", factId, out) : answer("rejected", factId);
 }
 
-/** GET → whether the phraser can run here, and how it would authenticate. No secrets. */
-export function GET(request: Request) {
-  return Response.json({
+/** The fact ?probe=1 sends: a curated note, so it is always known and costs one call per instance. */
+const PROBE = {
+  id: "note:cle-52-years",
+  text: "Cleveland's first major sports title since 1964 ends a 52-year wait.",
+};
+
+/**
+ * GET → whether the phraser can run here, and how it would authenticate. No secrets.
+ * GET ?probe=1 also sends one fixed fact through the model and reports what came back.
+ */
+export async function GET(request: Request) {
+  const status = {
     available: phraserAvailable(request.headers),
     auth: gatewayAuth(request.headers),
     model: MODEL,
     switchedOff: process.env.PHRASER === "off",
-  });
+  };
+  if (!status.available || new URL(request.url).searchParams.get("probe") !== "1") return Response.json(status);
+  const probe = await attempt("basketball", PROBE);
+  console.info(`phraser: probe ${probe.outcome}`);
+  return Response.json({ ...status, probe: { fact: PROBE.text, ...probe } });
 }
