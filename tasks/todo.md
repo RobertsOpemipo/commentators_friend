@@ -46,7 +46,7 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 2 — First clickable demo  ⟶ **checkpoint 1**
 
-- [ ] **T2.1 Console store + replay loop**
+- [x] **T2.1 Console store + replay loop**
   - Acceptance: Zustand store wiring ReplaySource → triggers → ranker; one rAF loop; batching per frame.
   - Verify: unit test of the store with a fake clock.
   - Files: `src/ui/console-store.ts`, `src/ui/use-replay-loop.ts`, `tests/ui/console-store.test.ts`
