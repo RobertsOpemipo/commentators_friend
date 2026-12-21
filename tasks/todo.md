@@ -56,18 +56,22 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
   - Files: `app/booth/[sport]/[matchId]/page.tsx`, `src/ui/booth/card-stack.tsx`, `src/ui/booth/controls.tsx`, `src/ui/use-shortcuts.ts`, `e2e/booth.spec.ts`
 - [ ] **T2.3 Preview deploy + your review**
   - Acceptance: preview URL shared; you flag dull or wrong facts; ranker config adjusted.
+  - Deployed and shared. Waiting on your review.
 
 ## Phase 3 — All three sports
 
-- [ ] **T3.1 Basketball fixture: 2016 NBA Finals Game 7** + rules (scoring runs, 3PT, blocks, fouls, lead changes, clutch time; milestone watchers such as triple-double and point totals).
+- [x] **T3.1 Basketball fixture: 2016 NBA Finals Game 7** + rules (scoring runs, 3PT, blocks, fouls, lead changes, clutch time; milestone watchers such as triple-double and point totals).
   - Verify: schema + rule unit tests; e2e plays it.
   - Files: fixture JSON, `rules/basketball.ts`, tests (≤ 5)
-- [ ] **T3.2 UFC fixture: UFC 205 main event** + rules (knockdowns, significant strikes, takedowns, round summaries, finish history; "never past round N" watcher).
+  - Done. The play-by-play has no rebounds, so LeBron's triple-double is a curated note checked against the box score, not a live watcher. The milestone that fires is the one-possession watch ("Golden State need a three to tie, with 53 seconds left.").
+- [x] **T3.2 UFC fixture: UFC 205 main event** + rules (knockdowns, significant strikes, takedowns, round summaries, finish history; "never past round N" watcher).
   - Verify: as above.
   - Files: fixture JSON, `rules/ufc.ts`, tests (≤ 5)
-- [ ] **T3.3 Sport/match picker** at `/booth`.
+  - Done. Strike and takedown numbers come from UFCStats round totals; knockdown times within a round are approximate (shown as "R1"). Deferred: the "never past round N" watcher needs each fighter's career finish history, which the fixture does not hold yet.
+- [x] **T3.3 Sport/match picker** at `/booth`.
   - Verify: e2e switches between all 3 matches.
   - Acceptance check: ≥ 25 fact types across sports, ≥ 1 milestone each (spec criterion 3).
+  - Done: checked in `tests/trigger-engine/all-sports.test.ts`; `e2e/picker.spec.ts` switches between all 3 matches.
 
 ## Phase 4 — Design & motion  ⟶ **checkpoint 2**
 

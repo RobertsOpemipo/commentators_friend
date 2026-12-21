@@ -1,7 +1,7 @@
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { ReplaySource, SPEEDS, type Clock, type Speed } from "@/match-engine";
 import { dismiss, expire, initialRankerState, offer, togglePin, markUsed, type Card, type RankerState } from "@/ranker";
-import { goalsScore, loadFixture, shootoutScore, type MatchEvent, type Score, type Shootout, type Store } from "@/stats-store";
+import { loadFixture, shootoutScore, sportScore, type MatchEvent, type Score, type Shootout, type Store } from "@/stats-store";
 import { factsForEvent } from "@/trigger-engine";
 
 /** Everything the booth renders. Updated once per animation frame at most. */
@@ -17,7 +17,8 @@ export type ConsoleState = {
   cursor: number;
   /** Broadcast clock of the last event reached, e.g. "81'". */
   clock: string;
-  score: Score;
+  /** Goals, points, or knockdowns (UFC, labelled "KD"). */
+  score: Score & { label?: string };
   shootout: Shootout | null;
   /** Most recent events first, for the timeline. */
   recent: MatchEvent[];
@@ -53,7 +54,7 @@ function derived(store: Store, cursor: number) {
   return {
     cursor,
     clock: events[cursor]?.clock ?? "",
-    score: goalsScore(store, cursor),
+    score: sportScore(store, cursor),
     shootout: shootout.kicks.home + shootout.kicks.away > 0 ? shootout : null,
     recent: events.slice(Math.max(0, cursor - RECENT_LIMIT + 1), cursor + 1).reverse(),
   };

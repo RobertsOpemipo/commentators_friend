@@ -1,14 +1,16 @@
 import type { Fact, Sport, Store } from "@/stats-store";
 import { matchingNotes, pregameNotes } from "./notes";
+import { basketballRules } from "./rules/basketball";
 import { footballRules } from "./rules/football";
+import { ufcRules } from "./rules/ufc";
 import type { SportRules } from "./types";
 
 export { ordinal } from "./types";
 
 const RULES: Record<Sport, SportRules> = {
   football: footballRules,
-  basketball: () => [], // Phase 3
-  ufc: () => [], // Phase 3
+  basketball: basketballRules,
+  ufc: ufcRules,
 };
 
 /**

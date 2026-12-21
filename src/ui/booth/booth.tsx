@@ -49,9 +49,14 @@ function Header() {
           {competition} · {title}
         </span>
       </div>
-      <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/60">
-        Replay · demo data
-      </span>
+      <div className="flex items-center gap-3">
+        <Link href="/booth" className="text-sm text-white/60 underline-offset-4 transition-colors hover:text-white hover:underline">
+          Change match
+        </Link>
+        <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/60">
+          Replay · demo data
+        </span>
+      </div>
     </header>
   );
 }
@@ -68,6 +73,7 @@ function Scoreboard() {
       <div className="flex items-center gap-4 text-2xl font-semibold tabular-nums sm:text-3xl" data-testid="scoreboard">
         <span>{home.shortName}</span>
         <span>
+          {score.label && <span className="mr-2 text-sm font-normal text-white/50">{score.label}</span>}
           {score.home}–{score.away}
         </span>
         <span>{away.shortName}</span>
@@ -95,7 +101,7 @@ function Timeline() {
       <ol className="flex flex-col gap-1 text-sm">
         {recent.map((e) => (
           <li key={e.id} className="flex gap-3">
-            <span className="w-12 shrink-0 font-mono text-white/40">{e.clock}</span>
+            <span className="w-20 shrink-0 whitespace-nowrap font-mono text-white/40">{e.clock}</span>
             <span className={e.importance === 3 ? "font-medium" : "text-white/70"}>{describeEvent(store, e)}</span>
           </li>
         ))}

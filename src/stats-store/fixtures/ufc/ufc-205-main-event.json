@@ -1,0 +1,206 @@
+{
+  "id": "ufc-205-main-event",
+  "sport": "ufc",
+  "title": "Alvarez v McGregor",
+  "competition": "UFC 205 · Lightweight title",
+  "date": "2016-11-12",
+  "venue": "Madison Square Garden, New York",
+  "source": "UFCStats round totals (via Greco1899/scrape_ufc_stats; knockdown timing within a round is approximate) + curated public records",
+  "sides": [
+    {
+      "id": "home",
+      "name": "Eddie Alvarez",
+      "shortName": "ALV"
+    },
+    {
+      "id": "away",
+      "name": "Conor McGregor",
+      "shortName": "MCG"
+    }
+  ],
+  "participants": [
+    {
+      "id": "eddie-alvarez",
+      "name": "Eddie Alvarez",
+      "shortName": "Alvarez",
+      "side": "home",
+      "position": "Orthodox",
+      "starter": true,
+      "pronunciation": "AL-vuh-rez",
+      "before": {
+        "reach": 69,
+        "age": 32
+      }
+    },
+    {
+      "id": "conor-mcgregor",
+      "name": "Conor McGregor",
+      "shortName": "McGregor",
+      "side": "away",
+      "position": "Southpaw",
+      "starter": true,
+      "pronunciation": "mac-GREG-er",
+      "before": {
+        "reach": 74,
+        "age": 28
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "e001-round-start",
+      "t": 0,
+      "clock": "R1 0:00",
+      "type": "round_start",
+      "detail": {
+        "round": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e002-knockdown",
+      "t": 150,
+      "clock": "R1",
+      "type": "knockdown",
+      "side": "away",
+      "playerId": "conor-mcgregor",
+      "otherPlayerId": "eddie-alvarez",
+      "detail": {
+        "round": 1,
+        "approxTime": true
+      },
+      "importance": 3
+    },
+    {
+      "id": "e003-knockdown",
+      "t": 225,
+      "clock": "R1",
+      "type": "knockdown",
+      "side": "away",
+      "playerId": "conor-mcgregor",
+      "otherPlayerId": "eddie-alvarez",
+      "detail": {
+        "round": 1,
+        "approxTime": true
+      },
+      "importance": 3
+    },
+    {
+      "id": "e004-round-end",
+      "t": 300,
+      "clock": "R1 5:00",
+      "type": "round_end",
+      "detail": {
+        "round": 1,
+        "homeKd": 0,
+        "homeSigLanded": 6,
+        "homeSigAttempted": 29,
+        "homeTdLanded": 0,
+        "homeTdAttempted": 1,
+        "awayKd": 2,
+        "awaySigLanded": 18,
+        "awaySigAttempted": 57,
+        "awayTdLanded": 0,
+        "awayTdAttempted": 0
+      },
+      "importance": 2
+    },
+    {
+      "id": "e005-round-start",
+      "t": 330,
+      "clock": "R2 0:00",
+      "type": "round_start",
+      "detail": {
+        "round": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e006-knockdown",
+      "t": 453,
+      "clock": "R2",
+      "type": "knockdown",
+      "side": "away",
+      "playerId": "conor-mcgregor",
+      "otherPlayerId": "eddie-alvarez",
+      "detail": {
+        "round": 2,
+        "approxTime": true
+      },
+      "importance": 3
+    },
+    {
+      "id": "e007-finish",
+      "t": 514,
+      "clock": "R2 3:04",
+      "type": "finish",
+      "side": "away",
+      "playerId": "conor-mcgregor",
+      "otherPlayerId": "eddie-alvarez",
+      "detail": {
+        "round": 2,
+        "time": "3:04",
+        "method": "KO/TKO",
+        "how": "Punches to Head At Distance",
+        "elapsed": 484,
+        "homeKd": 0,
+        "homeSigLanded": 3,
+        "homeSigAttempted": 12,
+        "homeTdLanded": 0,
+        "homeTdAttempted": 2,
+        "awayKd": 1,
+        "awaySigLanded": 14,
+        "awaySigAttempted": 27,
+        "awayTdLanded": 0,
+        "awayTdAttempted": 0
+      },
+      "importance": 3
+    }
+  ],
+  "notes": [
+    {
+      "id": "first-ny",
+      "text": "UFC 205 is the UFC's first event in New York, at Madison Square Garden.",
+      "tags": [],
+      "interest": 0.6
+    },
+    {
+      "id": "champ-v-champ",
+      "text": "Alvarez defends the lightweight title. McGregor, the featherweight champion, moves up a division.",
+      "tags": [
+        "eddie-alvarez",
+        "conor-mcgregor"
+      ],
+      "interest": 0.75
+    },
+    {
+      "id": "two-belts",
+      "text": "McGregor becomes the first fighter to hold two UFC titles at the same time.",
+      "tags": [
+        "conor-mcgregor"
+      ],
+      "interest": 1,
+      "when": {
+        "type": "finish",
+        "playerId": "conor-mcgregor"
+      }
+    },
+    {
+      "id": "reach",
+      "text": "McGregor has a 5-inch reach advantage: 74 inches to 69.",
+      "tags": [
+        "conor-mcgregor"
+      ],
+      "interest": 0.55
+    },
+    {
+      "id": "stance-age",
+      "text": "Southpaw McGregor, 28, faces orthodox Alvarez, 32.",
+      "tags": [
+        "conor-mcgregor",
+        "eddie-alvarez"
+      ],
+      "interest": 0.4
+    }
+  ]
+}

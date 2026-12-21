@@ -1,0 +1,1769 @@
+{
+  "id": "2016-finals-g7",
+  "sport": "basketball",
+  "title": "Cavaliers at Warriors",
+  "competition": "NBA Finals 2016 · Game 7",
+  "date": "2016-06-19",
+  "venue": "Oracle Arena, Oakland",
+  "source": "NBA play-by-play (via shufinskiy/nba_data) + curated public records",
+  "sides": [
+    {
+      "id": "home",
+      "name": "Golden State",
+      "shortName": "GSW"
+    },
+    {
+      "id": "away",
+      "name": "Cleveland",
+      "shortName": "CLE"
+    }
+  ],
+  "participants": [
+    {
+      "id": "festus-ezeli",
+      "name": "Festus Ezeli",
+      "shortName": "Ezeli",
+      "side": "home",
+      "starter": true,
+      "pronunciation": "eh-ZEL-ee",
+      "before": {}
+    },
+    {
+      "id": "tristan-thompson",
+      "name": "Tristan Thompson",
+      "shortName": "T. Thompson",
+      "side": "away",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "lebron-james",
+      "name": "LeBron James",
+      "shortName": "LeBron",
+      "side": "away",
+      "starter": true,
+      "pronunciation": "luh-BRON",
+      "before": {}
+    },
+    {
+      "id": "jr-smith",
+      "name": "J.R. Smith",
+      "shortName": "J.R. Smith",
+      "side": "away",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "stephen-curry",
+      "name": "Stephen Curry",
+      "shortName": "Curry",
+      "side": "home",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "kyrie-irving",
+      "name": "Kyrie Irving",
+      "shortName": "Kyrie",
+      "side": "away",
+      "starter": true,
+      "pronunciation": "KY-ree",
+      "before": {}
+    },
+    {
+      "id": "klay-thompson",
+      "name": "Klay Thompson",
+      "shortName": "Klay",
+      "side": "home",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "draymond-green",
+      "name": "Draymond Green",
+      "shortName": "Draymond",
+      "side": "home",
+      "starter": true,
+      "pronunciation": "DRAY-mund",
+      "before": {}
+    },
+    {
+      "id": "harrison-barnes",
+      "name": "Harrison Barnes",
+      "shortName": "Barnes",
+      "side": "home",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "kevin-love",
+      "name": "Kevin Love",
+      "shortName": "Love",
+      "side": "away",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "andre-iguodala",
+      "name": "Andre Iguodala",
+      "shortName": "Iguodala",
+      "side": "home",
+      "starter": false,
+      "pronunciation": "ig-woh-DAH-luh",
+      "before": {}
+    },
+    {
+      "id": "richard-jefferson",
+      "name": "Richard Jefferson",
+      "shortName": "Jefferson",
+      "side": "away",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "anderson-varejao",
+      "name": "Anderson Varejao",
+      "shortName": "Varejão",
+      "side": "home",
+      "starter": false,
+      "pronunciation": "vah-reh-ZHOW",
+      "before": {}
+    },
+    {
+      "id": "shaun-livingston",
+      "name": "Shaun Livingston",
+      "shortName": "Livingston",
+      "side": "home",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "iman-shumpert",
+      "name": "Iman Shumpert",
+      "shortName": "Shumpert",
+      "side": "away",
+      "starter": false,
+      "pronunciation": "ih-MAHN",
+      "before": {}
+    },
+    {
+      "id": "leandro-barbosa",
+      "name": "Leandro Barbosa",
+      "shortName": "Barbosa",
+      "side": "home",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "marreese-speights",
+      "name": "Marreese Speights",
+      "shortName": "Speights",
+      "side": "home",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "mo-williams",
+      "name": "Mo Williams",
+      "shortName": "Mo Williams",
+      "side": "away",
+      "starter": false,
+      "before": {}
+    }
+  ],
+  "events": [
+    {
+      "id": "e001-tipoff",
+      "t": 0,
+      "clock": "Q1 12:00",
+      "type": "tipoff",
+      "detail": {
+        "period": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e002-made-2",
+      "t": 55,
+      "clock": "Q1 11:05",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "otherPlayerId": "kyrie-irving",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e003-block",
+      "t": 76,
+      "clock": "Q1 10:44",
+      "type": "block",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "otherPlayerId": "festus-ezeli",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e004-made-2",
+      "t": 83,
+      "clock": "Q1 10:37",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "jr-smith",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e005-made-2",
+      "t": 107,
+      "clock": "Q1 10:13",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "festus-ezeli",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e006-made-3",
+      "t": 142,
+      "clock": "Q1 9:38",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "harrison-barnes",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e007-made-3",
+      "t": 174,
+      "clock": "Q1 9:06",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "harrison-barnes",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e008-block",
+      "t": 226,
+      "clock": "Q1 8:14",
+      "type": "block",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "otherPlayerId": "festus-ezeli",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e009-made-2",
+      "t": 242,
+      "clock": "Q1 7:58",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kevin-love",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e010-made-2",
+      "t": 293,
+      "clock": "Q1 7:07",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e011-made-3",
+      "t": 318,
+      "clock": "Q1 6:42",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 2
+      },
+      "importance": 2
+    },
+    {
+      "id": "e012-made-2",
+      "t": 356,
+      "clock": "Q1 6:04",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "jr-smith",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e013-steal",
+      "t": 417,
+      "clock": "Q1 5:03",
+      "type": "steal",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "lebron-james",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e014-made-2",
+      "t": 430,
+      "clock": "Q1 4:50",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "klay-thompson",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e015-steal",
+      "t": 457,
+      "clock": "Q1 4:23",
+      "type": "steal",
+      "side": "away",
+      "playerId": "richard-jefferson",
+      "otherPlayerId": "stephen-curry",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e016-made-2",
+      "t": 464,
+      "clock": "Q1 4:16",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "richard-jefferson",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e017-made-2",
+      "t": 485,
+      "clock": "Q1 3:55",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "jr-smith",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e018-made-3",
+      "t": 502,
+      "clock": "Q1 3:38",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "klay-thompson",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 3
+      },
+      "importance": 2
+    },
+    {
+      "id": "e019-made-2",
+      "t": 528,
+      "clock": "Q1 3:12",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "jr-smith",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e020-steal",
+      "t": 582,
+      "clock": "Q1 2:18",
+      "type": "steal",
+      "side": "home",
+      "playerId": "andre-iguodala",
+      "otherPlayerId": "kyrie-irving",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e021-made-3",
+      "t": 600,
+      "clock": "Q1 2:00",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "otherPlayerId": "anderson-varejao",
+      "detail": {
+        "points": 3,
+        "threesMade": 2,
+        "threesAttempted": 4
+      },
+      "importance": 2
+    },
+    {
+      "id": "e022-made-2",
+      "t": 620,
+      "clock": "Q1 1:40",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e023-made-2",
+      "t": 634,
+      "clock": "Q1 1:26",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e024-made-ft",
+      "t": 654,
+      "clock": "Q1 1:06",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "kevin-love",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e025-made-ft",
+      "t": 683,
+      "clock": "Q1 0:37",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "kevin-love",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e026-made-ft",
+      "t": 695,
+      "clock": "Q1 0:25",
+      "type": "made_ft",
+      "side": "home",
+      "playerId": "anderson-varejao",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e027-made-ft",
+      "t": 716,
+      "clock": "Q1 0:04",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e028-period-end",
+      "t": 720,
+      "clock": "Q1 0:00",
+      "type": "period_end",
+      "detail": {
+        "period": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e029-tipoff",
+      "t": 750,
+      "clock": "Q2 12:00",
+      "type": "tipoff",
+      "detail": {
+        "period": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e030-made-2",
+      "t": 768,
+      "clock": "Q2 11:42",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "shaun-livingston",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e031-block",
+      "t": 784,
+      "clock": "Q2 11:26",
+      "type": "block",
+      "side": "home",
+      "playerId": "marreese-speights",
+      "otherPlayerId": "richard-jefferson",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e032-made-2",
+      "t": 837,
+      "clock": "Q2 10:33",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e033-block",
+      "t": 879,
+      "clock": "Q2 9:51",
+      "type": "block",
+      "side": "home",
+      "playerId": "marreese-speights",
+      "otherPlayerId": "lebron-james",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e034-made-2",
+      "t": 897,
+      "clock": "Q2 9:33",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "shaun-livingston",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e035-steal",
+      "t": 915,
+      "clock": "Q2 9:15",
+      "type": "steal",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "draymond-green",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e036-made-2",
+      "t": 920,
+      "clock": "Q2 9:10",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "mo-williams",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e037-made-3",
+      "t": 941,
+      "clock": "Q2 8:49",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "andre-iguodala",
+      "detail": {
+        "points": 3,
+        "threesMade": 2,
+        "threesAttempted": 2
+      },
+      "importance": 2
+    },
+    {
+      "id": "e038-made-3",
+      "t": 1048,
+      "clock": "Q2 7:02",
+      "type": "made_3",
+      "side": "away",
+      "playerId": "iman-shumpert",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 2
+      },
+      "importance": 2
+    },
+    {
+      "id": "e039-made-ft",
+      "t": 1048,
+      "clock": "Q2 7:02",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "iman-shumpert",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 1
+      },
+      "importance": 1
+    },
+    {
+      "id": "e040-made-2",
+      "t": 1058,
+      "clock": "Q2 6:52",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e041-made-ft",
+      "t": 1058,
+      "clock": "Q2 6:52",
+      "type": "made_ft",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 1
+      },
+      "importance": 1
+    },
+    {
+      "id": "e042-steal",
+      "t": 1091,
+      "clock": "Q2 6:19",
+      "type": "steal",
+      "side": "away",
+      "playerId": "kevin-love",
+      "otherPlayerId": "shaun-livingston",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e043-made-2",
+      "t": 1100,
+      "clock": "Q2 6:10",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "kevin-love",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e044-made-3",
+      "t": 1114,
+      "clock": "Q2 5:56",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "klay-thompson",
+      "detail": {
+        "points": 3,
+        "threesMade": 3,
+        "threesAttempted": 3
+      },
+      "importance": 2
+    },
+    {
+      "id": "e045-block",
+      "t": 1163,
+      "clock": "Q2 5:07",
+      "type": "block",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "stephen-curry",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e046-made-2",
+      "t": 1202,
+      "clock": "Q2 4:28",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e047-made-3",
+      "t": 1221,
+      "clock": "Q2 4:09",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "andre-iguodala",
+      "detail": {
+        "points": 3,
+        "threesMade": 4,
+        "threesAttempted": 4
+      },
+      "importance": 2
+    },
+    {
+      "id": "e048-made-2",
+      "t": 1231,
+      "clock": "Q2 3:59",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e049-made-ft",
+      "t": 1231,
+      "clock": "Q2 3:59",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 1
+      },
+      "importance": 1
+    },
+    {
+      "id": "e050-made-3",
+      "t": 1245,
+      "clock": "Q2 3:45",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "andre-iguodala",
+      "detail": {
+        "points": 3,
+        "threesMade": 5,
+        "threesAttempted": 5
+      },
+      "importance": 2
+    },
+    {
+      "id": "e051-made-2",
+      "t": 1259,
+      "clock": "Q2 3:31",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e052-block",
+      "t": 1274,
+      "clock": "Q2 3:16",
+      "type": "block",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "leandro-barbosa",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e053-made-2",
+      "t": 1323,
+      "clock": "Q2 2:27",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e054-made-ft",
+      "t": 1323,
+      "clock": "Q2 2:27",
+      "type": "made_ft",
+      "side": "home",
+      "playerId": "draymond-green",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 1
+      },
+      "importance": 1
+    },
+    {
+      "id": "e055-steal",
+      "t": 1333,
+      "clock": "Q2 2:17",
+      "type": "steal",
+      "side": "home",
+      "playerId": "andre-iguodala",
+      "otherPlayerId": "lebron-james",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e056-made-3",
+      "t": 1342,
+      "clock": "Q2 2:08",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "leandro-barbosa",
+      "otherPlayerId": "klay-thompson",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e057-steal",
+      "t": 1375,
+      "clock": "Q2 1:35",
+      "type": "steal",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "kyrie-irving",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e058-made-ft",
+      "t": 1401,
+      "clock": "Q2 1:09",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "iman-shumpert",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e059-made-2",
+      "t": 1419,
+      "clock": "Q2 0:51",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "andre-iguodala",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e060-period-end",
+      "t": 1470,
+      "clock": "Q2 0:00",
+      "type": "period_end",
+      "detail": {
+        "period": 2
+      },
+      "importance": 2
+    },
+    {
+      "id": "e061-tipoff",
+      "t": 1500,
+      "clock": "Q3 12:00",
+      "type": "tipoff",
+      "detail": {
+        "period": 3
+      },
+      "importance": 1
+    },
+    {
+      "id": "e062-made-2",
+      "t": 1522,
+      "clock": "Q3 11:38",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "jr-smith",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e063-made-2",
+      "t": 1549,
+      "clock": "Q3 11:11",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e064-made-3",
+      "t": 1559,
+      "clock": "Q3 11:01",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "klay-thompson",
+      "otherPlayerId": "stephen-curry",
+      "detail": {
+        "points": 3,
+        "threesMade": 2,
+        "threesAttempted": 7
+      },
+      "importance": 2
+    },
+    {
+      "id": "e065-made-2",
+      "t": 1587,
+      "clock": "Q3 10:33",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "klay-thompson",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e066-made-3",
+      "t": 1612,
+      "clock": "Q3 10:08",
+      "type": "made_3",
+      "side": "away",
+      "playerId": "jr-smith",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 5
+      },
+      "importance": 2
+    },
+    {
+      "id": "e067-made-3",
+      "t": 1646,
+      "clock": "Q3 9:34",
+      "type": "made_3",
+      "side": "away",
+      "playerId": "jr-smith",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 3,
+        "threesMade": 2,
+        "threesAttempted": 6
+      },
+      "importance": 2
+    },
+    {
+      "id": "e068-steal",
+      "t": 1669,
+      "clock": "Q3 9:11",
+      "type": "steal",
+      "side": "away",
+      "playerId": "jr-smith",
+      "otherPlayerId": "klay-thompson",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e069-made-2",
+      "t": 1687,
+      "clock": "Q3 8:53",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e070-block",
+      "t": 1715,
+      "clock": "Q3 8:25",
+      "type": "block",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "otherPlayerId": "jr-smith",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e071-made-2",
+      "t": 1719,
+      "clock": "Q3 8:21",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e072-steal",
+      "t": 1736,
+      "clock": "Q3 8:04",
+      "type": "steal",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "otherPlayerId": "jr-smith",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e073-steal",
+      "t": 1742,
+      "clock": "Q3 7:58",
+      "type": "steal",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "klay-thompson",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e074-made-3",
+      "t": 1760,
+      "clock": "Q3 7:40",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "otherPlayerId": "andre-iguodala",
+      "detail": {
+        "points": 3,
+        "threesMade": 3,
+        "threesAttempted": 7
+      },
+      "importance": 2
+    },
+    {
+      "id": "e075-made-2",
+      "t": 1786,
+      "clock": "Q3 7:14",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kevin-love",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e076-block",
+      "t": 1810,
+      "clock": "Q3 6:50",
+      "type": "block",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "otherPlayerId": "anderson-varejao",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e077-made-ft",
+      "t": 1816,
+      "clock": "Q3 6:44",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e078-steal",
+      "t": 1830,
+      "clock": "Q3 6:30",
+      "type": "steal",
+      "side": "away",
+      "playerId": "kevin-love",
+      "otherPlayerId": "stephen-curry",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e079-made-2",
+      "t": 1836,
+      "clock": "Q3 6:24",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "otherPlayerId": "kevin-love",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e080-made-ft",
+      "t": 1929,
+      "clock": "Q3 4:51",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e081-steal",
+      "t": 1942,
+      "clock": "Q3 4:38",
+      "type": "steal",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "otherPlayerId": "stephen-curry",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e082-made-2",
+      "t": 1947,
+      "clock": "Q3 4:33",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e083-made-ft",
+      "t": 1947,
+      "clock": "Q3 4:33",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 1
+      },
+      "importance": 1
+    },
+    {
+      "id": "e084-made-2",
+      "t": 1958,
+      "clock": "Q3 4:22",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "harrison-barnes",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e085-made-3",
+      "t": 1980,
+      "clock": "Q3 4:00",
+      "type": "made_3",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 3
+      },
+      "importance": 2
+    },
+    {
+      "id": "e086-made-ft",
+      "t": 2003,
+      "clock": "Q3 3:37",
+      "type": "made_ft",
+      "side": "home",
+      "playerId": "harrison-barnes",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e087-made-ft",
+      "t": 2022,
+      "clock": "Q3 3:18",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e088-made-ft",
+      "t": 2037,
+      "clock": "Q3 3:03",
+      "type": "made_ft",
+      "side": "home",
+      "playerId": "draymond-green",
+      "detail": {
+        "points": 3,
+        "made": 3,
+        "attempted": 3
+      },
+      "importance": 1
+    },
+    {
+      "id": "e089-made-ft",
+      "t": 2058,
+      "clock": "Q3 2:42",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e090-made-3",
+      "t": 2070,
+      "clock": "Q3 2:30",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "draymond-green",
+      "otherPlayerId": "shaun-livingston",
+      "detail": {
+        "points": 3,
+        "threesMade": 6,
+        "threesAttempted": 7
+      },
+      "importance": 2
+    },
+    {
+      "id": "e091-made-2",
+      "t": 2104,
+      "clock": "Q3 1:56",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "shaun-livingston",
+      "otherPlayerId": "stephen-curry",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e092-made-2",
+      "t": 2124,
+      "clock": "Q3 1:36",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e093-made-3",
+      "t": 2141,
+      "clock": "Q3 1:19",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "harrison-barnes",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 3,
+        "threesMade": 2,
+        "threesAttempted": 3
+      },
+      "importance": 2
+    },
+    {
+      "id": "e094-made-2",
+      "t": 2167,
+      "clock": "Q3 0:53",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e095-made-2",
+      "t": 2216,
+      "clock": "Q3 0:04",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "andre-iguodala",
+      "otherPlayerId": "shaun-livingston",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e096-period-end",
+      "t": 2220,
+      "clock": "Q3 0:00",
+      "type": "period_end",
+      "detail": {
+        "period": 3
+      },
+      "importance": 2
+    },
+    {
+      "id": "e097-tipoff",
+      "t": 2250,
+      "clock": "Q4 12:00",
+      "type": "tipoff",
+      "detail": {
+        "period": 4
+      },
+      "importance": 1
+    },
+    {
+      "id": "e098-made-2",
+      "t": 2276,
+      "clock": "Q4 11:34",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "kevin-love",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e099-made-2",
+      "t": 2335,
+      "clock": "Q4 10:35",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kevin-love",
+      "otherPlayerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e100-steal",
+      "t": 2364,
+      "clock": "Q4 10:06",
+      "type": "steal",
+      "side": "home",
+      "playerId": "klay-thompson",
+      "otherPlayerId": "kevin-love",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e101-made-ft",
+      "t": 2374,
+      "clock": "Q4 9:56",
+      "type": "made_ft",
+      "side": "home",
+      "playerId": "shaun-livingston",
+      "detail": {
+        "points": 2,
+        "made": 2,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e102-steal",
+      "t": 2393,
+      "clock": "Q4 9:37",
+      "type": "steal",
+      "side": "home",
+      "playerId": "harrison-barnes",
+      "otherPlayerId": "lebron-james",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e103-made-2",
+      "t": 2425,
+      "clock": "Q4 9:05",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e104-made-2",
+      "t": 2447,
+      "clock": "Q4 8:43",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e105-made-2",
+      "t": 2535,
+      "clock": "Q4 7:15",
+      "type": "made_2",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e106-made-3",
+      "t": 2553,
+      "clock": "Q4 6:57",
+      "type": "made_3",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "detail": {
+        "points": 3,
+        "threesMade": 4,
+        "threesAttempted": 10
+      },
+      "importance": 2
+    },
+    {
+      "id": "e107-made-2",
+      "t": 2592,
+      "clock": "Q4 6:18",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "klay-thompson",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e108-made-2",
+      "t": 2633,
+      "clock": "Q4 5:37",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e109-made-ft",
+      "t": 2646,
+      "clock": "Q4 5:24",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 3,
+        "made": 3,
+        "attempted": 3
+      },
+      "importance": 1
+    },
+    {
+      "id": "e110-made-3",
+      "t": 2677,
+      "clock": "Q4 4:53",
+      "type": "made_3",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 3,
+        "threesMade": 1,
+        "threesAttempted": 5
+      },
+      "importance": 2
+    },
+    {
+      "id": "e111-made-2",
+      "t": 2691,
+      "clock": "Q4 4:39",
+      "type": "made_2",
+      "side": "home",
+      "playerId": "klay-thompson",
+      "otherPlayerId": "draymond-green",
+      "detail": {
+        "points": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e112-block",
+      "t": 2790,
+      "clock": "Q4 3:00",
+      "type": "block",
+      "side": "home",
+      "playerId": "andre-iguodala",
+      "otherPlayerId": "lebron-james",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e113-foul",
+      "t": 2800,
+      "clock": "Q4 2:50",
+      "type": "foul",
+      "side": "home",
+      "playerId": "stephen-curry",
+      "detail": {
+        "personal": 4
+      },
+      "importance": 1
+    },
+    {
+      "id": "e114-block",
+      "t": 2860,
+      "clock": "Q4 1:50",
+      "type": "block",
+      "side": "away",
+      "playerId": "lebron-james",
+      "otherPlayerId": "andre-iguodala",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e115-made-3",
+      "t": 2917,
+      "clock": "Q4 0:53",
+      "type": "made_3",
+      "side": "away",
+      "playerId": "kyrie-irving",
+      "detail": {
+        "points": 3,
+        "threesMade": 2,
+        "threesAttempted": 5
+      },
+      "importance": 2
+    },
+    {
+      "id": "e116-block",
+      "t": 2948,
+      "clock": "Q4 0:22",
+      "type": "block",
+      "side": "home",
+      "playerId": "andre-iguodala",
+      "otherPlayerId": "kyrie-irving",
+      "detail": {},
+      "importance": 1
+    },
+    {
+      "id": "e117-foul",
+      "t": 2952,
+      "clock": "Q4 0:18",
+      "type": "foul",
+      "side": "home",
+      "playerId": "harrison-barnes",
+      "detail": {
+        "personal": 4
+      },
+      "importance": 1
+    },
+    {
+      "id": "e118-made-ft",
+      "t": 2960,
+      "clock": "Q4 0:10",
+      "type": "made_ft",
+      "side": "away",
+      "playerId": "lebron-james",
+      "detail": {
+        "points": 1,
+        "made": 1,
+        "attempted": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e119-foul",
+      "t": 2964,
+      "clock": "Q4 0:06",
+      "type": "foul",
+      "side": "away",
+      "playerId": "tristan-thompson",
+      "detail": {
+        "personal": 4
+      },
+      "importance": 1
+    },
+    {
+      "id": "e120-period-end",
+      "t": 2970,
+      "clock": "Q4 0:00",
+      "type": "period_end",
+      "detail": {
+        "period": 4
+      },
+      "importance": 2
+    },
+    {
+      "id": "e121-full-time",
+      "t": 2970,
+      "clock": "Q4 0:00",
+      "type": "full_time",
+      "detail": {},
+      "importance": 3
+    }
+  ],
+  "notes": [
+    {
+      "id": "gsw-73-9",
+      "text": "Golden State went 73–9 this season, the best regular-season record in NBA history.",
+      "tags": [
+        "home"
+      ],
+      "interest": 0.8
+    },
+    {
+      "id": "cle-3-1",
+      "text": "Cleveland trailed this series 3–1. No team has ever come back from 3–1 down in the NBA Finals.",
+      "tags": [
+        "away"
+      ],
+      "interest": 0.9
+    },
+    {
+      "id": "cle-drought",
+      "text": "Cleveland has not won a major professional sports title since 1964.",
+      "tags": [
+        "away"
+      ],
+      "interest": 0.75
+    },
+    {
+      "id": "curry-mvp",
+      "text": "Stephen Curry is the first unanimous MVP in NBA history.",
+      "tags": [
+        "stephen-curry"
+      ],
+      "interest": 0.6
+    },
+    {
+      "id": "first-3-1",
+      "text": "Cleveland are the first team to win the NBA Finals after trailing 3–1.",
+      "tags": [
+        "away"
+      ],
+      "interest": 1,
+      "when": {
+        "type": "full_time"
+      }
+    },
+    {
+      "id": "cle-52-years",
+      "text": "Cleveland's first major sports title since 1964 ends a 52-year wait.",
+      "tags": [
+        "away"
+      ],
+      "interest": 0.9,
+      "when": {
+        "type": "full_time"
+      }
+    },
+    {
+      "id": "lebron-triple-double",
+      "text": "LeBron James finishes with a triple-double: 27 points, 11 rebounds and 11 assists.",
+      "tags": [
+        "lebron-james"
+      ],
+      "interest": 0.95,
+      "when": {
+        "type": "full_time"
+      }
+    }
+  ]
+}

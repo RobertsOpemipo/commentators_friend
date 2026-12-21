@@ -10,6 +10,7 @@ import {
   type SideId,
 } from "@/stats-store";
 import { fact, ordinal, type RuleContext, type SportRules } from "../types";
+import { possessive, scoreLine, team, who } from "./shared";
 
 /**
  * Football rules. Every number in every text is computed from the store as of event `i`,
@@ -43,11 +44,6 @@ export const footballRules: SportRules = (ctx) => {
 };
 
 // ─── helpers ────────────────────────────────────────────────────────────────
-
-const who = (ctx: RuleContext, id: string | undefined) => ctx.store.person(id)?.shortName ?? "";
-const team = (ctx: RuleContext, side: SideId | undefined) => ctx.store.sideName(side);
-const scoreLine = (ctx: RuleContext, s: Record<SideId, number>) =>
-  `${team(ctx, "home")} ${s.home}–${s.away} ${team(ctx, "away")}`;
 
 function goalkeeper(ctx: RuleContext, side: SideId) {
   return ctx.store.fixture.participants.find((p) => p.side === side && p.starter && p.position === "Goalkeeper");
@@ -104,7 +100,7 @@ function goal(ctx: RuleContext): Fact[] {
   const before0 = store.person(pid)?.before ?? {};
   if (before0.tournamentGoals !== undefined) {
     const total = before0.tournamentGoals + inMatch;
-    facts.push(fact(ctx, { key: "tournament-goals", text: `${name}'s ${ordinal(total)} goal of the tournament.`, interest: 0.6, tags }));
+    facts.push(fact(ctx, { key: "tournament-goals", text: `${possessive(name)} ${ordinal(total)} goal of the tournament.`, interest: 0.6, tags }));
   }
   if (before0.wcGoals !== undefined) {
     const total = before0.wcGoals + inMatch;
@@ -236,7 +232,7 @@ function substitution(ctx: RuleContext): Fact[] {
   }
 
   const n = countUpTo(store, i, { type: "sub", side });
-  facts.push(fact(ctx, { key: "sub-count", text: `${team(ctx, side)}'s ${ordinal(n)} substitution.`, interest: 0.25, tags: [side] }));
+  facts.push(fact(ctx, { key: "sub-count", text: `${possessive(team(ctx, side))} ${ordinal(n)} substitution.`, interest: 0.25, tags: [side] }));
   return facts;
 }
 
@@ -301,7 +297,7 @@ function shootoutKick(ctx: RuleContext): Fact[] {
     facts.push(fact(ctx, { key: "kick", text: `${name} scores. Shootout: ${scoreLine(ctx, s)}.`, interest: 0.7, tags }));
   } else if (event.detail.outcome === "Saved") {
     const keeper = goalkeeper(ctx, store.opposite(side));
-    facts.push(fact(ctx, { key: "kick", text: `${name}'s penalty is saved by ${keeper?.shortName ?? "the keeper"}!`, interest: 0.85, tags }));
+    facts.push(fact(ctx, { key: "kick", text: `${possessive(name)} penalty is saved by ${keeper?.shortName ?? "the keeper"}!`, interest: 0.85, tags }));
   } else {
     facts.push(fact(ctx, { key: "kick", text: `${name} misses!`, interest: 0.85, tags }));
   }

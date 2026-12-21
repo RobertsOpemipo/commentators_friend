@@ -1,4 +1,4 @@
-import type { EventType, MatchEvent, SideId } from "./types";
+import type { EventType, MatchEvent, SideId, Sport } from "./types";
 
 /**
  * Pure queries over a fixture's events, "as of" an event index (inclusive).
@@ -7,6 +7,7 @@ import type { EventType, MatchEvent, SideId } from "./types";
  */
 
 type HasEvents = { fixture: { events: MatchEvent[] } };
+type HasFixture = { fixture: { sport: Sport; events: MatchEvent[] } };
 
 export type EventFilter = {
   type?: EventType | EventType[];
@@ -39,6 +40,30 @@ export function goalsScore(store: HasEvents, upto: number): Score {
   const score: Score = { home: 0, away: 0 };
   for (const e of eventsUpTo(store, upto, { type: "goal" })) if (e.side) score[e.side]++;
   return score;
+}
+
+/** Basketball points as of `upto`: every made shot and free throw carries its `points`. */
+export function pointsScore(store: HasEvents, upto: number): Score {
+  const score: Score = { home: 0, away: 0 };
+  for (const e of eventsUpTo(store, upto, { type: ["made_2", "made_3", "made_ft"] })) {
+    if (e.side && typeof e.detail.points === "number") score[e.side] += e.detail.points;
+  }
+  return score;
+}
+
+/** What the scoreboard shows for each sport. UFC has no score, so it counts knockdowns. */
+export function sportScore(store: HasFixture, upto: number): Score & { label?: string } {
+  switch (store.fixture.sport) {
+    case "football":
+      return goalsScore(store, upto);
+    case "basketball":
+      return pointsScore(store, upto);
+    case "ufc": {
+      const kd: Score = { home: 0, away: 0 };
+      for (const e of eventsUpTo(store, upto, { type: "knockdown" })) if (e.side) kd[e.side]++;
+      return { ...kd, label: "KD" };
+    }
+  }
 }
 
 export type Shootout = Score & { kicks: Record<SideId, number> };

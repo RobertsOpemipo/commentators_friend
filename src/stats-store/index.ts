@@ -1,4 +1,6 @@
+import finalsG7 from "./fixtures/basketball/2016-finals-g7.json";
 import wcFinal2022 from "./fixtures/football/2022-wc-final.json";
+import ufc205 from "./fixtures/ufc/ufc-205-main-event.json";
 import { fixtureSchema } from "./schema";
 import type { Fixture, MatchEvent, Participant, SideId } from "./types";
 
@@ -10,6 +12,8 @@ export * from "./queries";
 /** Every replayable match. Add new fixtures here. */
 const RAW_FIXTURES: Record<string, unknown> = {
   "2022-wc-final": wcFinal2022,
+  "2016-finals-g7": finalsG7,
+  "ufc-205-main-event": ufc205,
 };
 
 export type FixtureSummary = Pick<Fixture, "id" | "sport" | "title" | "competition" | "date">;
