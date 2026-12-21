@@ -15,6 +15,7 @@ export const SHORTCUTS = [
   { keys: "← →", label: "Scrub 1 min" },
   { keys: "[ ]", label: "Speed" },
   { keys: "S", label: "Spotting board" },
+  { keys: "M", label: "Mic" },
 ] as const;
 
 const SLIDER_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"]);
@@ -43,6 +44,7 @@ export function useShortcuts(store: ConsoleStore) {
         "[": s.slower,
         "]": s.faster,
         s: s.toggleBoard,
+        m: s.toggleMic,
         ...(s.board ? { Escape: s.closeBoard } : {}),
       };
       const action = actions[e.key.length === 1 ? e.key.toLowerCase() : e.key];

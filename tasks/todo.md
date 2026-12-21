@@ -103,8 +103,10 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 7 — Mic listener
 
-- [ ] **T7.1 Speech hook**: feature-detected `SpeechRecognition`, permission handling, `M` toggle, hidden when unsupported.
-- [ ] **T7.2 Said-log matcher**: matches transcript to fact tags/numbers → `ranker.markSaid`; topic boost. Unit tests with sample transcripts.
+- [x] **T7.1 Speech hook**: feature-detected `SpeechRecognition`, permission handling, `M` toggle, hidden when unsupported.
+  - Done: `mic-listener/use-mic.ts` (restarts after silences; a refused permission shows "Mic blocked" and stops). Header button with a live dot; `M` does nothing where speech recognition is missing. E2E drives it with a stand-in speech engine (`e2e/mic.spec.ts`).
+- [x] **T7.2 Said-log matcher**: matches transcript to fact tags/numbers → `ranker.markSaid`; topic boost. Unit tests with sample transcripts.
+  - Done: `mic-listener/match.ts`. Names are matched by full, short, or a unique first/last name (shared surnames and everyday words such as "Love" need the full name). A card counts as said when the phrase names who it is about and states every number on it (in digits or words), or for a card with no numbers, shares two of its words. Said cards go to the Said log marked "(heard)"; named players' topics cool down through `markSaid`. No topic *boost*: it would contradict "never hand me a fact I just said"; the cooldown is the topic effect. Tests: `tests/mic-listener/match.test.ts`, `tests/ui/console-store.test.ts`.
 
 ## Phase 8 — Landing + ship  ⟶ **checkpoint 3**
 

@@ -1,8 +1,9 @@
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { ReplaySource, SPEEDS, type Clock, type Speed } from "@/match-engine";
-import { dismiss, expire, initialRankerState, offer, togglePin, markUsed, type Card, type RankerState } from "@/ranker";
+import { dismiss, expire, initialRankerState, markSaid, offer, togglePin, markUsed, type Card, type RankerState } from "@/ranker";
 import { loadFixture, shootoutScore, sportScore, type MatchEvent, type Score, type Shootout, type Store } from "@/stats-store";
 import { factsForEvent } from "@/trigger-engine";
+import { matchTranscript } from "@/mic-listener/match";
 
 /** Everything the booth renders. Updated once per animation frame at most. */
 export type ConsoleState = {
@@ -31,8 +32,18 @@ export type ConsoleState = {
   aiWording: boolean;
   /** Spotting board panel open (S). */
   board: boolean;
+  /** Mic listener on (M). Needs browser speech recognition and permission. */
+  mic: boolean;
+  /** The browser refused the mic permission. */
+  micBlocked: boolean;
+  /** Last phrases heard, newest first, with the cards each one counted as said. */
+  heard: HeardPhrase[];
 
   toggleBoard: () => void;
+  toggleMic: () => void;
+  micWasBlocked: () => void;
+  /** A finished phrase from the mic: cards it covers go to the Said log, its topics cool down. */
+  hear: (transcript: string) => void;
   closeBoard: () => void;
   toggleSound: () => void;
   toggleAiWording: () => void;
@@ -54,6 +65,9 @@ export type ConsoleState = {
 };
 
 export type ConsoleStore = StoreApi<ConsoleState>;
+
+export type HeardPhrase = { id: number; text: string; factIds: string[]; tags: string[] };
+const HEARD_LIMIT = 3;
 
 const RECENT_LIMIT = 8;
 
@@ -91,6 +105,9 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       sound: false,
       aiWording: true,
       board: false,
+      mic: false,
+      micBlocked: false,
+      heard: [],
       ...derived(store, -1),
 
       play: () => {
@@ -105,6 +122,24 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       toggleSound: () => set({ sound: !get().sound }),
       toggleBoard: () => set({ board: !get().board }),
       closeBoard: () => set({ board: false }),
+      toggleMic: () => {
+        // Nothing to switch on where the browser can't recognise speech (the button is hidden there too).
+        if (typeof window === "undefined" || !("SpeechRecognition" in window || "webkitSpeechRecognition" in window)) return;
+        set({ mic: !get().mic, micBlocked: false });
+      },
+      micWasBlocked: () => set({ mic: false, micBlocked: true }),
+      hear: (transcript) => {
+        const text = transcript.trim();
+        if (!text) return;
+        const state = get();
+        const heard = matchTranscript(store, text, state.ranker.visible);
+        let ranker = state.ranker;
+        // Cards said out loud leave the screen exactly as if "Use" had been pressed.
+        for (const id of heard.factIds) ranker = markUsed(ranker, id);
+        if (heard.tags.length) ranker = markSaid(ranker, { tags: heard.tags, t: source.t });
+        const entry = { id: (state.heard[0]?.id ?? 0) + 1, text, ...heard };
+        set({ ranker, heard: [entry, ...state.heard].slice(0, HEARD_LIMIT) });
+      },
       toggleAiWording: () => set({ aiWording: !get().aiWording }),
       setSpeed: (speed) => {
         source.setSpeed(speed);

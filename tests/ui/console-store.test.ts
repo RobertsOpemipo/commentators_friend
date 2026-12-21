@@ -116,3 +116,30 @@ describe("console store", () => {
     expect(s().shootout).toMatchObject({ home: 4, away: 2 });
   });
 });
+
+describe("mic listener in the console", () => {
+  it("moves a card the commentator says to the Said log and cools the topic", () => {
+    const { s, run } = setup();
+    s().play();
+    run(16);
+    const card = s().ranker.visible.find((c) => c.text.startsWith("Messi makes his 26th"))!;
+    expect(card).toBeDefined();
+    s().hear("And it's a 26th World Cup game for Lionel Messi, a record");
+    expect(s().ranker.visible.map((c) => c.id)).not.toContain(card.id);
+    expect(s().ranker.said[0].id).toBe(card.id);
+    expect(s().ranker.saidTags["lionel-messi"]).toBeDefined();
+    expect(s().heard[0]).toMatchObject({ factIds: [card.id], tags: ["lionel-messi"] });
+  });
+
+  it("keeps cards when the phrase only names a player, and remembers the last 3 phrases", () => {
+    const { s, run } = setup();
+    s().play();
+    run(16);
+    const before = s().ranker.visible.length;
+    for (const p of ["Messi on the ball", "Mbappé waiting", "Di María wide", "Lloris ready"]) s().hear(p);
+    expect(s().ranker.visible).toHaveLength(before);
+    expect(s().heard.map((h) => h.text)).toEqual(["Lloris ready", "Di María wide", "Mbappé waiting"]);
+    s().hear("   ");
+    expect(s().heard).toHaveLength(3);
+  });
+});

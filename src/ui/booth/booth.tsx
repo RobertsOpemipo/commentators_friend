@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { watchAt } from "@/trigger-engine";
 import { SpottingBoard } from "../board/spotting-board";
+import { useMic, useMicSupported } from "@/mic-listener/use-mic";
 import { createConsoleStore, type ConsoleStore } from "../console-store";
 import { duration, spring } from "../motion";
 import { playCardSound } from "../sounds";
@@ -97,6 +98,7 @@ function Header() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <CommandPalette />
+        <MicButton />
         <button
           type="button"
           onClick={toggleBoard}
@@ -197,6 +199,39 @@ function BoardPanel() {
   );
 }
 
+/** M: listen to the commentator. Hidden where the browser has no speech recognition. */
+function MicButton() {
+  const supported = useMicSupported();
+  const on = useConsole((s) => s.mic);
+  const blocked = useConsole((s) => s.micBlocked);
+  const toggle = useConsole((s) => s.toggleMic);
+  const hear = useConsole((s) => s.hear);
+  const wasBlocked = useConsole((s) => s.micWasBlocked);
+  const status = useMic(on, hear, wasBlocked);
+  if (!supported) return null;
+
+  const label = blocked ? "Mic blocked" : status === "listening" ? "Listening" : status === "error" ? "Mic error" : on ? "Mic starting" : "Mic off";
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={on}
+      title={
+        blocked
+          ? "The browser refused the microphone. Allow it in the site settings (the icon in the address bar), then press M."
+          : "Listen as you commentate: cards you say move to the Said log, and topics you cover cool down. Speech is turned into text by your browser."
+      }
+      className="flex min-h-9 items-center gap-2 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+    >
+      <span
+        aria-hidden
+        className={`size-2 rounded-full ${status === "listening" ? "watch-dot" : blocked || status === "error" ? "bg-[#eb6263]" : "bg-ink-faint"}`}
+      />
+      {label}
+    </button>
+  );
+}
+
 function Timeline() {
   const recent = useConsole((s) => s.recent);
   const store = useConsole((s) => s.store);
@@ -230,11 +265,15 @@ function Timeline() {
 
 function SaidLog() {
   const said = useConsole((s) => s.ranker.said);
+  const heard = useConsole((s) => s.heard);
+  const mic = useConsole((s) => s.mic);
+  const byMic = new Set(heard.flatMap((h) => h.factIds));
   return (
     <section aria-labelledby="said-h">
       <h2 id="said-h" className="mb-2 text-sm font-semibold">
         Said <span className="font-normal text-ink-muted">({said.length})</span>
       </h2>
+      {(mic || heard.length > 0) && <Heard />}
       <ol className="flex flex-col gap-1.5 text-sm text-ink-muted" data-testid="said-log">
         {said.map((c) => (
           <motion.li
@@ -245,11 +284,33 @@ function SaidLog() {
             className="border-l-2 border-accent/60 pl-2.5"
           >
             {c.text}
+            {byMic.has(c.id) && <span className="ml-2 text-xs text-ink-muted">(heard)</span>}
           </motion.li>
         ))}
         {said.length === 0 && <li className="text-ink-muted">Cards you use land here, so you don&apos;t repeat them.</li>}
       </ol>
     </section>
+  );
+}
+
+/** The last phrase the mic heard, so the commentator can see what it understood. */
+function Heard() {
+  const last = useConsole((s) => s.heard[0]);
+  return (
+    <p className="mb-3 text-sm" aria-live="polite" data-testid="heard">
+      {last ? (
+        <>
+          <span className="text-ink-muted">Heard </span>
+          <q className="text-ink italic">{last.text}</q>
+          <span className="text-ink-muted">
+            {" "}
+            {last.factIds.length === 1 ? "matched 1 card" : last.factIds.length > 1 ? `matched ${last.factIds.length} cards` : "matched no card"}
+          </span>
+        </>
+      ) : (
+        <span className="text-ink-muted">Listening. Say a card and it moves here.</span>
+      )}
+    </p>
   );
 }
 

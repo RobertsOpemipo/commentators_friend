@@ -81,6 +81,7 @@ Presets live in `src/ui/motion.ts`; components never carry their own spring valu
 | Momentum | The step line grows with the replay |
 | Match switch | Accent blends to the new sport's colour |
 | Tally light | Lit while the replay runs |
+| Mic (M) | The header dot pulses while listening; a card you say takes the same flight to the Said log as "Use", marked "(heard)" |
 | Spotting board (S) | Panel springs in from the right; not modal, so booth shortcuts keep working |
 | Milestone close | A soft accent ring pulses out from the player's shirt number (1.8 s loop, transform + opacity); a pulsing dot marks each "On watch" line |
 
