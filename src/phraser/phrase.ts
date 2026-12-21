@@ -75,7 +75,7 @@ export type Attempt =
   | { outcome: "rejected"; reply: string; reason: string }
   | { outcome: "error"; error: string };
 
-/** One rewrite per fact per server instance: bounded cost, instant repeats. */
+/** One rewrite per fact per server instance: bounded cost, instant repeats. Errors are not kept. */
 const cache = new Map<string, Promise<Attempt>>();
 
 /** Like phrase, with the reason when there is no rewrite. Shares phrase's cache. */
@@ -85,6 +85,10 @@ export function attempt(sport: string, fact: Pick<Fact, "id" | "text">): Promise
   if (!hit) {
     hit = rewrite(sport, fact.text);
     cache.set(key, hit);
+    // A gateway error (no credit, outage) may clear up: let the next request try again.
+    void hit.then((out) => {
+      if (out.outcome === "error") cache.delete(key);
+    });
   }
   return hit;
 }

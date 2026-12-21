@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const generateText = vi.fn();
 vi.mock("ai", () => ({ generateText: (...args: unknown[]) => generateText(...args) }));
 
-const { findFact, phrase, phraserAvailable } = await import("@/phraser/phrase");
+const { attempt, findFact, phrase, phraserAvailable } = await import("@/phraser/phrase");
 
 const KYRIE = { id: "x", text: "Kyrie gives Cleveland the lead with 53 seconds left." };
 let n = 0;
@@ -54,6 +54,23 @@ describe("phrase", () => {
     await Promise.all([phrase("basketball", fact), phrase("basketball", fact)]);
     await phrase("basketball", fact);
     expect(generateText).toHaveBeenCalledTimes(1);
+  });
+
+  it("tries again after a gateway error, and says why", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const fact = fresh();
+    generateText.mockRejectedValueOnce(new Error("add a credit card"));
+    expect(await attempt("basketball", fact)).toEqual({ outcome: "error", error: "add a credit card" });
+    await Promise.resolve();
+    generateText.mockResolvedValue({ text: "Cleveland ahead, 53 seconds left!" });
+    expect(await phrase("basketball", fact)).toBe("Cleveland ahead, 53 seconds left!");
+    expect(generateText).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
+  });
+
+  it("explains a rejection", async () => {
+    generateText.mockResolvedValue({ text: "Cleveland ahead, 50 seconds left!" });
+    expect(await attempt("basketball", fresh())).toMatchObject({ outcome: "rejected", reply: "Cleveland ahead, 50 seconds left!" });
   });
 
   it("sends the fact as data with the rules as instructions", async () => {
