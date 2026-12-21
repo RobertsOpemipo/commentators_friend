@@ -63,6 +63,8 @@ Spotter │ Match title            Search ⌘K  Sounds  Change match  ● Replay
 
 Left-aligned throughout. On phones the side column drops below, card buttons sit under the text, and the transport sticks to the bottom of the screen.
 
+The prep page (`/prep/<sport>/<match>`) is the same board at full width: two side panels (a fighter per panel for UFC), each row a shirt-number disc, name, position, the respelling with a play button, pre-match figures, and a note line. Storylines and a notes pad follow.
+
 Cards are broadcast lower-thirds: an accent slab holds the 1/2/3 key (a real sequence: rank and shortcut), the text sits on a panel, and the countdown drains along the bottom.
 
 ## Motion
@@ -79,7 +81,9 @@ Presets live in `src/ui/motion.ts`; components never carry their own spring valu
 | Momentum | The step line grows with the replay |
 | Match switch | Accent blends to the new sport's colour |
 | Tally light | Lit while the replay runs |
+| Spotting board (S) | Panel springs in from the right; not modal, so booth shortcuts keep working |
+| Milestone close | A soft accent ring pulses out from the player's shirt number (1.8 s loop, transform + opacity); a pulsing dot marks each "On watch" line |
 
-Reduced motion: `MotionConfig reducedMotion="user"` drops transforms and keeps fades; the countdown, odometer roll, flash and accent blend are switched off in CSS. Every state change still shows.
+Reduced motion: `MotionConfig reducedMotion="user"` drops transforms and keeps fades; the countdown, odometer roll, flash, accent blend and watch pulse are switched off in CSS (the ring stays, still). Every state change still shows.
 
 Sounds (new card, milestone) are synthesised with Web Audio and **off by default**.

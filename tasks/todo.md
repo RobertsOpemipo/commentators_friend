@@ -96,8 +96,10 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 6 — Spotting board
 
-- [ ] **T6.1 `/prep/[sport]/[matchId]`**: roster/fight card, numbers, positions, form, storylines from fixture; notes saved to localStorage.
-- [ ] **T6.2 Pronunciation** (fixture field + `speechSynthesis` play button) and milestone pulse rings; `S` toggles board in the booth.
+- [x] **T6.1 `/prep/[sport]/[matchId]`**: roster/fight card, numbers, positions, form, storylines from fixture; notes saved to localStorage.
+  - Done: `stats-store/board.ts` (sides, keeper first then shirt number; storylines; figure labels), `ui/board/spotting-board.tsx`, `ui/use-notes.ts` (per-player line + match pad, `useSyncExternalStore`). Basketball fixture gained shirt numbers and positions; football gained 21 more pronunciations (both via the generator scripts).
+- [x] **T6.2 Pronunciation** (fixture field + `speechSynthesis` play button) and milestone pulse rings; `S` toggles board in the booth.
+  - Done: `ui/use-speech.ts` (button hidden without the Web Speech API); `trigger-engine/watch.ts` keeps what each player or side is close to (cleared when it happens, on a red, or at full time); the booth panel lists "On watch" and rings those players. Shortcuts now work while the replay slider has focus (it keeps its arrow keys). Tests: `tests/board/board.test.ts`, `e2e/board.spec.ts`.
 
 ## Phase 7 — Mic listener
 

@@ -79,6 +79,8 @@ function Palette({ onClose }: { onClose: () => void }) {
     return [
       { id: "play", group: "Replay", label: store.getState().playing ? "Pause" : "Play", hint: "Space", run: s.toggle },
       ...SPEEDS.map((sp) => ({ id: `speed-${sp}`, group: "Replay", label: `Speed ${sp}×`, run: () => s.setSpeed(sp) })),
+      { id: "board", group: "Prep", label: "Spotting board", hint: "S", run: s.toggleBoard },
+      { id: "prep", group: "Prep", label: "Open the prep page", run: () => router.push(`/prep/${fixture.sport}/${fixture.id}`) },
       { id: "sound", group: "Settings", label: sound ? "Turn UI sounds off" : "Turn UI sounds on", run: s.toggleSound },
       { id: "ai", group: "Settings", label: aiWording ? "Turn AI wording off" : "Turn AI wording on", run: s.toggleAiWording },
       ...fixture.participants

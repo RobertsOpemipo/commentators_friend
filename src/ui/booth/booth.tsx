@@ -2,7 +2,9 @@
 
 import { AnimatePresence, LayoutGroup, motion, MotionConfig } from "motion/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { watchAt } from "@/trigger-engine";
+import { SpottingBoard } from "../board/spotting-board";
 import { createConsoleStore, type ConsoleStore } from "../console-store";
 import { duration, spring } from "../motion";
 import { playCardSound } from "../sounds";
@@ -44,6 +46,7 @@ export function Booth({ fixtureId }: { fixtureId: string }) {
             </div>
             <Footer />
           </div>
+          <BoardPanel />
         </LayoutGroup>
       </MotionConfig>
     </ConsoleContext>
@@ -78,6 +81,8 @@ function Header() {
   const toggleSound = useConsole((s) => s.toggleSound);
   const aiWording = useConsole((s) => s.aiWording);
   const toggleAiWording = useConsole((s) => s.toggleAiWording);
+  const board = useConsole((s) => s.board);
+  const toggleBoard = useConsole((s) => s.toggleBoard);
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -92,6 +97,15 @@ function Header() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <CommandPalette />
+        <button
+          type="button"
+          onClick={toggleBoard}
+          aria-pressed={board}
+          aria-controls="spotting-board"
+          className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+        >
+          Spotting board
+        </button>
         <button
           type="button"
           onClick={toggleAiWording}
@@ -122,6 +136,64 @@ function Header() {
         </span>
       </div>
     </header>
+  );
+}
+
+/**
+ * The spotting board as a side panel (S). Not modal: the booth keeps its shortcuts while it is
+ * open, so a commentator can glance at it and carry on. Players near a milestone pulse.
+ */
+function BoardPanel() {
+  const open = useConsole((s) => s.board);
+  const close = useConsole((s) => s.closeBoard);
+  const fixture = useConsole((s) => s.store.fixture);
+  const watch = useConsole((s) => watchAt(s.store, s.cursor));
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  // Opening moves focus to the panel so screen readers announce it; Space still plays.
+  useEffect(() => {
+    if (open) heading.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.aside
+          id="spotting-board"
+          aria-labelledby="board-h"
+          key="board"
+          initial={{ x: "100%", opacity: 0.6 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: "100%", opacity: 0, transition: { duration: duration.base } }}
+          transition={spring.enter}
+          className="fixed inset-y-0 right-0 z-30 flex w-full max-w-md flex-col border-l border-hairline bg-glass/95 shadow-[-24px_0_48px_rgba(0,0,0,0.45)] backdrop-blur-md"
+        >
+          <div className="flex items-center justify-between gap-3 border-b border-hairline px-5 py-3">
+            <h2 id="board-h" ref={heading} tabIndex={-1} className="semi-condensed text-xl font-extrabold focus:outline-none">
+              Spotting board
+            </h2>
+            <div className="flex items-center gap-1">
+              <Link
+                href={`/prep/${fixture.sport}/${fixture.id}`}
+                className="min-h-9 content-center rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink"
+              >
+                Prep page
+              </Link>
+              <button
+                type="button"
+                onClick={close}
+                className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink"
+              >
+                Close <kbd className="semi-condensed ml-1 font-semibold text-ink">S</kbd>
+              </button>
+            </div>
+          </div>
+          <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+            <SpottingBoard fixtureId={fixture.id} watch={watch} mode="panel" />
+          </div>
+        </motion.aside>
+      )}
+    </AnimatePresence>
   );
 }
 

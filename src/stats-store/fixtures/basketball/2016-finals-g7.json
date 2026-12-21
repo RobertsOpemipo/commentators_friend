@@ -24,6 +24,8 @@
       "name": "Festus Ezeli",
       "shortName": "Ezeli",
       "side": "home",
+      "number": 31,
+      "position": "Center",
       "starter": true,
       "pronunciation": "eh-ZEL-ee",
       "before": {}
@@ -33,6 +35,8 @@
       "name": "Tristan Thompson",
       "shortName": "T. Thompson",
       "side": "away",
+      "number": 13,
+      "position": "Center",
       "starter": true,
       "before": {}
     },
@@ -41,6 +45,8 @@
       "name": "LeBron James",
       "shortName": "LeBron",
       "side": "away",
+      "number": 23,
+      "position": "Small forward",
       "starter": true,
       "pronunciation": "luh-BRON",
       "before": {}
@@ -50,6 +56,8 @@
       "name": "J.R. Smith",
       "shortName": "J.R. Smith",
       "side": "away",
+      "number": 5,
+      "position": "Shooting guard",
       "starter": true,
       "before": {}
     },
@@ -58,7 +66,10 @@
       "name": "Stephen Curry",
       "shortName": "Curry",
       "side": "home",
+      "number": 30,
+      "position": "Point guard",
       "starter": true,
+      "pronunciation": "STEF-en KUR-ee",
       "before": {}
     },
     {
@@ -66,6 +77,8 @@
       "name": "Kyrie Irving",
       "shortName": "Kyrie",
       "side": "away",
+      "number": 2,
+      "position": "Point guard",
       "starter": true,
       "pronunciation": "KY-ree",
       "before": {}
@@ -75,6 +88,8 @@
       "name": "Klay Thompson",
       "shortName": "Klay",
       "side": "home",
+      "number": 11,
+      "position": "Shooting guard",
       "starter": true,
       "before": {}
     },
@@ -83,6 +98,8 @@
       "name": "Draymond Green",
       "shortName": "Draymond",
       "side": "home",
+      "number": 23,
+      "position": "Power forward",
       "starter": true,
       "pronunciation": "DRAY-mund",
       "before": {}
@@ -92,6 +109,8 @@
       "name": "Harrison Barnes",
       "shortName": "Barnes",
       "side": "home",
+      "number": 40,
+      "position": "Small forward",
       "starter": true,
       "before": {}
     },
@@ -100,6 +119,8 @@
       "name": "Kevin Love",
       "shortName": "Love",
       "side": "away",
+      "number": 0,
+      "position": "Power forward",
       "starter": true,
       "before": {}
     },
@@ -108,6 +129,8 @@
       "name": "Andre Iguodala",
       "shortName": "Iguodala",
       "side": "home",
+      "number": 9,
+      "position": "Small forward",
       "starter": false,
       "pronunciation": "ig-woh-DAH-luh",
       "before": {}
@@ -117,6 +140,8 @@
       "name": "Richard Jefferson",
       "shortName": "Jefferson",
       "side": "away",
+      "number": 24,
+      "position": "Small forward",
       "starter": false,
       "before": {}
     },
@@ -125,6 +150,8 @@
       "name": "Anderson Varejao",
       "shortName": "Varejão",
       "side": "home",
+      "number": 18,
+      "position": "Center",
       "starter": false,
       "pronunciation": "vah-reh-ZHOW",
       "before": {}
@@ -134,6 +161,8 @@
       "name": "Shaun Livingston",
       "shortName": "Livingston",
       "side": "home",
+      "number": 34,
+      "position": "Point guard",
       "starter": false,
       "before": {}
     },
@@ -142,6 +171,8 @@
       "name": "Iman Shumpert",
       "shortName": "Shumpert",
       "side": "away",
+      "number": 4,
+      "position": "Shooting guard",
       "starter": false,
       "pronunciation": "ih-MAHN",
       "before": {}
@@ -151,7 +182,10 @@
       "name": "Leandro Barbosa",
       "shortName": "Barbosa",
       "side": "home",
+      "number": 19,
+      "position": "Shooting guard",
       "starter": false,
+      "pronunciation": "lee-AN-droh bar-BOH-sah",
       "before": {}
     },
     {
@@ -159,7 +193,10 @@
       "name": "Marreese Speights",
       "shortName": "Speights",
       "side": "home",
+      "number": 5,
+      "position": "Center",
       "starter": false,
+      "pronunciation": "mah-REES SPAYTS",
       "before": {}
     },
     {
@@ -167,6 +204,8 @@
       "name": "Mo Williams",
       "shortName": "Mo Williams",
       "side": "away",
+      "number": 52,
+      "position": "Point guard",
       "starter": false,
       "before": {}
     }

@@ -26,26 +26,26 @@ const EXPECTED_FINAL = { CLE: 93, GSW: 89 };
 
 // ─── Layer 2: curated ───────────────────────────────────────────────────────────
 
-/** NBA name → id, short name, pronunciation. Short names must be unique within the game. */
+/** NBA name → jersey number and position in the 2016 Finals, id, short name, pronunciation. Short names must be unique within the game. */
 const PEOPLE = {
-  "LeBron James": { id: "lebron-james", short: "LeBron", say: "luh-BRON" },
-  "Kyrie Irving": { id: "kyrie-irving", short: "Kyrie", say: "KY-ree" },
-  "Kevin Love": { id: "kevin-love", short: "Love" },
-  "Tristan Thompson": { id: "tristan-thompson", short: "T. Thompson" },
-  "JR Smith": { id: "jr-smith", name: "J.R. Smith", short: "J.R. Smith" },
-  "Stephen Curry": { id: "stephen-curry", short: "Curry" },
-  "Klay Thompson": { id: "klay-thompson", short: "Klay" },
-  "Draymond Green": { id: "draymond-green", short: "Draymond", say: "DRAY-mund" },
-  "Andre Iguodala": { id: "andre-iguodala", short: "Iguodala", say: "ig-woh-DAH-luh" },
-  "Festus Ezeli": { id: "festus-ezeli", short: "Ezeli", say: "eh-ZEL-ee" },
-  "Harrison Barnes": { id: "harrison-barnes", short: "Barnes" },
-  "Anderson Varejao": { id: "anderson-varejao", short: "Varejão", say: "vah-reh-ZHOW" },
-  "Leandro Barbosa": { id: "leandro-barbosa", short: "Barbosa" },
-  "Marreese Speights": { id: "marreese-speights", short: "Speights" },
-  "Shaun Livingston": { id: "shaun-livingston", short: "Livingston" },
-  "Iman Shumpert": { id: "iman-shumpert", short: "Shumpert", say: "ih-MAHN" },
-  "Richard Jefferson": { id: "richard-jefferson", short: "Jefferson" },
-  "Mo Williams": { id: "mo-williams", short: "Mo Williams" },
+  "LeBron James": { no: 23, pos: "Small forward", id: "lebron-james", short: "LeBron", say: "luh-BRON" },
+  "Kyrie Irving": { no: 2, pos: "Point guard", id: "kyrie-irving", short: "Kyrie", say: "KY-ree" },
+  "Kevin Love": { no: 0, pos: "Power forward", id: "kevin-love", short: "Love" },
+  "Tristan Thompson": { no: 13, pos: "Center", id: "tristan-thompson", short: "T. Thompson" },
+  "JR Smith": { no: 5, pos: "Shooting guard", id: "jr-smith", name: "J.R. Smith", short: "J.R. Smith" },
+  "Stephen Curry": { no: 30, pos: "Point guard", id: "stephen-curry", short: "Curry", say: "STEF-en KUR-ee" },
+  "Klay Thompson": { no: 11, pos: "Shooting guard", id: "klay-thompson", short: "Klay" },
+  "Draymond Green": { no: 23, pos: "Power forward", id: "draymond-green", short: "Draymond", say: "DRAY-mund" },
+  "Andre Iguodala": { no: 9, pos: "Small forward", id: "andre-iguodala", short: "Iguodala", say: "ig-woh-DAH-luh" },
+  "Festus Ezeli": { no: 31, pos: "Center", id: "festus-ezeli", short: "Ezeli", say: "eh-ZEL-ee" },
+  "Harrison Barnes": { no: 40, pos: "Small forward", id: "harrison-barnes", short: "Barnes" },
+  "Anderson Varejao": { no: 18, pos: "Center", id: "anderson-varejao", short: "Varejão", say: "vah-reh-ZHOW" },
+  "Leandro Barbosa": { no: 19, pos: "Shooting guard", id: "leandro-barbosa", short: "Barbosa", say: "lee-AN-droh bar-BOH-sah" },
+  "Marreese Speights": { no: 5, pos: "Center", id: "marreese-speights", short: "Speights", say: "mah-REES SPAYTS" },
+  "Shaun Livingston": { no: 34, pos: "Point guard", id: "shaun-livingston", short: "Livingston" },
+  "Iman Shumpert": { no: 4, pos: "Shooting guard", id: "iman-shumpert", short: "Shumpert", say: "ih-MAHN" },
+  "Richard Jefferson": { no: 24, pos: "Small forward", id: "richard-jefferson", short: "Jefferson" },
+  "Mo Williams": { no: 52, pos: "Point guard", id: "mo-williams", short: "Mo Williams" },
 };
 
 const NOTES = [
@@ -115,6 +115,8 @@ for (const r of rows) {
       name: cur.name ?? name,
       shortName: cur.short,
       side: sideOf(team),
+      number: cur.no,
+      position: cur.pos,
       starter: !subbedIn.has(name),
       ...(cur.say ? { pronunciation: cur.say } : {}),
       before: {},

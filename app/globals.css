@@ -24,6 +24,8 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* Headings focused by script (to announce a panel) aren't controls: no ring. */
+[tabindex="-1"]:focus-visible { outline: none; }
 
 /* Card countdown: the bar drains over the card's life. Duration and delay are set inline. */
 @keyframes countdown {
@@ -62,4 +64,42 @@ body {
   .countdown { animation: none; opacity: 0.4; }
   .score-flash { animation-duration: 1ms; }
   .odometer-column { transition: none; }
+}
+
+/* Spotting board: a soft ring pulses out from a player near a milestone. Transform + opacity only. */
+@keyframes watch-pulse {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+.watch-ring::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  animation: watch-pulse 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+}
+.watch-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  top: -0.05em;
+}
+.watch-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: watch-pulse 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.watch-text { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .watch-ring::after { animation: none; opacity: 0.35; transform: scale(1.25); }
+  .watch-dot::after { animation: none; opacity: 0; }
 }

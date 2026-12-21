@@ -14,17 +14,22 @@ export const SHORTCUTS = [
   { keys: "P", label: "Pin top card" },
   { keys: "← →", label: "Scrub 1 min" },
   { keys: "[ ]", label: "Speed" },
+  { keys: "S", label: "Spotting board" },
 ] as const;
 
-function isTyping(target: EventTarget | null): boolean {
+const SLIDER_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"]);
+
+/** Keys the focused element needs for itself. A slider keeps its arrows; every other shortcut still works. */
+function isTyping(target: EventTarget | null, key: string): boolean {
   if (!(target instanceof HTMLElement)) return false;
+  if (target instanceof HTMLInputElement && target.type === "range") return SLIDER_KEYS.has(key);
   return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
 }
 
 export function useShortcuts(store: ConsoleStore) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target, e.key)) return;
       const s = store.getState();
       const actions: Record<string, () => void> = {
         " ": s.toggle,
@@ -37,6 +42,8 @@ export function useShortcuts(store: ConsoleStore) {
         ArrowRight: () => s.scrub(SCRUB_SECONDS),
         "[": s.slower,
         "]": s.faster,
+        s: s.toggleBoard,
+        ...(s.board ? { Escape: s.closeBoard } : {}),
       };
       const action = actions[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (!action) return;

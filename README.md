@@ -2,7 +2,7 @@
 
 **Spotter**: an AI co-pilot for sports commentators (football, basketball, UFC). It doesn't commentate. It surfaces the right checked fact at the right second, in a motion-designed, keyboard-first booth console.
 
-Status: Phase 5 built: optional AI wording for cards through Vercel AI Gateway, with every number checked against the original fact. Live: https://spotter-seven-vert.vercel.app/booth (every push to `main` redeploys).
+Status: Phase 6 built: a spotting board for each match (prep page, plus an S panel in the booth with pulsing milestone rings). AI wording (Phase 5) is built but needs AI Gateway credit to switch on. Live: https://spotter-seven-vert.vercel.app/booth (every push to `main` redeploys).
 
 ```bash
 pnpm install

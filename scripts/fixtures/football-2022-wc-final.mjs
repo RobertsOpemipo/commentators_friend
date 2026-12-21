@@ -48,6 +48,31 @@ const PEOPLE = {
   "Theo Bernard François Hernández": { id: "theo-hernandez", short: "Theo" },
 };
 
+/** More pronunciations, by our id, for players whose StatsBomb name has no entry above. */
+const SAY = {
+  "adrien-rabiot": "rah-BYOH",
+  "olivier-giroud": "zhee-ROO",
+  "jules-kounde": "koon-DAY",
+  "ousmane-dembele": "oos-MAHN dem-beh-LAY",
+  "raphael-varane": "vah-RAHN",
+  "theo-hernandez": "TAY-oh er-NAN-dez",
+  "marcus-thuram": "too-RAHM",
+  "kingsley-coman": "koh-MAHN",
+  "eduardo-camavinga": "kah-mah-VEEN-gah",
+  "ibrahima-konate": "koh-nah-TAY",
+  "youssouf-fofana": "foh-FAH-nah",
+  "axel-disasi": "dee-SAH-see",
+  "nicolas-tagliafico": "tah-lyah-FEE-koh",
+  "cristian-romero": "roh-MEH-roh",
+  "nahuel-molina": "nah-WELL moh-LEE-nah",
+  "julian-alvarez": "hoo-LYAHN AHL-vah-res",
+  "paulo-dybala": "dee-BAH-lah",
+  "leandro-paredes": "pah-REH-des",
+  "marcos-acuna": "ah-KOO-nyah",
+  "gonzalo-montiel": "mon-TYEL",
+  "german-pezzella": "peh-ZEH-lah",
+};
+
 const NOTES = [
   // Pre-match storylines (no `when`): spotting board + kickoff.
   { id: "arg-sixth-final", text: "Argentina's 6th World Cup final. They won in 1978 and 1986.", tags: ["home"], interest: 0.6 },
@@ -102,15 +127,17 @@ for (const team of lineups) {
     if (!pos) continue; // unused sub
     const cur = PEOPLE[p.player_name] ?? {};
     const display = p.player_nickname ?? p.player_name;
+    const id = cur.id ?? slug(display);
+    const say = cur.say ?? SAY[id];
     const participant = {
-      id: cur.id ?? slug(display),
+      id,
       name: cur.name ?? display,
       shortName: cur.short ?? display.split(" ").at(-1),
       side: sideOf(team.team_name),
       number: p.jersey_number,
       position: pos.position,
       starter: pos.start_reason === "Starting XI",
-      ...(cur.say ? { pronunciation: cur.say } : {}),
+      ...(say ? { pronunciation: say } : {}),
       before: cur.before ?? {},
     };
     people.set(p.player_name, participant);

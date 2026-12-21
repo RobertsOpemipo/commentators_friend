@@ -8,6 +8,7 @@ export * from "./types";
 export { extractNumbers } from "./types";
 export { fixtureSchema, eventTypesBySport } from "./schema";
 export * from "./queries";
+export { spottingBoard, figures, type Board, type BoardSide } from "./board";
 
 /** Every replayable match. Add new fixtures here. */
 const RAW_FIXTURES: Record<string, unknown> = {

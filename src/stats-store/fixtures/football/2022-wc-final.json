@@ -27,6 +27,7 @@
       "number": 26,
       "position": "Center Forward",
       "starter": false,
+      "pronunciation": "too-RAHM",
       "before": {}
     },
     {
@@ -52,6 +53,7 @@
       "number": 14,
       "position": "Left Defensive Midfield",
       "starter": true,
+      "pronunciation": "rah-BYOH",
       "before": {}
     },
     {
@@ -73,6 +75,7 @@
       "number": 9,
       "position": "Center Forward",
       "starter": true,
+      "pronunciation": "zhee-ROO",
       "before": {}
     },
     {
@@ -83,6 +86,7 @@
       "number": 5,
       "position": "Right Back",
       "starter": true,
+      "pronunciation": "koon-DAY",
       "before": {}
     },
     {
@@ -93,6 +97,7 @@
       "number": 11,
       "position": "Right Wing",
       "starter": true,
+      "pronunciation": "oos-MAHN dem-beh-LAY",
       "before": {}
     },
     {
@@ -103,6 +108,7 @@
       "number": 4,
       "position": "Right Center Back",
       "starter": true,
+      "pronunciation": "vah-RAHN",
       "before": {}
     },
     {
@@ -124,6 +130,7 @@
       "number": 22,
       "position": "Left Back",
       "starter": true,
+      "pronunciation": "TAY-oh er-NAN-dez",
       "before": {}
     },
     {
@@ -134,6 +141,7 @@
       "number": 3,
       "position": "Right Back",
       "starter": false,
+      "pronunciation": "dee-SAH-see",
       "before": {}
     },
     {
@@ -144,6 +152,7 @@
       "number": 20,
       "position": "Center Attacking Midfield",
       "starter": false,
+      "pronunciation": "koh-MAHN",
       "before": {}
     },
     {
@@ -176,6 +185,7 @@
       "number": 24,
       "position": "Right Center Back",
       "starter": false,
+      "pronunciation": "koh-nah-TAY",
       "before": {}
     },
     {
@@ -186,6 +196,7 @@
       "number": 13,
       "position": "Left Defensive Midfield",
       "starter": false,
+      "pronunciation": "foh-FAH-nah",
       "before": {}
     },
     {
@@ -207,6 +218,7 @@
       "number": 25,
       "position": "Left Back",
       "starter": false,
+      "pronunciation": "kah-mah-VEEN-gah",
       "before": {}
     },
     {
@@ -254,6 +266,7 @@
       "number": 3,
       "position": "Left Back",
       "starter": true,
+      "pronunciation": "tah-lyah-FEE-koh",
       "before": {}
     },
     {
@@ -264,6 +277,7 @@
       "number": 21,
       "position": "Left Wing Back",
       "starter": false,
+      "pronunciation": "dee-BAH-lah",
       "before": {}
     },
     {
@@ -285,6 +299,7 @@
       "number": 6,
       "position": "Left Center Midfield",
       "starter": false,
+      "pronunciation": "peh-ZEH-lah",
       "before": {}
     },
     {
@@ -317,6 +332,7 @@
       "number": 5,
       "position": "Right Center Midfield",
       "starter": false,
+      "pronunciation": "pah-REH-des",
       "before": {}
     },
     {
@@ -327,6 +343,7 @@
       "number": 8,
       "position": "Left Wing",
       "starter": false,
+      "pronunciation": "ah-KOO-nyah",
       "before": {}
     },
     {
@@ -337,6 +354,7 @@
       "number": 13,
       "position": "Right Center Back",
       "starter": true,
+      "pronunciation": "roh-MEH-roh",
       "before": {}
     },
     {
@@ -358,6 +376,7 @@
       "number": 4,
       "position": "Right Back",
       "starter": false,
+      "pronunciation": "mon-TYEL",
       "before": {}
     },
     {
@@ -368,6 +387,7 @@
       "number": 26,
       "position": "Right Back",
       "starter": true,
+      "pronunciation": "nah-WELL moh-LEE-nah",
       "before": {}
     },
     {
@@ -378,6 +398,7 @@
       "number": 9,
       "position": "Center Forward",
       "starter": true,
+      "pronunciation": "hoo-LYAHN AHL-vah-res",
       "before": {}
     },
     {

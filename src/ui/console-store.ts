@@ -29,7 +29,11 @@ export type ConsoleState = {
   sound: boolean;
   /** Ask the AI phraser to reword cards (numbers checked). On by default; no-op without AI Gateway. */
   aiWording: boolean;
+  /** Spotting board panel open (S). */
+  board: boolean;
 
+  toggleBoard: () => void;
+  closeBoard: () => void;
   toggleSound: () => void;
   toggleAiWording: () => void;
   play: () => void;
@@ -86,6 +90,7 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       consoleMs: 0,
       sound: false,
       aiWording: true,
+      board: false,
       ...derived(store, -1),
 
       play: () => {
@@ -98,6 +103,8 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       },
       toggle: () => (source.playing ? get().pause() : get().play()),
       toggleSound: () => set({ sound: !get().sound }),
+      toggleBoard: () => set({ board: !get().board }),
+      closeBoard: () => set({ board: false }),
       toggleAiWording: () => set({ aiWording: !get().aiWording }),
       setSpeed: (speed) => {
         source.setSpeed(speed);

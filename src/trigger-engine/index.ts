@@ -27,3 +27,4 @@ export function factsForEvent(store: Store, i: number): Fact[] {
 }
 
 export { pregameNotes };
+export { watchAt, type Watch, type WatchList } from "./watch";
