@@ -39,7 +39,7 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
   - Acceptance: rules for goal, card, sub, penalty, big chance, period start/end; ≥ 10 fact types; watchers (e.g. "1 yellow from suspension", "brace → hat-trick watch") that fire before the milestone.
   - Verify: unit tests per rule; every fact's `numbers` match its `text`.
   - Files: `src/trigger-engine/types.ts`, `src/trigger-engine/rules/football.ts`, `src/trigger-engine/watchers.ts`, `src/trigger-engine/index.ts`, `tests/trigger-engine/football.test.ts`
-- [ ] **T1.6 Ranker**
+- [x] **T1.6 Ranker**
   - Acceptance: interest score (rarity, recency, stakes, match moment); dedupe by fact id + similar-tag window; cooldown; max 3 visible; `markSaid(factId | tags)` hook ready for the mic.
   - Verify: unit tests, coverage ≥ 90% for `trigger-engine` and `ranker`.
   - Files: `src/ranker/score.ts`, `src/ranker/queue.ts`, `src/ranker/config.ts`, `src/ranker/index.ts`, `tests/ranker/ranker.test.ts`

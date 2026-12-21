@@ -97,7 +97,7 @@ function goal(ctx: RuleContext): Fact[] {
 
   // Player's goals in this match.
   const inMatch = countUpTo(store, i, { type: "goal", playerId: pid });
-  if (inMatch === 2) facts.push(fact(ctx, { key: "brace", text: `${name} has 2 goals in this match.`, interest: 0.75, tags }));
+  // A brace is covered by the hat-trick watch milestone.
   if (inMatch === 3) facts.push(fact(ctx, { key: "hat-trick", text: `Hat-trick for ${name}!`, interest: 0.95, tags }));
 
   // Running totals from curated pre-match figures.
