@@ -2,7 +2,14 @@
 
 **Spotter**: an AI co-pilot for sports commentators (football, basketball, UFC). It doesn't commentate. It surfaces the right checked fact at the right second, in a motion-designed, keyboard-first booth console.
 
-Status: spec approved, build not started.
+Status: Phase 0 (scaffold) done. Next: Phase 1, the football engine.
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm test       # unit tests
+pnpm e2e        # browser tests (builds first)
+```
 
 - [`spec/SPEC.md`](spec/SPEC.md): the V1 spec (features, motion design, stack, success criteria)
 - [`spec/capability-map.md`](spec/capability-map.md): modules and build order

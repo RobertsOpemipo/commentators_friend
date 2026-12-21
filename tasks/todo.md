@@ -4,11 +4,11 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 0 — Scaffold
 
-- [ ] **T0.1 Next.js app skeleton**
+- [x] **T0.1 Next.js app skeleton**
   - Acceptance: Next 16 + TS strict + Tailwind 4 + pnpm; `pnpm dev` serves a placeholder page; folder layout from the spec exists.
   - Verify: `pnpm build && pnpm typecheck && pnpm lint`
   - Files: `package.json`, `tsconfig.json`, `app/layout.tsx`, `app/(marketing)/page.tsx`, `app/globals.css`
-- [ ] **T0.2 Test tooling**
+- [x] **T0.2 Test tooling**
   - Acceptance: Vitest and Playwright configured; one sample test each passes; `pnpm test` and `pnpm e2e` scripts exist.
   - Verify: `pnpm test && pnpm e2e --trace off`
   - Files: `vitest.config.ts`, `playwright.config.ts`, `tests/smoke.test.ts`, `e2e/smoke.spec.ts`, `package.json`
