@@ -19,15 +19,15 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 1 — Engine (football)
 
-- [ ] **T1.1 Core types + Zod schemas** (`stats-store`)
+- [x] **T1.1 Core types + Zod schemas** (`stats-store`)
   - Acceptance: `Fact`, `MatchEvent`, `Player`/`Team`/`Fighter`, `Fixture` types and schemas; sport is a discriminated union.
   - Verify: unit tests parse a valid fixture and reject a broken one.
   - Files: `src/stats-store/types.ts`, `src/stats-store/schema.ts`, `tests/stats-store/schema.test.ts`
-- [ ] **T1.2 Football fixture: 2022 World Cup final**
+- [x] **T1.2 Football fixture: 2022 World Cup final**
   - Acceptance: players, lineups, ~60 key events (goals, cards, subs, big chances, penalties, shootout), `history` block with records/streaks used by facts; labelled demo data; checked against public match reports.
   - Verify: fixture passes the schema test; event times strictly increase.
   - Files: `src/stats-store/fixtures/football/2022-wc-final.json`, `tests/stats-store/fixtures.test.ts`
-- [ ] **T1.3 Store loader + query functions**
+- [x] **T1.3 Store loader + query functions**
   - Acceptance: `loadFixture(id)` builds indexes; queries such as `goalsInMatch`, `scoringStreak`, `firstSince`, `headToHead` return numbers plus source.
   - Verify: unit tests with known answers from the fixture.
   - Files: `src/stats-store/index.ts`, `src/stats-store/queries.ts`, `tests/stats-store/queries.test.ts`

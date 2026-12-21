@@ -1,0 +1,83 @@
+import type { EventType, MatchEvent, SideId } from "./types";
+
+/**
+ * Pure queries over a fixture's events, "as of" an event index (inclusive).
+ * Fixtures hold at most a few hundred events, so a scan is well under a millisecond;
+ * no indexes needed yet.
+ */
+
+type HasEvents = { fixture: { events: MatchEvent[] } };
+
+export type EventFilter = {
+  type?: EventType | EventType[];
+  playerId?: string;
+  side?: SideId;
+  where?: (e: MatchEvent) => boolean;
+};
+
+function matches(e: MatchEvent, f: EventFilter): boolean {
+  if (f.type && !(Array.isArray(f.type) ? f.type.includes(e.type) : e.type === f.type)) return false;
+  if (f.playerId && e.playerId !== f.playerId) return false;
+  if (f.side && e.side !== f.side) return false;
+  if (f.where && !f.where(e)) return false;
+  return true;
+}
+
+/** Events up to and including `upto` that match the filter. */
+export function eventsUpTo(store: HasEvents, upto: number, filter: EventFilter = {}): MatchEvent[] {
+  return store.fixture.events.slice(0, upto + 1).filter((e) => matches(e, filter));
+}
+
+export function countUpTo(store: HasEvents, upto: number, filter: EventFilter = {}): number {
+  return eventsUpTo(store, upto, filter).length;
+}
+
+export type Score = Record<SideId, number>;
+
+/** Football score (goals) as of `upto`. */
+export function goalsScore(store: HasEvents, upto: number): Score {
+  const score: Score = { home: 0, away: 0 };
+  for (const e of eventsUpTo(store, upto, { type: "goal" })) if (e.side) score[e.side]++;
+  return score;
+}
+
+export type Shootout = Score & { kicks: Record<SideId, number> };
+
+export function shootoutScore(store: HasEvents, upto: number): Shootout {
+  const s: Shootout = { home: 0, away: 0, kicks: { home: 0, away: 0 } };
+  for (const e of eventsUpTo(store, upto, { type: "shootout_kick" })) {
+    if (!e.side) continue;
+    s.kicks[e.side]++;
+    if (e.detail.scored === true) s[e.side]++;
+  }
+  return s;
+}
+
+/**
+ * The shootout winner, or null while it can still go either way.
+ * Best of 5 kicks each, then sudden death in pairs.
+ */
+export function shootoutDecided(s: Shootout): SideId | null {
+  for (const side of ["home", "away"] as const) {
+    const other = side === "home" ? "away" : "home";
+    const inFirstFive = s.kicks.home <= 5 && s.kicks.away <= 5;
+    // The other side can't catch up even by scoring all its remaining kicks.
+    if (inFirstFive && s[side] > s[other] + (5 - s.kicks[other])) return side;
+    // Sudden death: a completed pair with different outcomes.
+    if (s.kicks.home === s.kicks.away && s.kicks.home >= 5 && s[side] > s[other]) return side;
+  }
+  return null;
+}
+
+/** Would scoring its next kick win the shootout for `side`? */
+export function winsWithNextKick(s: Shootout, side: SideId): boolean {
+  const next: Shootout = { ...s, [side]: s[side] + 1, kicks: { ...s.kicks, [side]: s.kicks[side] + 1 } };
+  return shootoutDecided(next) === side;
+}
+
+/** Whole minutes from the broadcast clock, e.g. "90+5'" → 95, "23'" → 23. */
+export function clockMinute(clock: string): number | null {
+  const m = clock.match(/^(\d+)(?:\+(\d+))?'$/);
+  if (!m) return null;
+  return Number(m[1]) + (m[2] ? Number(m[2]) : 0);
+}

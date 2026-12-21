@@ -1,0 +1,1106 @@
+{
+  "id": "2022-wc-final",
+  "sport": "football",
+  "title": "Argentina v France",
+  "competition": "FIFA World Cup 2022 · Final",
+  "date": "2022-12-18",
+  "venue": "Lusail Stadium, Lusail",
+  "source": "StatsBomb Open Data (match 3869685) + curated public records",
+  "sides": [
+    {
+      "id": "home",
+      "name": "Argentina",
+      "shortName": "ARG"
+    },
+    {
+      "id": "away",
+      "name": "France",
+      "shortName": "FRA"
+    }
+  ],
+  "participants": [
+    {
+      "id": "marcus-thuram",
+      "name": "Marcus Thuram",
+      "shortName": "Thuram",
+      "side": "away",
+      "number": 26,
+      "position": "Center Forward",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "kylian-mbappe",
+      "name": "Kylian Mbappé",
+      "shortName": "Mbappé",
+      "side": "away",
+      "number": 10,
+      "position": "Left Wing",
+      "starter": true,
+      "pronunciation": "em-bap-PAY",
+      "before": {
+        "wcGoals": 9,
+        "tournamentGoals": 5,
+        "finalGoals": 1
+      }
+    },
+    {
+      "id": "adrien-rabiot",
+      "name": "Adrien Rabiot",
+      "shortName": "Rabiot",
+      "side": "away",
+      "number": 14,
+      "position": "Left Defensive Midfield",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "hugo-lloris",
+      "name": "Hugo Lloris",
+      "shortName": "Lloris",
+      "side": "away",
+      "number": 1,
+      "position": "Goalkeeper",
+      "starter": true,
+      "pronunciation": "LOR-iss",
+      "before": {}
+    },
+    {
+      "id": "olivier-giroud",
+      "name": "Olivier Giroud",
+      "shortName": "Giroud",
+      "side": "away",
+      "number": 9,
+      "position": "Center Forward",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "jules-kounde",
+      "name": "Jules Koundé",
+      "shortName": "Koundé",
+      "side": "away",
+      "number": 5,
+      "position": "Right Back",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "ousmane-dembele",
+      "name": "Ousmane Dembélé",
+      "shortName": "Dembélé",
+      "side": "away",
+      "number": 11,
+      "position": "Right Wing",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "raphael-varane",
+      "name": "Raphaël Varane",
+      "shortName": "Varane",
+      "side": "away",
+      "number": 4,
+      "position": "Right Center Back",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "antoine-griezmann",
+      "name": "Antoine Griezmann",
+      "shortName": "Griezmann",
+      "side": "away",
+      "number": 7,
+      "position": "Center Attacking Midfield",
+      "starter": true,
+      "pronunciation": "GREEZ-man",
+      "before": {}
+    },
+    {
+      "id": "theo-hernandez",
+      "name": "Theo Hernández",
+      "shortName": "Theo",
+      "side": "away",
+      "number": 22,
+      "position": "Left Back",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "axel-disasi",
+      "name": "Axel Disasi",
+      "shortName": "Disasi",
+      "side": "away",
+      "number": 3,
+      "position": "Right Back",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "kingsley-coman",
+      "name": "Kingsley Coman",
+      "shortName": "Coman",
+      "side": "away",
+      "number": 20,
+      "position": "Center Attacking Midfield",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "dayot-upamecano",
+      "name": "Dayotchanculle Upamecano",
+      "shortName": "Upamecano",
+      "side": "away",
+      "number": 18,
+      "position": "Left Center Back",
+      "starter": true,
+      "pronunciation": "oo-pah-meh-KAH-noh",
+      "before": {}
+    },
+    {
+      "id": "aurelien-tchouameni",
+      "name": "Aurélien Tchouaméni",
+      "shortName": "Tchouaméni",
+      "side": "away",
+      "number": 8,
+      "position": "Right Defensive Midfield",
+      "starter": true,
+      "pronunciation": "choo-ah-MEN-ee",
+      "before": {}
+    },
+    {
+      "id": "ibrahima-konate",
+      "name": "Ibrahima Konaté",
+      "shortName": "Konaté",
+      "side": "away",
+      "number": 24,
+      "position": "Right Center Back",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "youssouf-fofana",
+      "name": "Youssouf Fofana",
+      "shortName": "Fofana",
+      "side": "away",
+      "number": 13,
+      "position": "Left Defensive Midfield",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "randal-kolo-muani",
+      "name": "Randal Kolo",
+      "shortName": "Kolo Muani",
+      "side": "away",
+      "number": 12,
+      "position": "Right Wing",
+      "starter": false,
+      "pronunciation": "KOH-loh moo-AH-nee",
+      "before": {}
+    },
+    {
+      "id": "eduardo-camavinga",
+      "name": "Eduardo Camavinga",
+      "shortName": "Camavinga",
+      "side": "away",
+      "number": 25,
+      "position": "Left Back",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "angel-di-maria",
+      "name": "Ángel Di María",
+      "shortName": "Di María",
+      "side": "home",
+      "number": 11,
+      "position": "Left Wing",
+      "starter": true,
+      "pronunciation": "dee mah-REE-ah",
+      "before": {}
+    },
+    {
+      "id": "nicolas-otamendi",
+      "name": "Nicolás Otamendi",
+      "shortName": "Otamendi",
+      "side": "home",
+      "number": 19,
+      "position": "Left Center Back",
+      "starter": true,
+      "pronunciation": "oh-tah-MEN-dee",
+      "before": {}
+    },
+    {
+      "id": "lionel-messi",
+      "name": "Lionel Messi",
+      "shortName": "Messi",
+      "side": "home",
+      "number": 10,
+      "position": "Right Wing",
+      "starter": true,
+      "pronunciation": "MESS-ee",
+      "before": {
+        "wcGoals": 11,
+        "tournamentGoals": 5,
+        "wcApps": 25
+      }
+    },
+    {
+      "id": "nicolas-tagliafico",
+      "name": "Nicolás Tagliafico",
+      "shortName": "Tagliafico",
+      "side": "home",
+      "number": 3,
+      "position": "Left Back",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "paulo-dybala",
+      "name": "Paulo Dybala",
+      "shortName": "Dybala",
+      "side": "home",
+      "number": 21,
+      "position": "Left Wing Back",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "emiliano-martinez",
+      "name": "Emiliano Martínez",
+      "shortName": "E. Martínez",
+      "side": "home",
+      "number": 23,
+      "position": "Goalkeeper",
+      "starter": true,
+      "pronunciation": "mar-TEE-nes",
+      "before": {}
+    },
+    {
+      "id": "german-pezzella",
+      "name": "Germán Pezzella",
+      "shortName": "Pezzella",
+      "side": "home",
+      "number": 6,
+      "position": "Left Center Midfield",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "rodrigo-de-paul",
+      "name": "Rodrigo De Paul",
+      "shortName": "Paul",
+      "side": "home",
+      "number": 7,
+      "position": "Right Center Midfield",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "lautaro-martinez",
+      "name": "Lautaro Martínez",
+      "shortName": "Lautaro",
+      "side": "home",
+      "number": 22,
+      "position": "Center Forward",
+      "starter": false,
+      "pronunciation": "law-TAR-oh",
+      "before": {}
+    },
+    {
+      "id": "leandro-paredes",
+      "name": "Leandro Paredes",
+      "shortName": "Paredes",
+      "side": "home",
+      "number": 5,
+      "position": "Right Center Midfield",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "marcos-acuna",
+      "name": "Marcos Acuña",
+      "shortName": "Acuña",
+      "side": "home",
+      "number": 8,
+      "position": "Left Wing",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "cristian-romero",
+      "name": "Cristian Romero",
+      "shortName": "Romero",
+      "side": "home",
+      "number": 13,
+      "position": "Right Center Back",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "alexis-mac-allister",
+      "name": "Alexis MacAllister",
+      "shortName": "Mac Allister",
+      "side": "home",
+      "number": 20,
+      "position": "Left Center Midfield",
+      "starter": true,
+      "pronunciation": "mack AL-is-ter",
+      "before": {}
+    },
+    {
+      "id": "gonzalo-montiel",
+      "name": "Gonzalo Montiel",
+      "shortName": "Montiel",
+      "side": "home",
+      "number": 4,
+      "position": "Right Back",
+      "starter": false,
+      "before": {}
+    },
+    {
+      "id": "nahuel-molina",
+      "name": "Nahuel Molina",
+      "shortName": "Molina",
+      "side": "home",
+      "number": 26,
+      "position": "Right Back",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "julian-alvarez",
+      "name": "Julián Álvarez",
+      "shortName": "Álvarez",
+      "side": "home",
+      "number": 9,
+      "position": "Center Forward",
+      "starter": true,
+      "before": {}
+    },
+    {
+      "id": "enzo-fernandez",
+      "name": "Enzo Fernandez",
+      "shortName": "Enzo",
+      "side": "home",
+      "number": 24,
+      "position": "Center Defensive Midfield",
+      "starter": true,
+      "pronunciation": "EN-so fer-NAN-des",
+      "before": {}
+    }
+  ],
+  "events": [
+    {
+      "id": "e001-kickoff",
+      "t": 0,
+      "clock": "1'",
+      "type": "kickoff",
+      "detail": {
+        "period": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e002-penalty-awarded",
+      "t": 1253,
+      "clock": "21'",
+      "type": "penalty_awarded",
+      "playerId": "angel-di-maria",
+      "otherPlayerId": "ousmane-dembele",
+      "detail": {
+        "handball": false
+      },
+      "importance": 2,
+      "side": "home"
+    },
+    {
+      "id": "e003-goal",
+      "t": 1344,
+      "clock": "23'",
+      "type": "goal",
+      "playerId": "lionel-messi",
+      "detail": {
+        "penalty": true,
+        "xg": 0.78
+      },
+      "importance": 3,
+      "side": "home"
+    },
+    {
+      "id": "e004-goal",
+      "t": 2122,
+      "clock": "36'",
+      "type": "goal",
+      "playerId": "angel-di-maria",
+      "otherPlayerId": "alexis-mac-allister",
+      "detail": {
+        "penalty": false,
+        "xg": 0.3
+      },
+      "importance": 3,
+      "side": "home"
+    },
+    {
+      "id": "e005-sub",
+      "t": 2432,
+      "clock": "41'",
+      "type": "sub",
+      "playerId": "randal-kolo-muani",
+      "otherPlayerId": "ousmane-dembele",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e006-sub",
+      "t": 2461,
+      "clock": "42'",
+      "type": "sub",
+      "playerId": "marcus-thuram",
+      "otherPlayerId": "olivier-giroud",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e007-yellow",
+      "t": 3081,
+      "clock": "45+7'",
+      "type": "yellow",
+      "playerId": "enzo-fernandez",
+      "detail": {
+        "offPitch": false
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e008-period-end",
+      "t": 3154,
+      "clock": "HT",
+      "type": "period_end",
+      "detail": {
+        "period": 1
+      },
+      "importance": 2
+    },
+    {
+      "id": "e009-kickoff",
+      "t": 3184,
+      "clock": "46'",
+      "type": "kickoff",
+      "detail": {
+        "period": 2
+      },
+      "importance": 1
+    },
+    {
+      "id": "e010-yellow",
+      "t": 3736,
+      "clock": "55'",
+      "type": "yellow",
+      "playerId": "adrien-rabiot",
+      "detail": {
+        "offPitch": false
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e011-sub",
+      "t": 4315,
+      "clock": "64'",
+      "type": "sub",
+      "playerId": "marcos-acuna",
+      "otherPlayerId": "angel-di-maria",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e012-sub",
+      "t": 4711,
+      "clock": "71'",
+      "type": "sub",
+      "playerId": "eduardo-camavinga",
+      "otherPlayerId": "theo-hernandez",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e013-sub",
+      "t": 4713,
+      "clock": "71'",
+      "type": "sub",
+      "playerId": "kingsley-coman",
+      "otherPlayerId": "antoine-griezmann",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e014-penalty-awarded",
+      "t": 5177,
+      "clock": "79'",
+      "type": "penalty_awarded",
+      "playerId": "randal-kolo-muani",
+      "otherPlayerId": "nicolas-otamendi",
+      "detail": {
+        "handball": false
+      },
+      "importance": 2,
+      "side": "away"
+    },
+    {
+      "id": "e015-goal",
+      "t": 5248,
+      "clock": "80'",
+      "type": "goal",
+      "playerId": "kylian-mbappe",
+      "detail": {
+        "penalty": true,
+        "xg": 0.78
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e016-goal",
+      "t": 5343,
+      "clock": "81'",
+      "type": "goal",
+      "playerId": "kylian-mbappe",
+      "otherPlayerId": "marcus-thuram",
+      "detail": {
+        "penalty": false,
+        "xg": 0.1
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e017-yellow",
+      "t": 5668,
+      "clock": "87'",
+      "type": "yellow",
+      "playerId": "marcus-thuram",
+      "detail": {
+        "offPitch": false
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e018-yellow",
+      "t": 6159,
+      "clock": "90+5'",
+      "type": "yellow",
+      "playerId": "olivier-giroud",
+      "detail": {
+        "offPitch": true
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e019-yellow",
+      "t": 6337,
+      "clock": "90+8'",
+      "type": "yellow",
+      "playerId": "marcos-acuna",
+      "detail": {
+        "offPitch": false
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e020-period-end",
+      "t": 6401,
+      "clock": "90'",
+      "type": "period_end",
+      "detail": {
+        "period": 2
+      },
+      "importance": 2
+    },
+    {
+      "id": "e021-kickoff",
+      "t": 6431,
+      "clock": "91'",
+      "type": "kickoff",
+      "detail": {
+        "period": 3
+      },
+      "importance": 1
+    },
+    {
+      "id": "e022-sub",
+      "t": 6431,
+      "clock": "91'",
+      "type": "sub",
+      "playerId": "gonzalo-montiel",
+      "otherPlayerId": "nahuel-molina",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e023-sub",
+      "t": 6741,
+      "clock": "96'",
+      "type": "sub",
+      "playerId": "youssouf-fofana",
+      "otherPlayerId": "adrien-rabiot",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e024-sub",
+      "t": 7128,
+      "clock": "102'",
+      "type": "sub",
+      "playerId": "leandro-paredes",
+      "otherPlayerId": "rodrigo-de-paul",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e025-sub",
+      "t": 7140,
+      "clock": "102'",
+      "type": "sub",
+      "playerId": "lautaro-martinez",
+      "otherPlayerId": "julian-alvarez",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e026-big-chance",
+      "t": 7299,
+      "clock": "105'",
+      "type": "big_chance",
+      "playerId": "lautaro-martinez",
+      "otherPlayerId": "lionel-messi",
+      "detail": {
+        "outcome": "Blocked",
+        "xg": 0.23
+      },
+      "importance": 2,
+      "side": "home"
+    },
+    {
+      "id": "e027-period-end",
+      "t": 7395,
+      "clock": "ET HT",
+      "type": "period_end",
+      "detail": {
+        "period": 3
+      },
+      "importance": 2
+    },
+    {
+      "id": "e028-kickoff",
+      "t": 7425,
+      "clock": "106'",
+      "type": "kickoff",
+      "detail": {
+        "period": 4
+      },
+      "importance": 1
+    },
+    {
+      "id": "e029-goal",
+      "t": 7603,
+      "clock": "108'",
+      "type": "goal",
+      "playerId": "lionel-messi",
+      "detail": {
+        "penalty": false,
+        "xg": 0.49
+      },
+      "importance": 3,
+      "side": "home"
+    },
+    {
+      "id": "e030-sub",
+      "t": 7873,
+      "clock": "113'",
+      "type": "sub",
+      "playerId": "ibrahima-konate",
+      "otherPlayerId": "raphael-varane",
+      "detail": {
+        "reason": "Injury"
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e031-yellow",
+      "t": 7932,
+      "clock": "114'",
+      "type": "yellow",
+      "playerId": "leandro-paredes",
+      "detail": {
+        "offPitch": false
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e032-sub",
+      "t": 8047,
+      "clock": "116'",
+      "type": "sub",
+      "playerId": "german-pezzella",
+      "otherPlayerId": "alexis-mac-allister",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e033-penalty-awarded",
+      "t": 8064,
+      "clock": "116'",
+      "type": "penalty_awarded",
+      "otherPlayerId": "gonzalo-montiel",
+      "detail": {
+        "handball": true
+      },
+      "importance": 2,
+      "side": "away"
+    },
+    {
+      "id": "e034-yellow",
+      "t": 8064,
+      "clock": "116'",
+      "type": "yellow",
+      "playerId": "gonzalo-montiel",
+      "detail": {
+        "offPitch": false
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e035-goal",
+      "t": 8150,
+      "clock": "118'",
+      "type": "goal",
+      "playerId": "kylian-mbappe",
+      "detail": {
+        "penalty": true,
+        "xg": 0.78
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e036-sub",
+      "t": 8360,
+      "clock": "120+1'",
+      "type": "sub",
+      "playerId": "axel-disasi",
+      "otherPlayerId": "jules-kounde",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "away"
+    },
+    {
+      "id": "e037-sub",
+      "t": 8371,
+      "clock": "120+1'",
+      "type": "sub",
+      "playerId": "paulo-dybala",
+      "otherPlayerId": "nicolas-tagliafico",
+      "detail": {
+        "reason": "Tactical"
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e038-save",
+      "t": 8489,
+      "clock": "120+3'",
+      "type": "save",
+      "playerId": "randal-kolo-muani",
+      "otherPlayerId": "ibrahima-konate",
+      "detail": {
+        "outcome": "Saved",
+        "xg": 0.28
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e039-period-end",
+      "t": 8572,
+      "clock": "120'",
+      "type": "period_end",
+      "detail": {
+        "period": 4
+      },
+      "importance": 2
+    },
+    {
+      "id": "e040-kickoff",
+      "t": 8602,
+      "clock": "Pens",
+      "type": "kickoff",
+      "detail": {
+        "period": 5
+      },
+      "importance": 2
+    },
+    {
+      "id": "e041-shootout-kick",
+      "t": 8615,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "kylian-mbappe",
+      "detail": {
+        "scored": true,
+        "outcome": "Goal"
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e042-shootout-kick",
+      "t": 8664,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "lionel-messi",
+      "detail": {
+        "scored": true,
+        "outcome": "Goal"
+      },
+      "importance": 3,
+      "side": "home"
+    },
+    {
+      "id": "e043-shootout-kick",
+      "t": 8704,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "kingsley-coman",
+      "detail": {
+        "scored": false,
+        "outcome": "Saved"
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e044-shootout-kick",
+      "t": 8749,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "paulo-dybala",
+      "detail": {
+        "scored": true,
+        "outcome": "Goal"
+      },
+      "importance": 3,
+      "side": "home"
+    },
+    {
+      "id": "e045-shootout-kick",
+      "t": 8811,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "aurelien-tchouameni",
+      "detail": {
+        "scored": false,
+        "outcome": "Off T"
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e046-shootout-kick",
+      "t": 8858,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "leandro-paredes",
+      "detail": {
+        "scored": true,
+        "outcome": "Goal"
+      },
+      "importance": 3,
+      "side": "home"
+    },
+    {
+      "id": "e047-yellow",
+      "t": 8899,
+      "clock": "Pens",
+      "type": "yellow",
+      "playerId": "emiliano-martinez",
+      "detail": {
+        "offPitch": false
+      },
+      "importance": 1,
+      "side": "home"
+    },
+    {
+      "id": "e048-shootout-kick",
+      "t": 8911,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "randal-kolo-muani",
+      "detail": {
+        "scored": true,
+        "outcome": "Goal"
+      },
+      "importance": 3,
+      "side": "away"
+    },
+    {
+      "id": "e049-shootout-kick",
+      "t": 8959,
+      "clock": "Pens",
+      "type": "shootout_kick",
+      "playerId": "gonzalo-montiel",
+      "detail": {
+        "scored": true,
+        "outcome": "Goal"
+      },
+      "importance": 3,
+      "side": "home"
+    },
+    {
+      "id": "e050-full-time",
+      "t": 8960,
+      "clock": "FT",
+      "type": "full_time",
+      "detail": {
+        "period": 5
+      },
+      "importance": 3
+    }
+  ],
+  "notes": [
+    {
+      "id": "arg-sixth-final",
+      "text": "Argentina's 6th World Cup final. They won in 1978 and 1986.",
+      "tags": [
+        "home"
+      ],
+      "interest": 0.6
+    },
+    {
+      "id": "fra-defending",
+      "text": "France are the defending champions, chasing back-to-back titles after 2018.",
+      "tags": [
+        "away"
+      ],
+      "interest": 0.7
+    },
+    {
+      "id": "messi-apps-record",
+      "text": "Messi makes his 26th World Cup appearance, a new record.",
+      "tags": [
+        "lionel-messi"
+      ],
+      "interest": 0.85
+    },
+    {
+      "id": "golden-boot-tie",
+      "text": "Messi and Mbappé start the final level on 5 goals each in the Golden Boot race.",
+      "tags": [
+        "lionel-messi",
+        "kylian-mbappe"
+      ],
+      "interest": 0.8
+    },
+    {
+      "id": "di-maria-finals",
+      "text": "Di María scored in the 2021 Copa América final and the 2022 Finalissima.",
+      "tags": [
+        "angel-di-maria"
+      ],
+      "interest": 0.6
+    },
+    {
+      "id": "messi-every-round",
+      "text": "Messi is the first player to score in the group stage, last 16, quarter-final, semi-final and final of one World Cup.",
+      "tags": [
+        "lionel-messi"
+      ],
+      "interest": 0.95,
+      "when": {
+        "type": "goal",
+        "playerId": "lionel-messi",
+        "nthForPlayer": 1
+      }
+    },
+    {
+      "id": "di-maria-third-final",
+      "text": "Di María has now scored in 3 finals for Argentina in under 18 months.",
+      "tags": [
+        "angel-di-maria"
+      ],
+      "interest": 0.75,
+      "when": {
+        "type": "goal",
+        "playerId": "angel-di-maria",
+        "nthForPlayer": 1
+      }
+    },
+    {
+      "id": "mbappe-hat-trick-1966",
+      "text": "The first hat-trick in a men's World Cup final since Geoff Hurst in 1966.",
+      "tags": [
+        "kylian-mbappe"
+      ],
+      "interest": 1,
+      "when": {
+        "type": "goal",
+        "playerId": "kylian-mbappe",
+        "nthForPlayer": 3
+      }
+    },
+    {
+      "id": "mbappe-finals-record",
+      "text": "Mbappé now has 4 goals in World Cup finals, more than anyone in history.",
+      "tags": [
+        "kylian-mbappe"
+      ],
+      "interest": 0.9,
+      "when": {
+        "type": "goal",
+        "playerId": "kylian-mbappe",
+        "nthForPlayer": 3
+      }
+    }
+  ]
+}
