@@ -31,7 +31,7 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
   - Acceptance: `loadFixture(id)` builds indexes; queries such as `goalsInMatch`, `scoringStreak`, `firstSince`, `headToHead` return numbers plus source.
   - Verify: unit tests with known answers from the fixture.
   - Files: `src/stats-store/index.ts`, `src/stats-store/queries.ts`, `tests/stats-store/queries.test.ts`
-- [ ] **T1.4 Replay source** (`match-engine`)
+- [x] **T1.4 Replay source** (`match-engine`)
   - Acceptance: `MatchSource` interface; `ReplaySource` emits events for a time window, supports play/pause/seek/speed (1×/4×/16×), and is driven by an injected clock; it tracks the score and game state.
   - Verify: unit tests with a fake clock: seeking and speed changes emit the right events once, with no duplicates.
   - Files: `src/match-engine/types.ts`, `src/match-engine/replay-source.ts`, `src/match-engine/index.ts`, `tests/match-engine/replay-source.test.ts`
