@@ -75,13 +75,15 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 4 — Design & motion  ⟶ **checkpoint 2**
 
-- [ ] **T4.1 Visual direction** using `frontend-design` + `ui-ux-pro-max`: type, colour tokens, per-sport themes as CSS variables, written into `src/ui/theme.css` + a short `spec/DESIGN.md`.
-- [ ] **T4.2 Motion system**: `src/ui/motion.ts` tokens + reduced-motion variants; card enter/countdown/used/dismiss animations.
-- [ ] **T4.3 Scoreboard**: odometer digits, accent flash on score change.
-- [ ] **T4.4 Event timeline rail**: event markers sized by importance; scrub with `←/→`.
-- [ ] **T4.5 Momentum chart** using `dataviz` (xG / scoring run / sig. strikes).
-- [ ] **T4.6 Sport-switch transition + ⌘K command palette + swipe-to-dismiss.**
-- [ ] **T4.7 Polish pass**: `impeccable` audit; e2e under reduced motion; long-task check at 4× (spec criterion 6).
+- [x] **T4.1 Visual direction** using `frontend-design` + `ui-ux-pro-max`: type, colour tokens, per-sport themes as CSS variables, written into `src/ui/theme.css` + a short `spec/DESIGN.md`.
+- [x] **T4.2 Motion system**: `src/ui/motion.ts` tokens + reduced-motion variants; card enter/countdown/used/dismiss animations.
+- [x] **T4.3 Scoreboard**: odometer digits, accent flash on score change.
+- [x] **T4.4 Event timeline rail**: event markers sized by importance; scrub with `←/→`.
+- [x] **T4.5 Momentum chart** using `dataviz` (xG / scoring run / sig. strikes).
+- [x] **T4.6 Sport-switch transition + ⌘K command palette + swipe-to-dismiss.**
+- [x] **T4.7 Polish pass**: `impeccable` audit; e2e under reduced motion; long-task check at 4× (spec criterion 6).
+  - Done. Audit (by hand: the skill's launcher could not run in this container) scored 16/20; fixed: faint text below 4.5:1, no h1 in the booth, Tab escaping the palette, accents defined twice, score changes not announced. `e2e/console.spec.ts` asserts no long tasks over 50 ms at 4×.
+  - Notes: the momentum chart is hand-drawn SVG rather than Visx/Recharts (one series, no dependency needed). The sport switch blends the accent colour; a shared-layout morph of the score bug across routes was not built, since Next keeps the old route mounted but hidden. Swipe-to-dismiss is tested with a mouse drag, not on a touch device. Search ignores accents ("di maria" finds Di María).
 
 ## Phase 5 — AI phraser
 

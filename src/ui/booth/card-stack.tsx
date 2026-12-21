@@ -1,22 +1,31 @@
 "use client";
 
+import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { useContext, useState } from "react";
 import type { Card } from "@/ranker";
+import { cardVariants, spring, swipe } from "../motion";
 import { ConsoleContext, useConsole } from "./console-context";
 
-/** Up to 3 fact cards, best first. Keys 1–3 use them. */
+/** Shared between a card and its Said-log entry, so a used card flies to the log. */
+export const cardLayoutId = (id: string) => `card-${id}`;
+
+/** Up to 3 fact cards, best first. Keys 1–3 use them; swipe left to dismiss. */
 export function CardStack() {
   const cards = useConsole((s) => s.ranker.visible);
+  const said = useConsole((s) => s.ranker.said);
   const playing = useConsole((s) => s.playing);
+  const saidIds = new Set(said.map((c) => c.id));
 
   return (
-    <section aria-label="Suggested facts" className="flex flex-col gap-3">
-      <ol aria-live="polite" className="flex min-h-[18rem] flex-col gap-3">
-        {cards.map((card, i) => (
-          <FactCard key={card.id} card={card} index={i} playing={playing} />
-        ))}
+    <section aria-label="Suggested facts">
+      <ol aria-live="polite" className="relative flex min-h-[19rem] flex-col gap-2">
+        <AnimatePresence initial={false} mode="popLayout" custom={saidIds}>
+          {cards.map((card, i) => (
+            <FactCard key={card.id} card={card} index={i} playing={playing} />
+          ))}
+        </AnimatePresence>
         {cards.length === 0 && (
-          <li className="grid min-h-[18rem] place-items-center rounded-xl border border-dashed border-white/10 text-sm text-white/40">
+          <li className="absolute inset-0 grid place-items-center rounded-sm border border-dashed border-hairline text-sm text-ink-muted">
             Facts appear here as the match unfolds.
           </li>
         )}
@@ -31,25 +40,48 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
   const life = card.expiresAt - card.shownAt;
   // If the card mounts after it was shown (e.g. remounted), start the countdown part-way through.
   const [elapsed] = useState(() => Math.max(0, store.getState().consoleMs - card.shownAt));
+  const milestone = card.kind === "milestone";
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.x < -swipe.distance || info.velocity.x < -swipe.velocity) {
+      // Look the card up again: its position may have changed while it was dragged.
+      const i = store.getState().ranker.visible.findIndex((c) => c.id === card.id);
+      if (i >= 0) dismissCard(i);
+    }
+  };
 
   return (
-    <li
+    <motion.li
+      layout="position"
+      layoutId={cardLayoutId(card.id)}
+      variants={cardVariants(card.id)}
+      custom={new Set<string>()}
+      initial="initial"
+      animate="enter"
+      exit="exit"
+      transition={spring.layout}
+      drag="x"
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={{ left: 0.7, right: 0.05 }}
+      onDragEnd={onDragEnd}
+      style={{ touchAction: "pan-y" }}
       data-testid="fact-card"
-      className="relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-4 pr-3"
+      className="relative flex overflow-hidden rounded-sm border border-hairline bg-rack"
     >
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-white/10 font-mono text-sm" aria-hidden>
-          {index + 1}
-        </span>
+      <span
+        aria-hidden
+        className="condensed grid w-11 shrink-0 place-items-center bg-accent text-2xl font-extrabold text-on-accent sm:w-14 sm:text-3xl"
+      >
+        {index + 1}
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1 py-3 pr-2 pl-4 sm:flex-row sm:items-start sm:gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-lg leading-snug">{card.text}</p>
-          <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-white/40">
-            {card.kind === "milestone" ? "Watch" : "Fact"}
-            {card.pinned && " · Pinned"}
-          </p>
+          {milestone && <p className="mb-0.5 text-xs font-semibold text-accent">Coming up</p>}
+          <p className="text-lg leading-snug text-pretty sm:text-xl">{card.text}</p>
+          {card.pinned && <p className="mt-1 text-xs text-ink-muted">Pinned: stays until you use or dismiss it</p>}
         </div>
-        <div className="flex shrink-0 gap-1">
-          <CardButton label={`Use card ${index + 1}`} onClick={() => takeCard(index)}>
+        <div className="-ml-2.5 flex shrink-0 gap-0.5 sm:ml-0">
+          <CardButton label={`Use card ${index + 1}`} onClick={() => takeCard(index)} primary>
             Use
           </CardButton>
           <CardButton label={`${card.pinned ? "Unpin" : "Pin"} card ${index + 1}`} onClick={() => pinCard(index)} pressed={card.pinned}>
@@ -63,7 +95,7 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
       {!card.pinned && (
         <div
           aria-hidden
-          className="countdown absolute inset-x-0 bottom-0 h-0.5 origin-left bg-white/40"
+          className="countdown absolute right-0 bottom-0 left-11 h-0.5 origin-left bg-accent sm:left-14"
           style={{
             animationDuration: `${life}ms`,
             animationDelay: `-${elapsed}ms`,
@@ -71,7 +103,7 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
           }}
         />
       )}
-    </li>
+    </motion.li>
   );
 }
 
@@ -80,11 +112,13 @@ function CardButton({
   label,
   onClick,
   pressed,
+  primary,
 }: {
   children: React.ReactNode;
   label: string;
   onClick: () => void;
   pressed?: boolean;
+  primary?: boolean;
 }) {
   return (
     <button
@@ -92,7 +126,9 @@ function CardButton({
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className="min-h-9 min-w-9 rounded-md px-2 text-sm text-white/70 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+      className={`min-h-10 min-w-10 rounded-sm px-2.5 text-sm transition-colors hover:bg-rack-2 aria-pressed:bg-rack-2 aria-pressed:text-ink ${
+        primary ? "font-semibold text-ink" : "text-ink-muted hover:text-ink"
+      }`}
     >
       {children}
     </button>

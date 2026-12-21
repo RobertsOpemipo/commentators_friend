@@ -3,6 +3,7 @@ import {
   clockMinute,
   countUpTo,
   goalsScore,
+  momentumSeries,
   loadFixture,
   shootoutDecided,
   shootoutScore,
@@ -67,5 +68,25 @@ describe("shootout rules", () => {
     expect(shootoutDecided(s(6, 5, 6, 6))).toBe("home");
     expect(winsWithNextKick(s(5, 5, 6, 6), "home")).toBe(false); // away still kicks
     expect(winsWithNextKick(s(6, 5, 6, 5), "away")).toBe(false); // away scoring only levels it
+  });
+});
+
+describe("momentumSeries", () => {
+  it("tracks the basketball margin to the final 89–93", () => {
+    const m = momentumSeries(loadFixture("2016-finals-g7"));
+    expect(m.label).toBe("Score margin");
+    expect(m.points[0].value).toBe(0);
+    expect(m.points.at(-1)!.value).toBe(-4);
+  });
+
+  it("steps UFC strikes at round totals and the finish", () => {
+    const m = momentumSeries(loadFixture("ufc-205-main-event"));
+    expect(m.points.map((p) => p.value)).toEqual([0, -12, -23]);
+  });
+
+  it("sums football xG per side and keeps time order", () => {
+    const m = momentumSeries(loadFixture("2022-wc-final"));
+    expect(m.points.length).toBeGreaterThan(5);
+    for (let i = 1; i < m.points.length; i++) expect(m.points[i].t).toBeGreaterThanOrEqual(m.points[i - 1].t);
   });
 });

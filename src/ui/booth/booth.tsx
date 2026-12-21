@@ -1,92 +1,116 @@
 "use client";
 
+import { AnimatePresence, LayoutGroup, motion, MotionConfig } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
-import { createConsoleStore } from "../console-store";
+import { useEffect, useState } from "react";
+import { createConsoleStore, type ConsoleStore } from "../console-store";
+import { duration, spring } from "../motion";
+import { playCardSound } from "../sounds";
 import { useReplayLoop } from "../use-replay-loop";
 import { SHORTCUTS, useShortcuts } from "../use-shortcuts";
-import { CardStack } from "./card-stack";
+import { CardStack, cardLayoutId } from "./card-stack";
+import { CommandPalette } from "./command-palette";
 import { ConsoleContext, useConsole } from "./console-context";
 import { Controls } from "./controls";
 import { describeEvent } from "./describe";
+import { Momentum } from "./momentum";
+import { ScoreBug } from "./score-bug";
 
 /** The live console for one match. */
 export function Booth({ fixtureId }: { fixtureId: string }) {
   const [store] = useState(() => createConsoleStore(fixtureId));
   useReplayLoop(store);
   useShortcuts(store);
+  useSportAccent(store);
+  useCardSounds(store);
 
   return (
     <ConsoleContext value={store}>
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-4 sm:p-6">
-        <Header />
-        <div className="grid flex-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <main className="flex min-w-0 flex-col gap-4">
-            <Scoreboard />
-            <CardStack />
-            <Controls />
-          </main>
-          <aside className="flex flex-col gap-6">
-            <Timeline />
-            <SaidLog />
-          </aside>
-        </div>
-        <Footer />
-      </div>
+      <MotionConfig reducedMotion="user">
+        <LayoutGroup>
+          <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-4 sm:px-6 sm:py-5">
+            <Header />
+            <div className="grid flex-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+              <main className="flex min-w-0 flex-col gap-3">
+                <ScoreBug />
+                <CardStack />
+                <Controls />
+              </main>
+              <aside className="flex min-w-0 flex-col gap-5">
+                <Momentum />
+                <Timeline />
+                <SaidLog />
+              </aside>
+            </div>
+            <Footer />
+          </div>
+        </LayoutGroup>
+      </MotionConfig>
     </ConsoleContext>
+  );
+}
+
+/** The page takes the sport's accent. It stays set after leaving, so the next match blends from it. */
+function useSportAccent(store: ConsoleStore) {
+  useEffect(() => {
+    document.documentElement.dataset.sport = store.getState().store.fixture.sport;
+  }, [store]);
+}
+
+/** A soft sound when a new card lands, if sounds are on. */
+function useCardSounds(store: ConsoleStore) {
+  useEffect(
+    () =>
+      store.subscribe((s, prev) => {
+        if (!s.sound || s.ranker.visible === prev.ranker.visible) return;
+        const before = new Set(prev.ranker.visible.map((c) => c.id));
+        const fresh = s.ranker.visible.filter((c) => !before.has(c.id));
+        if (fresh.length) playCardSound(fresh.some((c) => c.kind === "milestone") ? "milestone" : "fact");
+      }),
+    [store],
   );
 }
 
 function Header() {
   const { competition, title } = useConsole((s) => s.store.fixture);
+  const playing = useConsole((s) => s.playing);
+  const sound = useConsole((s) => s.sound);
+  const toggleSound = useConsole((s) => s.toggleSound);
+
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-baseline gap-3">
-        <Link href="/" className="font-semibold tracking-tight">
+    <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <div className="flex items-center gap-4">
+        <Link href="/" className="semi-condensed text-xl font-extrabold tracking-tight">
           Spotter
         </Link>
-        <span className="text-sm text-white/50">
-          {competition} · {title}
-        </span>
+        <div className="border-l border-hairline pl-4 leading-tight">
+          <h1 className="text-sm font-semibold">{title}</h1>
+          <p className="text-xs text-ink-muted">{competition}</p>
+        </div>
       </div>
-      <div className="flex items-center gap-3">
-        <Link href="/booth" className="text-sm text-white/60 underline-offset-4 transition-colors hover:text-white hover:underline">
+      <div className="flex flex-wrap items-center gap-2">
+        <CommandPalette />
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-pressed={sound}
+          className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+        >
+          Sounds {sound ? "on" : "off"}
+        </button>
+        <Link href="/booth" className="min-h-9 content-center rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink">
           Change match
         </Link>
-        <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white/60">
-          Replay · demo data
+        {/* Tally light: lit while the replay runs, like a camera's on-air lamp. */}
+        <span className="flex items-center gap-2 rounded-sm border border-hairline px-3 py-1.5 text-xs text-ink-muted">
+          <span
+            aria-hidden
+            className={`size-2 rounded-full transition-colors ${playing ? "bg-accent shadow-[0_0_8px_var(--accent)]" : "bg-ink-faint"}`}
+          />
+          Replay with real data
         </span>
       </div>
     </header>
-  );
-}
-
-function Scoreboard() {
-  const sides = useConsole((s) => s.store.fixture.sides);
-  const score = useConsole((s) => s.score);
-  const shootout = useConsole((s) => s.shootout);
-  const clock = useConsole((s) => s.clock);
-  const [home, away] = sides;
-
-  return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4">
-      <div className="flex items-center gap-4 text-2xl font-semibold tabular-nums sm:text-3xl" data-testid="scoreboard">
-        <span>{home.shortName}</span>
-        <span>
-          {score.label && <span className="mr-2 text-sm font-normal text-white/50">{score.label}</span>}
-          {score.home}–{score.away}
-        </span>
-        <span>{away.shortName}</span>
-        {shootout && (
-          <span className="text-base font-normal text-white/60">
-            ({shootout.home}–{shootout.away} pens)
-          </span>
-        )}
-      </div>
-      <span className="font-mono text-lg text-white/70" aria-label="Match clock">
-        {clock || "–"}
-      </span>
-    </div>
   );
 }
 
@@ -95,17 +119,27 @@ function Timeline() {
   const store = useConsole((s) => s.store);
   return (
     <section aria-labelledby="timeline-h">
-      <h2 id="timeline-h" className="mb-2 font-mono text-[11px] uppercase tracking-wider text-white/50">
-        Timeline
+      <h2 id="timeline-h" className="mb-2 text-sm font-semibold">
+        Latest events
       </h2>
-      <ol className="flex flex-col gap-1 text-sm">
-        {recent.map((e) => (
-          <li key={e.id} className="flex gap-3">
-            <span className="w-20 shrink-0 whitespace-nowrap font-mono text-white/40">{e.clock}</span>
-            <span className={e.importance === 3 ? "font-medium" : "text-white/70"}>{describeEvent(store, e)}</span>
-          </li>
-        ))}
-        {recent.length === 0 && <li className="text-white/40">Press Play or Space to start.</li>}
+      <ol className="flex flex-col text-sm">
+        <AnimatePresence initial={false}>
+          {recent.map((e) => (
+            <motion.li
+              key={e.id}
+              layout="position"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: { duration: duration.fast } }}
+              transition={spring.layout}
+              className="flex gap-3 border-b border-hairline/60 py-1.5"
+            >
+              <span className="semi-condensed w-16 shrink-0 whitespace-nowrap text-ink-muted">{e.clock}</span>
+              <span className={e.importance === 3 ? "font-semibold text-ink" : "text-ink-muted"}>{describeEvent(store, e)}</span>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+        {recent.length === 0 && <li className="text-ink-muted">Press Play or Space to start.</li>}
       </ol>
     </section>
   );
@@ -115,14 +149,22 @@ function SaidLog() {
   const said = useConsole((s) => s.ranker.said);
   return (
     <section aria-labelledby="said-h">
-      <h2 id="said-h" className="mb-2 font-mono text-[11px] uppercase tracking-wider text-white/50">
-        Said ({said.length})
+      <h2 id="said-h" className="mb-2 text-sm font-semibold">
+        Said <span className="font-normal text-ink-muted">({said.length})</span>
       </h2>
-      <ol className="flex flex-col gap-2 text-sm text-white/60" data-testid="said-log">
+      <ol className="flex flex-col gap-1.5 text-sm text-ink-muted" data-testid="said-log">
         {said.map((c) => (
-          <li key={c.id}>{c.text}</li>
+          <motion.li
+            key={c.id}
+            layoutId={cardLayoutId(c.id)}
+            layout="position"
+            transition={spring.layout}
+            className="border-l-2 border-accent/60 pl-2.5"
+          >
+            {c.text}
+          </motion.li>
         ))}
-        {said.length === 0 && <li className="text-white/40">Cards you use land here, so you don&apos;t repeat them.</li>}
+        {said.length === 0 && <li className="text-ink-muted">Cards you use land here, so you don&apos;t repeat them.</li>}
       </ol>
     </section>
   );
@@ -131,11 +173,11 @@ function SaidLog() {
 function Footer() {
   const source = useConsole((s) => s.store.fixture.source);
   return (
-    <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-xs text-white/40">
+    <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-4 text-xs text-ink-muted">
       <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Keyboard shortcuts">
-        {SHORTCUTS.map((s) => (
+        {[...SHORTCUTS, { keys: "⌘K", label: "Search" }].map((s) => (
           <li key={s.keys}>
-            <kbd className="font-mono text-white/70">{s.keys}</kbd> {s.label}
+            <kbd className="semi-condensed font-semibold text-ink">{s.keys}</kbd> {s.label}
           </li>
         ))}
       </ul>

@@ -1,0 +1,45 @@
+/*
+ * Spotter theme. See spec/DESIGN.md.
+ * One accent per sport, set by data-sport on <html>. --accent is a registered property,
+ * so switching matches blends the colour instead of snapping.
+ */
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6eaee;
+}
+
+:root {
+  --glass: #0a0e12; /* page: monitor glass */
+  --rack: #121820; /* raised panels */
+  --rack-2: #18202a; /* hover / pressed */
+  --hairline: #222b35;
+  --ink: #e6eaee;
+  --ink-muted: #8a96a3;
+  --ink-faint: #5a6572;
+  --accent: #e6eaee;
+  --on-accent: #0a0e12;
+
+  transition: --accent 400ms ease;
+}
+/* Any element with data-sport takes its accent: <html> in the booth, each card on the picker. */
+[data-sport="football"] { --accent: #2bd46a; }
+[data-sport="basketball"] { --accent: #ff7a1a; }
+[data-sport="ufc"] { --accent: #ff3b47; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+}
+
+/* Text tokens: ink and ink-muted pass WCAG AA on glass and panels. ink-faint (3:1) is for marks, never text. */
+
+/* Condensed voice: the score bug, numbers, timecode. */
+.condensed {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+}
+.semi-condensed {
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}

@@ -106,3 +106,41 @@ export function clockMinute(clock: string): number | null {
   if (!m) return null;
   return Number(m[1]) + (m[2] ? Number(m[2]) : 0);
 }
+
+/** One point of the momentum chart: home minus away, as of event `t`. */
+export type MomentumPoint = { t: number; clock: string; value: number };
+export type Momentum = { label: string; points: MomentumPoint[] };
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * Who is on top, over the whole match, as home minus away:
+ * football: expected goals (from goals and big chances that carry an xG value);
+ * basketball: the score margin; UFC: significant strikes landed (round totals, so it steps).
+ * Starts with a 0 at the first event.
+ */
+export function momentumSeries(store: HasFixture): Momentum {
+  const { sport, events } = store.fixture;
+  const points: MomentumPoint[] = events.length ? [{ t: events[0].t, clock: events[0].clock, value: 0 }] : [];
+  let home = 0;
+  let away = 0;
+  const push = (t: number, clock: string) => points.push({ t, clock, value: round2(home - away) });
+
+  for (const e of events) {
+    if (sport === "football" && typeof e.detail.xg === "number" && e.side) {
+      if (e.side === "home") home += e.detail.xg;
+      else away += e.detail.xg;
+      push(e.t, e.clock);
+    } else if (sport === "basketball" && (e.type === "made_2" || e.type === "made_3" || e.type === "made_ft") && e.side) {
+      if (e.side === "home") home += Number(e.detail.points ?? 0);
+      else away += Number(e.detail.points ?? 0);
+      push(e.t, e.clock);
+    } else if (sport === "ufc" && (e.type === "round_end" || e.type === "finish" || e.type === "decision")) {
+      home += Number(e.detail.homeSigLanded ?? 0);
+      away += Number(e.detail.awaySigLanded ?? 0);
+      push(e.t, e.clock);
+    }
+  }
+  const label = { football: "Expected goals (xG) difference", basketball: "Score margin", ufc: "Significant strikes difference" }[sport];
+  return { label, points };
+}

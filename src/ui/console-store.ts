@@ -25,7 +25,10 @@ export type ConsoleState = {
   ranker: RankerState;
   /** Console time in ms: wall time that only advances while playing. Cards expire against it. */
   consoleMs: number;
+  /** UI sounds for new cards and milestones. Off by default (spec). */
+  sound: boolean;
 
+  toggleSound: () => void;
   play: () => void;
   pause: () => void;
   toggle: () => void;
@@ -78,6 +81,7 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       duration: source.duration,
       ranker: initialRankerState(),
       consoleMs: 0,
+      sound: false,
       ...derived(store, -1),
 
       play: () => {
@@ -89,6 +93,7 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
         sync();
       },
       toggle: () => (source.playing ? get().pause() : get().play()),
+      toggleSound: () => set({ sound: !get().sound }),
       setSpeed: (speed) => {
         source.setSpeed(speed);
         sync();

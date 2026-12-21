@@ -4,6 +4,8 @@ test.describe("booth: 2022 World Cup final", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/booth/football/2022-wc-final");
     await expect(page.getByTestId("scoreboard")).toHaveText(/ARG\s*0–0\s*FRA/);
+    // The booth's effects (shortcuts, ⌘K) run after hydration; this attribute is set by one of them.
+    await expect(page.locator("html")).toHaveAttribute("data-sport", "football");
   });
 
   test("plays, shows cards, and uses and dismisses them by keyboard", async ({ page }) => {

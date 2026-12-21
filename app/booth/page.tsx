@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listFixtures, type Sport } from "@/stats-store";
+import { SportTexture } from "@/ui/booth/sport-texture";
 
 export const metadata: Metadata = {
   title: "Pick a match · Spotter",
@@ -18,31 +19,34 @@ const BLURB: Record<string, string> = {
 export default function MatchPicker() {
   const fixtures = listFixtures();
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-10 px-6 py-12">
-      <header className="flex items-baseline justify-between gap-4">
-        <Link href="/" className="font-semibold tracking-tight">
+    <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-6 py-10">
+      <header>
+        <Link href="/" className="semi-condensed text-xl font-extrabold tracking-tight">
           Spotter
         </Link>
-        <span className="text-sm text-white/50">Replays use real data</span>
       </header>
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Pick a match</h1>
-        <p className="mt-2 text-white/60">Press play, and Spotter puts the stats worth saying in front of you as the match unfolds.</p>
+      <div className="max-w-2xl">
+        <h1 className="semi-condensed text-5xl leading-none font-extrabold sm:text-7xl">Pick a match</h1>
+        <p className="mt-4 text-lg text-ink-muted">
+          Press play and Spotter puts the stats worth saying in front of you as the match unfolds. Every number comes from the real match data.
+        </p>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-3">
+      <ul className="grid gap-3 md:grid-cols-3">
         {fixtures.map((f) => (
-          <li key={f.id}>
+          <li key={f.id} data-sport={f.sport}>
             <Link
               href={`/booth/${f.sport}/${f.id}`}
-              className="group flex h-full flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-5 transition duration-200 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.06] focus-visible:-translate-y-1 motion-reduce:transform-none"
+              className="group relative flex h-full min-h-64 flex-col overflow-hidden rounded-sm border border-hairline bg-rack p-5 pl-7 transition-colors hover:border-ink-faint hover:bg-rack-2"
             >
-              <span className="font-mono text-[11px] uppercase tracking-wider text-white/50">{SPORT_LABEL[f.sport]}</span>
-              <span className="text-lg font-semibold leading-snug">{f.title}</span>
-              <span className="text-sm text-white/60">
-                {f.competition} · {f.date.slice(0, 4)}
+              <SportTexture sport={f.sport} />
+              <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-accent transition-[width] duration-200 group-hover:w-2.5 motion-reduce:transition-none" />
+              <span className="relative text-sm font-semibold text-accent">{SPORT_LABEL[f.sport]}</span>
+              <span className="semi-condensed relative mt-3 text-3xl leading-tight font-extrabold">{f.title}</span>
+              <span className="relative mt-1 text-sm text-ink-muted">
+                {f.competition}, {f.date.slice(0, 4)}
               </span>
-              {BLURB[f.id] && <span className="text-sm text-white/70">{BLURB[f.id]}</span>}
-              <span className="mt-auto pt-2 text-sm text-white/80 transition-transform group-hover:translate-x-1 motion-reduce:transform-none">Open the booth →</span>
+              <span className="relative mt-4 text-pretty text-ink">{BLURB[f.id]}</span>
+              <span className="relative mt-auto pt-6 text-sm font-semibold text-ink underline-offset-4 group-hover:underline">Open the booth</span>
             </Link>
           </li>
         ))}
