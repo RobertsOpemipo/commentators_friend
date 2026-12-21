@@ -117,5 +117,5 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 - [x] **T8.3 Quality gate**: Lighthouse ≥ 90 perf + a11y, LCP < 2.5s, full e2e, `code-review` on the repo.
   - Lighthouse mobile: landing 95/100, LCP 2.1 s; prep 96/100; picker 94/100; booth 86–89/100 (LCP ~3.1 s under mobile throttling), 100/100 on desktop. Fixed: a layout shift from the mic button appearing after hydration, and an `aria-controls` pointing at a closed panel. Full e2e green. `code-review` not run yet.
 - [x] **T8.4 Production deploy** with `vercel:deploy prod`; README with screenshots and live link.
-  - Every push to `main` deploys to production. README rewritten with screenshots (`docs/screenshots/`). Vercel Authentication still protects the site: turning it off is the owner's call.
+  - Every push to `main` deploys to production. README rewritten with screenshots (`docs/screenshots/`). Production domain made public on request (Vercel Authentication now covers only preview and per-deployment URLs); checked logged out: pages 200, unknown route 404.
 - [ ] **T8.5 Showreel**: 30–60s portfolio video with `motion-showreel`.
