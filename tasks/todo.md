@@ -12,7 +12,7 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
   - Acceptance: Vitest and Playwright configured; one sample test each passes; `pnpm test` and `pnpm e2e` scripts exist.
   - Verify: `pnpm test && pnpm e2e --trace off`
   - Files: `vitest.config.ts`, `playwright.config.ts`, `tests/smoke.test.ts`, `e2e/smoke.spec.ts`, `package.json`
-- [ ] **T0.3 First preview deploy**
+- [x] **T0.3 First preview deploy** (done in Phase 2: Vercel project `spotter`, Git-linked; pushes to `main` deploy to https://spotter-seven-vert.vercel.app)
   - Acceptance: placeholder deployed to a Vercel preview URL (uses `vercel:deploy`). **Needs your Vercel login.**
   - Verify: preview URL returns 200.
   - Files: none or `vercel.ts`
