@@ -103,3 +103,7 @@ body {
   .watch-ring::after { animation: none; opacity: 0.35; transform: scale(1.25); }
   .watch-dot::after { animation: none; opacity: 0; }
 }
+
+/* Landing reel: the accent blends as the demo moves between sports. */
+.reel { transition: --accent 400ms; }
+@media (prefers-reduced-motion: reduce) { .reel { transition: none; } }

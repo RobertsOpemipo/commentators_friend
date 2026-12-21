@@ -25,9 +25,12 @@ function recognitionCtor(): RecognitionCtor | undefined {
 
 const noop = () => () => {};
 
-/** False on the server and in browsers without speech recognition (the mic toggle is hidden). */
-export function useMicSupported(): boolean {
-  return useSyncExternalStore(noop, () => recognitionCtor() !== undefined, () => false);
+/**
+ * Whether this browser can recognise speech: null while unknown (server render, before hydration),
+ * so the booth can hold the mic button's space instead of shifting the layout when it appears.
+ */
+export function useMicSupported(): boolean | null {
+  return useSyncExternalStore(noop, () => recognitionCtor() !== undefined, () => null);
 }
 
 export type MicStatus = "off" | "starting" | "listening" | "error";

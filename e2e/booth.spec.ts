@@ -47,8 +47,8 @@ test.describe("booth: 2022 World Cup final", () => {
   });
 });
 
-test("home page links to the demo", async ({ page }) => {
+test("home page links straight to a match", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Try the demo/ }).click();
+  await page.getByRole("link", { name: /Argentina v France/ }).click();
   await expect(page).toHaveURL(/\/booth\/football\/2022-wc-final$/);
 });

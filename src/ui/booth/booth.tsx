@@ -103,7 +103,7 @@ function Header() {
           type="button"
           onClick={toggleBoard}
           aria-pressed={board}
-          aria-controls="spotting-board"
+          aria-controls={board ? "spotting-board" : undefined}
           className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
         >
           Spotting board
@@ -208,7 +208,15 @@ function MicButton() {
   const hear = useConsole((s) => s.hear);
   const wasBlocked = useConsole((s) => s.micWasBlocked);
   const status = useMic(on, hear, wasBlocked);
-  if (!supported) return null;
+  if (supported === false) return null;
+  // Before hydration: keep the button's space so the header doesn't jump when it appears.
+  if (supported === null)
+    return (
+      <span aria-hidden className="invisible flex min-h-9 items-center gap-2 px-3 text-sm">
+        <span className="size-2" />
+        Mic off
+      </span>
+    );
 
   const label = blocked ? "Mic blocked" : status === "listening" ? "Listening" : status === "error" ? "Mic error" : on ? "Mic starting" : "Mic off";
   return (

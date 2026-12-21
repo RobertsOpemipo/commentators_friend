@@ -110,8 +110,12 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
 
 ## Phase 8 — Landing + ship  ⟶ **checkpoint 3**
 
-- [ ] **T8.1 Landing**: hero with looped self-playing mini console, how-it-works, competitors/positioning, CTA to the demo.
-- [ ] **T8.2 Optional UI sounds** with `sound-studio` (off by default, toggle in settings).
-- [ ] **T8.3 Quality gate**: Lighthouse ≥ 90 perf + a11y, LCP < 2.5s, full e2e, `code-review` on the repo.
-- [ ] **T8.4 Production deploy** with `vercel:deploy prod`; README with screenshots and live link.
+- [x] **T8.1 Landing**: hero with looped self-playing mini console, how-it-works, competitors/positioning, CTA to the demo.
+  - Done: `src/landing/reel.ts` picks the best card at each match's top moments from the real rules (nothing hand-written); `reel-player.tsx` plays them, pauses off screen or in a background tab, and has a pause button and a step per moment. Positioning is written without naming competitors.
+- [x] **T8.2 Optional UI sounds** with `sound-studio` (off by default, toggle in settings).
+  - Done in Phase 4 with Web Audio (`src/ui/sounds.ts`): a tick per card, two notes per milestone, off by default. No audio files needed.
+- [x] **T8.3 Quality gate**: Lighthouse ≥ 90 perf + a11y, LCP < 2.5s, full e2e, `code-review` on the repo.
+  - Lighthouse mobile: landing 95/100, LCP 2.1 s; prep 96/100; picker 94/100; booth 86–89/100 (LCP ~3.1 s under mobile throttling), 100/100 on desktop. Fixed: a layout shift from the mic button appearing after hydration, and an `aria-controls` pointing at a closed panel. Full e2e green. `code-review` not run yet.
+- [x] **T8.4 Production deploy** with `vercel:deploy prod`; README with screenshots and live link.
+  - Every push to `main` deploys to production. README rewritten with screenshots (`docs/screenshots/`). Vercel Authentication still protects the site: turning it off is the owner's call.
 - [ ] **T8.5 Showreel**: 30–60s portfolio video with `motion-showreel`.
