@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
@@ -9,6 +11,12 @@ export default function Home() {
         An AI co-pilot for sports commentators. Checked facts at the right
         second for football, basketball and UFC.
       </p>
+      <Link
+        href="/booth/football/2022-wc-final"
+        className="mt-2 rounded-lg bg-white px-5 py-3 font-medium text-black hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        Try the demo: 2022 World Cup final
+      </Link>
     </main>
   );
 }

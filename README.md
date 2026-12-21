@@ -2,7 +2,7 @@
 
 **Spotter**: an AI co-pilot for sports commentators (football, basketball, UFC). It doesn't commentate. It surfaces the right checked fact at the right second, in a motion-designed, keyboard-first booth console.
 
-Status: Phase 0 (scaffold) done. Next: Phase 1, the football engine.
+Status: Phase 2 (first clickable demo) built. Open `/booth` after `pnpm dev`.
 
 ```bash
 pnpm install

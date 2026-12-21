@@ -50,7 +50,7 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
   - Acceptance: Zustand store wiring ReplaySource → triggers → ranker; one rAF loop; batching per frame.
   - Verify: unit test of the store with a fake clock.
   - Files: `src/ui/console-store.ts`, `src/ui/use-replay-loop.ts`, `tests/ui/console-store.test.ts`
-- [ ] **T2.2 Bare booth page**
+- [x] **T2.2 Bare booth page**
   - Acceptance: `/booth/football/2022-wc-final` shows score, clock, replay controls, card stack (3 max), Said log; keyboard shortcuts from the spec; tap targets; "Replay · demo data" label.
   - Verify: Playwright: play at 16× → card appears → `1` moves it to Said → `X` dismisses.
   - Files: `app/booth/[sport]/[matchId]/page.tsx`, `src/ui/booth/card-stack.tsx`, `src/ui/booth/controls.tsx`, `src/ui/use-shortcuts.ts`, `e2e/booth.spec.ts`
