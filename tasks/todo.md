@@ -35,7 +35,7 @@ Order follows `tasks/plan.md`. Each task: one focused session, ≤ ~5 files, end
   - Acceptance: `MatchSource` interface; `ReplaySource` emits events for a time window, supports play/pause/seek/speed (1×/4×/16×), and is driven by an injected clock; it tracks the score and game state.
   - Verify: unit tests with a fake clock: seeking and speed changes emit the right events once, with no duplicates.
   - Files: `src/match-engine/types.ts`, `src/match-engine/replay-source.ts`, `src/match-engine/index.ts`, `tests/match-engine/replay-source.test.ts`
-- [ ] **T1.5 Football trigger rules + milestone watchers** (`trigger-engine`)
+- [x] **T1.5 Football trigger rules + milestone watchers** (`trigger-engine`)
   - Acceptance: rules for goal, card, sub, penalty, big chance, period start/end; ≥ 10 fact types; watchers (e.g. "1 yellow from suspension", "brace → hat-trick watch") that fire before the milestone.
   - Verify: unit tests per rule; every fact's `numbers` match its `text`.
   - Files: `src/trigger-engine/types.ts`, `src/trigger-engine/rules/football.ts`, `src/trigger-engine/watchers.ts`, `src/trigger-engine/index.ts`, `tests/trigger-engine/football.test.ts`

@@ -21,7 +21,7 @@ const OUT = new URL("../../src/stats-store/fixtures/football/2022-wc-final.json"
 
 // ─── Layer 2: curated ───────────────────────────────────────────────────────────
 
-/** StatsBomb full name → our id, short name, optional pronunciation and pre-match figures. */
+/** StatsBomb full name → our id, display/short name, optional pronunciation and pre-match figures. */
 const PEOPLE = {
   "Lionel Andrés Messi Cuccittini": {
     id: "lionel-messi", short: "Messi", say: "MESS-ee",
@@ -36,13 +36,14 @@ const PEOPLE = {
   "Ángel Fabián Di María Hernández": { id: "angel-di-maria", short: "Di María", say: "dee mah-REE-ah" },
   "Damián Emiliano Martínez": { id: "emiliano-martinez", short: "E. Martínez", say: "mar-TEE-nes" },
   "Lautaro Javier Martínez": { id: "lautaro-martinez", short: "Lautaro", say: "law-TAR-oh" },
-  "Enzo Fernandez": { id: "enzo-fernandez", short: "Enzo", say: "EN-so fer-NAN-des" },
-  "Alexis Mac Allister": { id: "alexis-mac-allister", short: "Mac Allister", say: "mack AL-is-ter" },
+  "Enzo Fernandez": { id: "enzo-fernandez", name: "Enzo Fernández", short: "Enzo", say: "EN-so fer-NAN-des" },
+  "Alexis Mac Allister": { id: "alexis-mac-allister", name: "Alexis Mac Allister", short: "Mac Allister", say: "mack AL-is-ter" },
   "Nicolás Hernán Otamendi": { id: "nicolas-otamendi", short: "Otamendi", say: "oh-tah-MEN-dee" },
   "Aurélien Djani Tchouaméni": { id: "aurelien-tchouameni", short: "Tchouaméni", say: "choo-ah-MEN-ee" },
-  "Randal Kolo Muani": { id: "randal-kolo-muani", short: "Kolo Muani", say: "KOH-loh moo-AH-nee" },
-  "Dayotchanculle Upamecano": { id: "dayot-upamecano", short: "Upamecano", say: "oo-pah-meh-KAH-noh" },
+  "Randal Kolo Muani": { id: "randal-kolo-muani", name: "Randal Kolo Muani", short: "Kolo Muani", say: "KOH-loh moo-AH-nee" },
+  "Dayotchanculle Upamecano": { id: "dayot-upamecano", name: "Dayot Upamecano", short: "Upamecano", say: "oo-pah-meh-KAH-noh" },
   "Antoine Griezmann": { id: "antoine-griezmann", short: "Griezmann", say: "GREEZ-man" },
+  "Rodrigo Javier De Paul": { id: "rodrigo-de-paul", short: "De Paul", say: "deh POWL" },
   "Hugo Lloris": { id: "hugo-lloris", short: "Lloris", say: "LOR-iss" },
   "Theo Bernard François Hernández": { id: "theo-hernandez", short: "Theo" },
 };
@@ -103,7 +104,7 @@ for (const team of lineups) {
     const display = p.player_nickname ?? p.player_name;
     const participant = {
       id: cur.id ?? slug(display),
-      name: ascii(display) === display ? display : display, // keep accents for display
+      name: cur.name ?? display,
       shortName: cur.short ?? display.split(" ").at(-1),
       side: sideOf(team.team_name),
       number: p.jersey_number,

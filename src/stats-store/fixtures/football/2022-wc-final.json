@@ -148,7 +148,7 @@
     },
     {
       "id": "dayot-upamecano",
-      "name": "Dayotchanculle Upamecano",
+      "name": "Dayot Upamecano",
       "shortName": "Upamecano",
       "side": "away",
       "number": 18,
@@ -190,7 +190,7 @@
     },
     {
       "id": "randal-kolo-muani",
-      "name": "Randal Kolo",
+      "name": "Randal Kolo Muani",
       "shortName": "Kolo Muani",
       "side": "away",
       "number": 12,
@@ -290,11 +290,12 @@
     {
       "id": "rodrigo-de-paul",
       "name": "Rodrigo De Paul",
-      "shortName": "Paul",
+      "shortName": "De Paul",
       "side": "home",
       "number": 7,
       "position": "Right Center Midfield",
       "starter": true,
+      "pronunciation": "deh POWL",
       "before": {}
     },
     {
@@ -340,7 +341,7 @@
     },
     {
       "id": "alexis-mac-allister",
-      "name": "Alexis MacAllister",
+      "name": "Alexis Mac Allister",
       "shortName": "Mac Allister",
       "side": "home",
       "number": 20,
@@ -381,7 +382,7 @@
     },
     {
       "id": "enzo-fernandez",
-      "name": "Enzo Fernandez",
+      "name": "Enzo Fernández",
       "shortName": "Enzo",
       "side": "home",
       "number": 24,
