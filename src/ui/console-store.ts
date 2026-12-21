@@ -1,6 +1,6 @@
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { ReplaySource, SPEEDS, type Clock, type Speed } from "@/match-engine";
-import { dismiss, expire, initialRankerState, offer, togglePin, use, type Card, type RankerState } from "@/ranker";
+import { dismiss, expire, initialRankerState, offer, togglePin, markUsed, type Card, type RankerState } from "@/ranker";
 import { goalsScore, loadFixture, shootoutScore, type MatchEvent, type Score, type Shootout, type Store } from "@/stats-store";
 import { factsForEvent } from "@/trigger-engine";
 
@@ -101,7 +101,7 @@ export function createConsoleStore(fixtureId: string, clock: Clock = () => perfo
       scrub: (seconds) => get().seek(source.t + seconds),
       takeCard: (index) => {
         const c = card(index);
-        if (c) set({ ranker: use(get().ranker, c.id) });
+        if (c) set({ ranker: markUsed(get().ranker, c.id) });
       },
       dismissCard: (index) => {
         const c = card(index);

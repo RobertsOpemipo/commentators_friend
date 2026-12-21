@@ -7,7 +7,7 @@ export {
   offer,
   scoreFact,
   togglePin,
-  use,
+  markUsed,
   type Card,
   type RankerState,
 } from "./ranker";

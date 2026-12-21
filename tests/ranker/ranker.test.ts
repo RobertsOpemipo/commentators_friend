@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dismiss, expire, initialRankerState, markSaid, offer, rankerConfig, togglePin, use, type RankerState } from "@/ranker";
+import { dismiss, expire, initialRankerState, markSaid, offer, rankerConfig, togglePin, markUsed, type RankerState } from "@/ranker";
 import { loadFixture, type Fact } from "@/stats-store";
 import { factsForEvent } from "@/trigger-engine";
 
@@ -69,9 +69,9 @@ describe("ranker", () => {
     expect(ids(s)).toContain("side");
   });
 
-  it("use moves a card to the said log and cools its topic", () => {
+  it("markUsed moves a card to the said log and cools its topic", () => {
     let s = offer(initialRankerState(), [fact({ id: "u", tags: ["mbappe"], t: 10 })], 0);
-    s = use(s, "u");
+    s = markUsed(s, "u");
     expect(ids(s)).toEqual([]);
     expect(s.said.map((c) => c.id)).toEqual(["u"]);
     s = offer(s, [fact({ id: "related", tags: ["mbappe"], t: 200, interest: 0.65 })], 1);

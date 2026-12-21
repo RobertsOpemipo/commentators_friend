@@ -87,7 +87,7 @@ export function expire(state: RankerState, now: number): RankerState {
 }
 
 /** The commentator used a card: it moves to the said log and its topics cool down. */
-export function use(state: RankerState, id: string): RankerState {
+export function markUsed(state: RankerState, id: string): RankerState {
   const card = state.visible.find((c) => c.id === id);
   if (!card) return state;
   const saidTags = { ...state.saidTags };
