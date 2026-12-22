@@ -183,22 +183,22 @@ const watchTxt = mk(watchItem, { left: '32px', top: '2px', fontSize: '32px' }, '
 const watchStrike = rect(watchItem, 30, 22, 560, 3, { background: C.ink, transformOrigin: '0 0' });
 rect(panel, 56, 262, 768, 1, { background: C.hair });
 mk(panel, { left: '56px', top: '282px', fontSize: '76px', fontWeight: 800 }, 'France', 'cond');
-mk(panel, { left: '56px', top: '378px', fontSize: '22px', color: C.muted }, 'Starting XI');
+mk(panel, { left: '56px', top: '372px', fontSize: '26px', color: C.muted }, 'Starting XI');
 const rows = [[1, 'Hugo Lloris', 'Goalkeeper'], [4, 'Raphaël Varane', 'Right Center Back'], [5, 'Jules Koundé', 'Right Back'], [7, 'Antoine Griezmann', 'Center Attacking Midfield'], [10, 'Kylian Mbappé', 'Left Wing']];
-let ry = 420, ring, mbRow;
+let ry = 414, ring, mbRow;
 for (const [n, name, pos] of rows) {
-  const me = n === 10, row = rect(panel, 56, ry, 780, me ? 210 : 84);
-  const disc = rect(row, 0, 10, 64, 64, { borderRadius: '50%', border: `2px solid ${me ? C.green : C.hair}`, display: 'grid', placeItems: 'center', fontSize: '30px', fontWeight: 800, color: me ? C.green : C.ink }, String(n), 'cond');
-  mk(row, { left: '88px', top: '12px', fontSize: '32px', fontWeight: 700 }, name);
-  mk(row, { left: '88px', top: '52px', fontSize: '22px', color: C.muted }, pos);
+  const me = n === 10, row = rect(panel, 56, ry, 780, me ? 200 : 100);
+  const disc = rect(row, 0, 12, 72, 72, { borderRadius: '50%', border: `2px solid ${me ? C.green : C.hair}`, display: 'grid', placeItems: 'center', fontSize: '36px', fontWeight: 800, color: me ? C.green : C.ink }, String(n), 'cond');
+  mk(row, { left: '100px', top: '6px', fontSize: '44px', fontWeight: 700 }, name);
+  mk(row, { left: '100px', top: '58px', fontSize: '28px', color: C.muted }, pos);
   if (me) {
-    mk(row, { left: '88px', top: '96px', fontSize: '26px', color: C.muted }, 'Say em-bap-PAY');
-    mk(row, { left: '88px', top: '142px', fontSize: '28px', fontWeight: 600, color: C.green }, 'Hat-trick watch: Mbappé has 2 goals.');
-    ring = rect(row, -12, -2, 88, 88, { borderRadius: '50%', border: `3px solid ${C.green}` });
+    mk(row, { left: '100px', top: '102px', fontSize: '30px', color: C.muted }, 'Say em-bap-PAY');
+    mk(row, { left: '100px', top: '146px', fontSize: '30px', fontWeight: 600, color: C.green }, 'Hat-trick watch: Mbappé has 2 goals.');
+    ring = rect(row, -10, 2, 92, 92, { borderRadius: '50%', border: `3px solid ${C.green}` });
     mbRow = row;
   }
-  rect(panel, 56, ry + (me ? 206 : 82), 768, 1, { background: C.hair });
-  ry += me ? 214 : 86;
+  rect(panel, 56, ry + (me ? 198 : 98), 768, 1, { background: C.hair });
+  ry += me ? 202 : 102;
 }
 const capW = caption(GW, 'It sees milestones coming.');
 capW.m.style.width = '840px';

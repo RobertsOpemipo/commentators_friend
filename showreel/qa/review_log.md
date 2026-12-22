@@ -24,5 +24,5 @@ All PASS: decodes (1350 frames), 1920x1080, 30 fps, 45.000 s, frame count, audio
 
 ## Worst three remaining issues
 1. The booth shots are text-dense for a 45 s reel; a viewer won't read every card on first watch.
-2. The board's player list (about 22 px) is hard to read on a phone.
+2. (Fixed 2026-12-22 at the user's request: board names 32→44 px, positions 22→28 px, re-exported, all checks pass.)
 3. The wall of numbers has a few tokens touching each other.
