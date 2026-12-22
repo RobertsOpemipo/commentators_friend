@@ -6,142 +6,434 @@
 <style>
   @font-face { font-family: "Archivo"; src: url(fonts/Archivo.ttf) format("truetype"); font-weight: 100 900; font-stretch: 62% 125%; }
   html, body { margin: 0; overflow: hidden; background: #0a0e12; }
-  #stage { position: absolute; inset: 0 auto auto 0; overflow: hidden; font-family: "Archivo", sans-serif; font-variant-numeric: tabular-nums; }
-  .abs { position: absolute; }
-  .cond { font-stretch: 62%; }
-  .semi { font-stretch: 80%; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+    font-family: "Archivo", sans-serif; font-stretch: 100%; font-variant-numeric: tabular-nums; color: #e6eaee; background: #0a0e12; }
+  #stage div { position: absolute; box-sizing: border-box; }
+  .cond { font-stretch: 62% !important; }
+  .semi { font-stretch: 80% !important; }
+  .nowrap { white-space: nowrap; }
+  .mask { overflow: hidden; }
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <script type="module" src="./preview.js"></script>
 <script type="module">
-// STYLE-FRAME STAGE: three directions, one key frame each (?dir=a|b|c). Real font, real colours, real engine output.
-import { DUR } from './timeline.js';
-import { stageSize, loadFonts, hash, seg, glide, lerp } from './motion.js';
+// Spotter showreel. Direction: A (broadcast gallery) with C (kinetic accent fields) at the hook's payoff
+// and the sport switch. Every fact is real engine output (data/facts.json). render(t) is the only clock.
+import { DUR, T, b } from './timeline.js';
+import { stageSize, loadFonts, hash, seg, lerp, clamp, glide, snap, whip, spring, springTo, pulse, mix, noise1, ease } from './motion.js';
 
 const { W, H } = stageSize();
-const U = Math.min(W, H) / 1080;
-const dir = new URLSearchParams(location.search).get('dir') || 'a';
 const stage = document.getElementById('stage');
-Object.assign(stage.style, { width: W + 'px', height: H + 'px' });
-const px = v => `${v * U}px`;
+stage.style.transform = `scale(${W / 1920}, ${H / 1080})`;
 
-const [numbers, facts] = await Promise.all([fetch('data/numbers.json').then(r => r.json()), fetch('data/facts.json').then(r => r.json())]);
-const WC = facts.matches['2022-wc-final'];
-const HATTRICK = "The first hat-trick in a men's World Cup final since Geoff Hurst in 1966.";
-const SOURCE = WC.source;
+const numbers = await fetch('data/numbers.json').then(r => r.json());
+const C = { glass: '#0a0e12', rack: '#121820', rack2: '#18202a', hair: '#222b35', ink: '#e6eaee', muted: '#8a96a3', faint: '#5a6572',
+  green: '#2bd46a', orange: '#ff7a1a', red: '#ff3b47' };
 
-const T = {
-  glass: '#0a0e12', rack: '#121820', rack2: '#18202a', hair: '#222b35',
-  ink: '#e6eaee', muted: '#8a96a3', faint: '#5a6572',
-  green: '#2bd46a', orange: '#ff7a1a', red: '#ff3b47',
-};
-
-function el(tag, style = {}, text) {
-  const e = document.createElement(tag);
-  e.className = 'abs';
+// ---------- tiny DOM kit ----------
+function mk(parent, style = {}, text, cls = '') {
+  const e = document.createElement('div');
+  if (cls) e.className = cls;
   Object.assign(e.style, style);
   if (text != null) e.textContent = text;
+  parent.append(e);
   return e;
 }
+const P = v => `${v}px`;
+function rect(parent, x, y, w, h, style = {}, text, cls) { return mk(parent, { left: P(x), top: P(y), width: P(w), height: P(h), ...style }, text, cls); }
+function tf(e, { x = 0, y = 0, s = 1, sx = s, sy = s, o = 1 } = {}) {
+  e.style.transform = `translate(${x}px, ${y}px) scale(${sx}, ${sy})`;
+  e.style.opacity = o;
+  e.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+}
+const show = (e, on) => { e.style.display = on ? 'block' : 'none'; };
+const within = (t, a, z) => t >= a && t < z;
+/** masked line: text rises from below its own box, exits faster than it entered */
+function maskLine(parent, x, y, w, h, text, style = {}, cls = '') {
+  const m = rect(parent, x, y, w, h, {}, null, 'mask');
+  const inner = mk(m, { left: 0, top: 0, width: '100%', ...style }, text, cls);
+  return { m, inner, update(t, tin, tout) {
+    const k = spring(t - tin, { freq: 2.6, damp: 0.86 }), out = ease.inCubic(seg(t, tout - 0.28, tout));
+    tf(inner, { y: (1 - k) * h * 1.05 - out * h * 1.05 });
+    show(m, t >= tin - 0.01 && t < tout);
+  } };
+}
 
-// ---------- A: broadcast gallery (the app's own world) ----------
-function buildA() {
-  stage.style.background = T.glass;
-  // the wall: every number the engine handled in the final, small and dim
-  const wall = el('div', { inset: 0 });
-  const cols = 15, rows = 14, keepOut = [[130, 230, 1460, 720], [130, 800, 1320, 930]];
+// A fact card exactly like the booth's: accent strip with the key, the line, a countdown along the bottom.
+function card(parent, x, y, { key, text, label, accent, w = 1060, h = 140 }) {
+  const root = rect(parent, x, y, w, h, { background: C.rack, border: `1px solid ${C.hair}`, borderRadius: '10px', overflow: 'hidden', transformOrigin: '0 50%' });
+  const strip = rect(root, -1, -1, 130, h, { background: accent });
+  mk(strip, { inset: 0, display: 'grid', placeItems: 'center', fontSize: '92px', fontWeight: 800, color: C.glass, lineHeight: 1 }, key, 'cond');
+  const body = rect(root, 166, 0, w - 200, h, { display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' });
+  if (label) mk(body, { position: 'static', fontSize: '24px', fontWeight: 600, color: accent }, label);
+  const line = mk(body, { position: 'static', fontSize: '42px', lineHeight: 1.12, fontWeight: 500, textWrap: 'balance' }, text);
+  const bar = rect(root, 129, h - 7, w - 129, 6, { background: accent, transformOrigin: '0 0' });
+  return { root, strip, line, bar, x, y, w, h };
+}
+
+// Booth header, shared look across the three booth shots.
+function header(parent, title, sub, mic = false) {
+  const g = rect(parent, 0, 0, 1920, 110);
+  mk(g, { left: '160px', top: '42px', fontSize: '38px', fontWeight: 800 }, 'Spotter', 'semi');
+  rect(g, 330, 40, 2, 52, { background: C.hair });
+  mk(g, { left: '360px', top: '36px', fontSize: '28px', fontWeight: 600 }, title);
+  mk(g, { left: '360px', top: '72px', fontSize: '22px', color: C.muted }, sub);
+  const micDot = rect(g, 1500, 60, 14, 14, { borderRadius: '50%', background: mic ? C.red : C.faint });
+  const micTxt = mk(g, { left: '1526px', top: '50px', fontSize: '26px', color: mic ? C.ink : C.muted }, mic ? 'Listening' : 'Mic off');
+  return { g, micDot, micTxt };
+}
+
+// Score bug: side, score, side, clock. Scores roll when they change.
+function bug(parent, x, y, { home, away, score, clock, accent, label, w = 1060, h = 140, big = 116 }) {
+  const root = rect(parent, x, y, w, h, { background: C.rack, border: `1px solid ${C.hair}`, borderRadius: '10px', overflow: 'hidden' });
+  rect(root, -1, -1, 10, h, { background: accent });
+  const row = mk(root, { left: '48px', top: '0', height: P(h), display: 'flex', alignItems: 'center', gap: '22px', fontWeight: 800 }, null, 'cond nowrap');
+  const side = s => mk(row, { position: 'static', fontSize: P(big * 0.55) }, s);
+  side(home);
+  const sc = mk(row, { position: 'relative', height: P(big), width: P(big * 1.6), overflow: 'hidden', fontSize: P(big), lineHeight: P(big) });
+  const a = mk(sc, { left: 0, top: 0, width: '100%', textAlign: 'center' }, score[0]);
+  const bb = mk(sc, { left: 0, top: P(big), width: '100%', textAlign: 'center' }, score[1] ?? '');
+  side(away);
+  if (label) mk(row, { position: 'static', fontSize: P(big * 0.32), color: C.muted, alignSelf: 'flex-end', marginBottom: P(h * 0.26) }, label);
+  const ck = mk(root, { right: '40px', top: '0', height: P(h), display: 'flex', alignItems: 'center', fontSize: P(big * 0.66), fontWeight: 800 }, clock[0], 'cond');
+  return { root, update(t, tc) { // roll score and clock at tc
+    if (score[1] == null) return;
+    const k = spring(t - tc, { freq: 2.6, damp: 0.8 });
+    tf(a, { y: -k * big }); tf(bb, { y: -k * big });
+    ck.textContent = t >= tc ? clock[1] : clock[0];
+  } };
+}
+function caption(parent, text) { return maskLine(parent, 160, 872, 1600, 96, text, { fontSize: '72px', fontWeight: 800, lineHeight: '90px' }, 'semi nowrap'); }
+// Accent field: the C look. Giant number bleeding off the frame, a glass band carrying the line.
+function field(parent, { accent, giant, giantSize = 1060, giantX = -40, giantY = 40, label, text, meta }) {
+  const root = rect(parent, 0, 0, 1920, 1080, { background: accent, overflow: 'hidden' });
+  const inner = rect(root, 0, 0, 1920, 1080);
+  const big = mk(inner, { left: P(giantX), top: P(giantY), fontSize: P(giantSize), fontWeight: 900, lineHeight: 0.8, color: C.glass, letterSpacing: '-0.04em', transformOrigin: '20% 60%' }, giant, 'cond nowrap');
+  const band = rect(inner, 0, 560, 1920, 290, { background: C.glass });
+  mk(band, { left: '90px', top: '34px', fontSize: '26px', fontWeight: 600, color: C.muted }, label);
+  mk(band, { left: '90px', top: '78px', width: '1320px', fontSize: '60px', fontWeight: 600, lineHeight: 1.1, textWrap: 'balance' }, text);
+  const m = mk(band, { right: '90px', top: '74px', fontSize: '64px', fontWeight: 800, color: accent, textAlign: 'right', lineHeight: 1.05, whiteSpace: 'pre' }, meta, 'cond');
+  return { root, inner, big, band };
+}
+/** fold a full-frame field into (or out of) a card strip rect; k: 0 = full frame, 1 = strip */
+function fold(e, k, r) {
+  e.style.left = P(lerp(0, r.x, k)); e.style.top = P(lerp(0, r.y, k));
+  e.style.width = P(lerp(1920, r.w, k)); e.style.height = P(lerp(1080, r.h, k));
+  e.style.borderRadius = P(lerp(0, 10, k));
+}
+
+// =============== SHOT 1–2: the wall, the one card ===============
+const G1 = rect(stage, 0, 0, 1920, 1080, { transformOrigin: '0 0' });
+const wall = rect(G1, 0, 0, 1920, 1080);
+const wallTokens = [];
+{
+  const cols = 15, rows = 15;
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const i = r * cols + c, n = numbers[i % numbers.length], x = 50 + c * 124 + (r % 2) * 50, y = 30 + r * 74;
-    if (keepOut.some(([x0, y0, x1, y1]) => x + 120 > x0 && x < x1 && y + 50 > y0 && y < y1)) continue;
-    const s = el('div', { left: px(x), top: px(y), fontSize: px(24 + hash(i, 3) * 22), fontWeight: 700, color: T.faint, whiteSpace: 'nowrap' }, n);
-    s.className = 'abs cond'; s.dataset.i = i; wall.append(s);
+    const i = r * cols + c, x = 30 + c * 126 + (r % 2) * 56, y = 6 + r * 72;
+    const e = mk(wall, { left: P(x), top: P(y), fontSize: P(24 + hash(i, 3) * 24), fontWeight: 700, color: C.faint }, numbers[i % numbers.length], 'cond nowrap');
+    wallTokens.push({ e, i, x, y });
   }
-  stage.append(wall);
-  // score bug
-  const bug = el('div', { left: px(160), top: px(250), height: px(132), width: px(980), background: T.rack, border: `1px solid ${T.hair}`, borderRadius: px(10), overflow: 'hidden' });
-  bug.append(el('div', { left: 0, top: 0, bottom: 0, width: px(10), background: T.green }));
-  const sb = el('div', { left: px(50), top: px(6), fontSize: px(108), fontWeight: 800, color: T.ink, letterSpacing: '-0.01em', whiteSpace: 'nowrap' });
-  sb.className = 'abs cond';
-  sb.innerHTML = `<span style="font-size:.55em;margin-right:.35em">ARG</span>3<span style="color:${T.faint};margin:0 .12em">–</span>3<span style="font-size:.55em;margin-left:.35em">FRA</span>`;
-  bug.append(sb);
-  const clock = el('div', { right: px(40), top: px(28), fontSize: px(76), fontWeight: 800, color: T.ink }, "118'"); clock.className = 'abs cond'; bug.append(clock);
-  stage.append(bug);
-  // the one card
-  const card = el('div', { left: px(160), top: px(410), width: px(1260), height: px(250), background: T.rack, border: `1px solid ${T.hair}`, borderRadius: px(10), overflow: 'hidden', boxShadow: `0 ${px(30)} ${px(80)} rgba(0,0,0,.6)` });
-  const key = el('div', { left: 0, top: 0, bottom: 0, width: px(150), background: T.green, color: T.glass, fontSize: px(120), fontWeight: 800, display: 'grid', placeItems: 'center' }, '1');
-  key.className = 'abs cond'; card.append(key);
-  card.append(el('div', { left: px(196), top: px(44), right: px(60), fontSize: px(58), lineHeight: 1.12, fontWeight: 500, color: T.ink, textWrap: 'balance' }, HATTRICK));
-  card.append(el('div', { left: px(150), bottom: 0, height: px(6), width: px(830), background: T.green }));
-  stage.append(card);
-  const src = el('div', { left: px(160), top: px(680), fontSize: px(26), color: T.muted }, `Source: ${SOURCE}`); stage.append(src);
-  // caption
-  const cap = el('div', { left: px(160), top: px(820), fontSize: px(84), fontWeight: 800, color: T.ink, lineHeight: 1.0 }, 'Every number. One worth saying.');
-  cap.className = 'abs semi'; stage.append(cap);
-  return t => {
-    // the wall drains toward the card (for the key frame it's mid-collapse)
-    const k = glide(seg(t, 0.6, 2.8));
-    for (const s of wall.children) {
-      const i = +s.dataset.i, keep = hash(i, 9) < lerp(1, 0.35, k);
-      s.style.opacity = keep ? lerp(0.9, 0.35, k) : 0;
-      s.style.transform = `translate(${lerp(0, (hash(i, 5) - 0.5) * 60 * U, k)}px, ${lerp(0, 40 * U, k)}px)`;
-    }
-  };
 }
+const bug1 = bug(G1, 160, 250, { home: 'ARG', away: 'FRA', score: ['3–3'], clock: ["118'"], accent: C.green, w: 980, h: 132, big: 108 });
+const card1 = card(G1, 160, 410, { key: '1', text: '', accent: C.green, w: 1260, h: 250 });
+card1.line.innerHTML = "The first hat-trick in a men's World Cup final since Geoff Hurst in <span id=y1966>1966</span>.";
+Object.assign(card1.line.style, { fontSize: '58px', paddingRight: '40px' });
+card1.strip.style.width = '150px'; card1.bar.style.left = '149px';
+const src1 = mk(G1, { left: '160px', top: '684px', fontSize: '26px', color: C.muted }, 'Source: StatsBomb Open Data (match 3869685) + curated public records');
+const cap1 = caption(G1, 'Every number. One worth saying.');
 
-// ---------- B: matchday programme (printed, light) ----------
-function buildB() {
-  const P = { paper: '#eeebe3', ink: '#15181c', rule: '#c9c4b8', mute: '#5d6168', green: '#13843f' };
-  stage.style.background = P.paper;
-  const side = WC.sides[1];
-  const xi = [[1, 'Hugo Lloris', 'Goalkeeper'], [5, 'Jules Koundé', 'Right Back'], [4, 'Raphaël Varane', 'Centre Back'], [18, 'Dayot Upamecano', 'Centre Back'], [22, 'Theo Hernández', 'Left Back'], [8, 'Aurélien Tchouaméni', 'Midfield'], [14, 'Adrien Rabiot', 'Midfield'], [7, 'Antoine Griezmann', 'Attacking Midfield'], [11, 'Ousmane Dembélé', 'Right Wing'], [9, 'Olivier Giroud', 'Centre Forward'], [10, 'Kylian Mbappé', 'Left Wing']];
-  const head = el('div', { left: px(120), top: px(84), fontSize: px(150), fontWeight: 900, color: P.ink, lineHeight: 0.85 }, side.name);
-  head.className = 'abs cond'; stage.append(head);
-  stage.append(el('div', { left: px(120), top: px(236), width: px(800), height: px(3), background: P.ink }));
-  stage.append(el('div', { left: px(120), top: px(256), fontSize: px(26), color: P.mute }, 'Starting XI · World Cup final, 18 December 2022'));
-  xi.forEach(([n, name, pos], i) => {
-    const y = 300 + i * 60, me = n === 10;
-    const num = el('div', { left: px(120), top: px(y), width: px(90), fontSize: px(52), fontWeight: 800, color: me ? P.green : P.ink, lineHeight: 1 }, String(n));
-    num.className = 'abs cond'; stage.append(num);
-    stage.append(el('div', { left: px(220), top: px(y + 8), fontSize: px(34), fontWeight: me ? 700 : 500, color: P.ink }, name));
-    stage.append(el('div', { left: px(640), top: px(y + 14), fontSize: px(24), color: P.mute }, pos));
-    stage.append(el('div', { left: px(120), top: px(y + 54), width: px(800), height: '1px', background: P.rule }));
-  });
-  // the watch: a ring drawn around #10 and the note set in the margin
-  const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  Object.assign(ring.style, { position: 'absolute', left: px(96), top: px(300 + 10 * 60 - 24), width: px(130), height: px(100), overflow: 'visible' });
-  ring.setAttribute('viewBox', '0 0 130 100');
-  ring.innerHTML = `<ellipse cx="62" cy="50" rx="56" ry="40" fill="none" stroke="${P.green}" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0.04" transform="rotate(-8 62 50)"/>`;
-  stage.append(ring);
-  stage.append(el('div', { left: px(930), top: px(300 + 10 * 60 + 28), width: px(140), height: '2px', background: P.green }));
-  const big = el('div', { left: px(1100), top: px(120), width: px(720), fontSize: px(124), fontWeight: 900, lineHeight: 0.9, color: P.ink }, 'It sees the milestone coming.');
-  big.className = 'abs cond'; stage.append(big);
-  const note = el('div', { left: px(1090), top: px(300 + 10 * 60 + 2), width: px(800), fontSize: px(42), whiteSpace: 'nowrap', fontWeight: 700, lineHeight: 1.1, color: P.green }, 'Hat-trick watch: Mbappé has 2 goals.');
-  stage.append(note);
-  stage.append(el('div', { left: px(1090), top: px(300 + 10 * 60 + 62), fontSize: px(26), color: P.mute }, "Say em-bap-PAY. 9 World Cup goals before the final."));
-  return () => {};
+// =============== SHOT 3: green field, 1966 ===============
+const F1 = field(stage, { accent: C.green, giant: '1966', label: 'Football. World Cup final 2022', text: 'Numbers never come from the AI.', meta: "118'\nARG 3–3 FRA" });
+
+F1.root.style.zIndex = 4;
+// =============== SHOT 4: the booth, 81' ===============
+const GB = rect(stage, 0, 0, 1920, 1080);
+const hB = header(GB, 'Argentina v France', 'FIFA World Cup 2022, Final');
+const bugB = bug(GB, 160, 130, { home: 'ARG', away: 'FRA', score: ['2–2'], clock: ["81'"], accent: C.green });
+const SLOT = [300, 456, 612];
+const cB = [
+  card(GB, 160, SLOT[0], { key: '1', text: 'France were 2 goals down and are level.', accent: C.green }),
+  card(GB, 160, SLOT[1], { key: '2', text: 'Golden Boot race: Mbappé 7, Messi 6.', label: 'Coming up', accent: C.green }),
+  card(GB, 160, SLOT[2], { key: '3', text: 'Mbappé scores twice inside 2 minutes.', accent: C.green }),
+];
+const saidB = mk(GB, { left: '1300px', top: '300px', fontSize: '32px', fontWeight: 700 }, 'Said (0)');
+const saidItemB = mk(GB, { left: '1300px', top: '356px', width: '460px', fontSize: '28px', lineHeight: 1.25, color: C.muted }, 'France were 2 goals down and are level.');
+const keycap = rect(GB, 1300, 620, 150, 150, { borderRadius: '18px', border: `3px solid ${C.ink}`, display: 'grid', placeItems: 'center', fontSize: '96px', fontWeight: 800 }, '1', 'cond');
+const keyHint = mk(GB, { left: '1480px', top: '668px', fontSize: '28px', color: C.muted, width: '320px' }, 'Use card 1');
+const capB = caption(GB, 'Ranked. Timed. Press 1 to use it.');
+
+// =============== SHOT 5: the spotting board, 108' → 118' ===============
+const GW = rect(stage, 0, 0, 1920, 1080);
+const hW = header(GW, 'Argentina v France', 'FIFA World Cup 2022, Final');
+const bugW = bug(GW, 160, 130, { home: 'ARG', away: 'FRA', score: ['3–2', '3–3'], clock: ["108'", "118'"], accent: C.green, w: 820 });
+const cWdim = rect(GW, 0, 0, 1920, 1080);
+const cW = [
+  card(cWdim, 160, SLOT[0], { key: '1', text: 'Argentina lead 3–2.', accent: C.green, w: 820 }),
+  card(cWdim, 160, SLOT[1], { key: '2', text: 'Golden Boot race: Mbappé and Messi level on 7.', label: 'Coming up', accent: C.green, w: 820 }),
+];
+const hat = card(GW, 160, SLOT[0], { key: '1', text: 'Hat-trick for Mbappé!', accent: C.green, w: 820 });
+const panel = rect(GW, 1040, 0, 880, 1080, { background: C.rack, borderLeft: `1px solid ${C.hair}` });
+mk(panel, { left: '56px', top: '44px', fontSize: '44px', fontWeight: 800 }, 'Spotting board', 'semi');
+const onWatch = mk(panel, { left: '56px', top: '128px', fontSize: '28px', fontWeight: 700 }, 'On watch (1)');
+const watchItem = rect(panel, 56, 176, 780, 48);
+const watchDot = rect(watchItem, 0, 14, 16, 16, { borderRadius: '50%', background: C.green });
+const watchTxt = mk(watchItem, { left: '32px', top: '2px', fontSize: '32px' }, 'Hat-trick watch: Mbappé has 2 goals.');
+const watchStrike = rect(watchItem, 30, 22, 560, 3, { background: C.ink, transformOrigin: '0 0' });
+rect(panel, 56, 262, 768, 1, { background: C.hair });
+mk(panel, { left: '56px', top: '282px', fontSize: '76px', fontWeight: 800 }, 'France', 'cond');
+mk(panel, { left: '56px', top: '378px', fontSize: '22px', color: C.muted }, 'Starting XI');
+const rows = [[1, 'Hugo Lloris', 'Goalkeeper'], [4, 'Raphaël Varane', 'Right Center Back'], [5, 'Jules Koundé', 'Right Back'], [7, 'Antoine Griezmann', 'Center Attacking Midfield'], [10, 'Kylian Mbappé', 'Left Wing']];
+let ry = 420, ring, mbRow;
+for (const [n, name, pos] of rows) {
+  const me = n === 10, row = rect(panel, 56, ry, 780, me ? 210 : 84);
+  const disc = rect(row, 0, 10, 64, 64, { borderRadius: '50%', border: `2px solid ${me ? C.green : C.hair}`, display: 'grid', placeItems: 'center', fontSize: '30px', fontWeight: 800, color: me ? C.green : C.ink }, String(n), 'cond');
+  mk(row, { left: '88px', top: '12px', fontSize: '32px', fontWeight: 700 }, name);
+  mk(row, { left: '88px', top: '52px', fontSize: '22px', color: C.muted }, pos);
+  if (me) {
+    mk(row, { left: '88px', top: '96px', fontSize: '26px', color: C.muted }, 'Say em-bap-PAY');
+    mk(row, { left: '88px', top: '142px', fontSize: '28px', fontWeight: 600, color: C.green }, 'Hat-trick watch: Mbappé has 2 goals.');
+    ring = rect(row, -12, -2, 88, 88, { borderRadius: '50%', border: `3px solid ${C.green}` });
+    mbRow = row;
+  }
+  rect(panel, 56, ry + (me ? 206 : 82), 768, 1, { background: C.hair });
+  ry += me ? 214 : 86;
 }
+const capW = caption(GW, 'It sees milestones coming.');
+capW.m.style.width = '840px';
 
-// ---------- C: kinetic scoreline (type is the picture) ----------
-function buildC() {
-  stage.style.background = T.green;
-  const yr = el('div', { left: px(-40), top: px(40), fontSize: px(1060), fontWeight: 900, lineHeight: 0.8, color: T.glass, letterSpacing: '-0.04em', whiteSpace: 'nowrap' }, '1966');
-  yr.className = 'abs cond'; stage.append(yr);
-  const band = el('div', { left: 0, right: 0, top: px(560), height: px(280), background: T.glass });
-  stage.append(band);
-  band.append(el('div', { left: px(90), top: px(40), right: px(400), fontSize: px(62), fontWeight: 600, lineHeight: 1.08, color: T.ink, textWrap: 'balance' }, HATTRICK));
-  const meta = el('div', { right: px(90), top: px(44), fontSize: px(64), fontWeight: 800, color: T.green, textAlign: 'right', lineHeight: 1 }, "118'\nARG 3–3 FRA");
-  meta.className = 'abs cond'; meta.style.whiteSpace = 'pre'; band.append(meta);
-  const tag = el('div', { left: px(90), top: px(900), fontSize: px(32), fontWeight: 600, color: T.glass }, 'Spotter. The stat worth saying, the second it matters.');
-  stage.append(tag);
-  return () => {};
-}
+// =============== SHOTS 6–7: orange and red fields ===============
+const F2 = field(stage, { accent: C.orange, giant: '53', giantSize: 1120, giantX: 40, giantY: 10, label: 'Basketball. NBA Finals 2016, Game 7', text: 'Kyrie gives Cleveland the lead with 53 seconds left.', meta: 'Q4 0:53\nGSW 89–92 CLE' });
+const F3 = field(stage, { accent: C.red, giant: '2', giantSize: 1200, giantX: 120, giantY: -10, label: 'UFC. UFC 205 main event', text: 'McGregor scored 2 knockdowns in round 1.', meta: 'End of R1\nKnockdowns 0–2' });
 
-const draw = { a: buildA, b: buildB, c: buildC }[dir]();
+// =============== SHOT 8: the mic ===============
+const GM = rect(stage, 0, 0, 1920, 1080, { transformOrigin: '50% 700px' });
+const hM = header(GM, 'Alvarez v McGregor', 'UFC 205, main event', true);
+const bugM = bug(GM, 160, 130, { home: 'ALV', away: 'MCG', score: ['0–2'], clock: ['R1 5:00'], label: 'KD', accent: C.red });
+const cM = [
+  card(GM, 160, SLOT[0], { key: '1', text: 'McGregor scored 2 knockdowns in round 1.', accent: C.red }),
+  card(GM, 160, SLOT[1], { key: '2', text: 'Round 1: McGregor landed 18 of 57 significant strikes, Alvarez 6 of 29.', accent: C.red }),
+  card(GM, 160, SLOT[2], { key: '3', text: 'Alvarez landed 0 of 1 takedowns in round 1.', accent: C.red }),
+];
+const heardBox = rect(GM, 1300, 300, 460, 300, { background: C.rack, border: `1px solid ${C.hair}`, borderRadius: '10px' });
+mk(heardBox, { left: '28px', top: '24px', fontSize: '24px', fontWeight: 700, color: C.muted }, 'Heard');
+const meter = rect(heardBox, 120, 26, 300, 26);
+const meterBars = Array.from({ length: 20 }, (_, i) => rect(meter, i * 15, 0, 9, 26, { background: C.red, borderRadius: '3px', transformOrigin: '50% 50%' }));
+const WORDS = "that's 2 knockdowns for McGregor in round 1".split(' ');
+const words = mk(heardBox, { left: '28px', top: '72px', width: '404px', fontSize: '38px', lineHeight: 1.2, fontWeight: 600 });
+const wordEls = WORDS.map(w => { const s = document.createElement('span'); s.textContent = w + ' '; words.append(s); return s; });
+const matched = mk(heardBox, { left: '28px', top: '236px', fontSize: '26px', fontWeight: 700, color: C.red }, 'Matched 1 card');
+const saidM = mk(GM, { left: '1300px', top: '640px', fontSize: '32px', fontWeight: 700 }, 'Said (0)');
+const saidItemM = mk(GM, { left: '1300px', top: '696px', width: '460px', fontSize: '28px', lineHeight: 1.25, color: C.muted }, 'McGregor scored 2 knockdowns in round 1. (heard)');
+const capM = caption(GM, "Say it, and it's gone.");
+
+// =============== SHOTS 9–10: breath, end card ===============
+const GE = rect(stage, 0, 0, 1920, 1080);
+const lineE = rect(GE, 160, 700, 1600, 8, { background: C.red, transformOrigin: '0 50%' });
+const ends = [[C.green, 160, 520], [C.orange, 700, 520], [C.red, 1240, 520]].map(([c, x, w]) => rect(GE, x, 700, w, 8, { background: c, transformOrigin: '0 50%' }));
+const wordMask = rect(GE, 140, 290, 1700, 400, {}, null, 'mask');
+const wordmark = mk(wordMask, { left: '12px', top: '-78px', fontSize: '440px', fontWeight: 900, lineHeight: 1, letterSpacing: '-0.02em' }, 'Spotter', 'cond nowrap');
+const tag = maskLine(GE, 160, 736, 1700, 90, 'The stat worth saying, the second it matters.', { fontSize: '64px', fontWeight: 700, lineHeight: '84px' }, 'semi nowrap');
+const url = maskLine(GE, 160, 846, 1700, 60, 'spotter-seven-vert.vercel.app', { fontSize: '40px', color: C.muted, lineHeight: '56px' });
+
+// ---------- measure the zoom target once ----------
+await loadFonts(['800 62px Archivo', '500 42px Archivo', '900 100px Archivo', '600 40px Archivo', '700 40px Archivo']);
+const sr = stage.getBoundingClientRect(), yr = document.getElementById('y1966').getBoundingClientRect();
+const ZX = (yr.left + yr.width / 2 - sr.left) * 1920 / sr.width, ZY = (yr.top + yr.height / 2 - sr.top) * 1080 / sr.height;
+const STRIP = { x: 160, y: SLOT[0], w: 130, h: 140 };
+
+const countdown = (c, t, t0, life) => { c.bar.style.transform = `scaleX(${clamp(1 - (t - t0) / life)})`; };
+
 window.DUR = DUR;
-window.render = t => draw(t);
-await loadFonts(['800 62px Archivo', '500 40px Archivo', '900 100px Archivo']);
+window.render = t => {
+  // ----- SHOT 1–2 -----
+  show(G1, t < T.field1);
+  if (t < T.field1) {
+    const drain = glide(seg(t, T.drain, T.card + 0.2));
+    const cx = 790, cy = 535;
+    for (const w of wallTokens) {
+      const keep = hash(w.i, 9) < lerp(1, 0.32, drain);
+      const pull = drain * (keep ? 0.12 : 1);
+      const live = pulse(t, [0.1 + hash(w.i, 4) * 3.4], 0.35) * (t < T.drain ? 1 : 0);
+      tf(w.e, { x: (cx - w.x) * pull - t * 6, y: (cy - w.y) * pull - t * 10, s: lerp(1, 0.4, pull), o: keep ? lerp(0.95, 0.35, drain) : 1 - drain });
+      w.e.style.color = live > 0.25 ? C.ink : C.faint;
+    }
+    const kc = spring(t - T.card, { freq: 2.2, damp: 0.8 });
+    tf(card1.root, { sx: lerp(0.12, 1, kc), sy: lerp(0.6, 1, kc), o: seg(t, T.card - 0.05, T.card + 0.1) });
+    card1.line.style.opacity = seg(t, T.card + 0.25, T.card + 0.5);
+    countdown(card1, t, T.card, 16);
+    const kb = spring(t - T.bug, { freq: 2.4, damp: 0.82 });
+    tf(bug1.root, { y: (1 - kb) * -60, o: seg(t, T.bug, T.bug + 0.15) });
+    src1.style.opacity = seg(t, T.bug + 0.4, T.bug + 0.7);
+    cap1.update(t, T.bug + 0.2, T.zoom + 0.1);
+    // push into "1966"
+    const z = whip(seg(t, T.zoom, T.field1));
+    const s = lerp(1, 16, z * z);
+    G1.style.transform = `translate(${960 - ZX * s - (960 - ZX) * (1 - z)}px, ${540 - ZY * s - (540 - ZY) * (1 - z)}px) scale(${s})`;
+  }
+
+  // ----- SHOT 3: green field (folds into card 1 of the booth) -----
+  const f1on = within(t, T.field1, T.booth + 0.3);
+  show(F1.root, f1on);
+  if (f1on) {
+    const kg = spring(t - T.field1, { freq: 1.6, damp: 0.92 });
+    tf(F1.big, { s: lerp(1.35, 1, kg), y: (1 - kg) * 60 });
+    const kband = spring(t - T.band1, { freq: 2.8, damp: 0.85 });
+    tf(F1.band, { y: (1 - kband) * 420 });
+    const kf = whip(seg(t, T.booth - 0.45, T.booth + 0.25));
+    fold(F1.root, kf, STRIP);
+    tf(F1.inner, { o: 1 - seg(t, T.booth - 0.45, T.booth - 0.1) });
+  }
+
+  // ----- SHOT 4: booth -----
+  const bOn = within(t, T.booth - 0.45, T.board);
+  show(GB, bOn);
+  if (bOn) {
+    const press = spring(t - T.key, { freq: 3.6, damp: 0.8 });
+    const fly = snap(seg(t, T.key + 0.1, T.key + 0.6));
+    cB.forEach((c, i) => {
+      const arrive = T.booth + (i === 0 ? 0 : 0.35 + i * 0.3);
+      const k = spring(t - arrive, { freq: 2.4, damp: 0.78 });
+      if (i === 0) {
+        c.line.style.opacity = seg(t, T.booth + 0.15, T.booth + 0.45);
+        tf(c.root, { x: fly * 1140, y: fly * 56, s: lerp(1, 0.4, fly), o: 1 - seg(t, T.key + 0.35, T.key + 0.6) });
+      } else {
+        const up = spring(t - (T.key + 0.5 + (i - 1) * 0.06), { freq: 2.4, damp: 0.8 });
+        tf(c.root, { x: (1 - k) * 1100, y: -up * (SLOT[i] - SLOT[i - 1]), o: seg(t, arrive - 0.05, arrive + 0.15) });
+      }
+      countdown(c, t, arrive, 30);
+    });
+    saidB.textContent = t >= T.key + 0.5 ? 'Said (1)' : 'Said (0)';
+    tf(saidItemB, { y: (1 - spring(t - (T.key + 0.5), { freq: 2.4, damp: 0.85 })) * 24, o: seg(t, T.key + 0.5, T.key + 0.8) });
+    const kk = spring(t - (T.key - b(2)), { freq: 2.4, damp: 0.8 });
+    tf(keycap, { y: press * 10 * (1 - seg(t, T.key + 0.25, T.key + 0.5)), s: lerp(0.6, 1, kk), o: Math.min(seg(t, T.key - b(2), T.key - b(2) + 0.15), 1 - seg(t, T.board - 1.2, T.board - 0.9)) });
+    const lit = t >= T.key && t < T.key + 0.35;
+    keycap.style.background = lit ? C.green : 'transparent';
+    keycap.style.color = lit ? C.glass : C.ink;
+    keyHint.style.opacity = keycap.style.opacity;
+    capB.update(t, T.booth + b(5), T.board);
+  }
+
+  // ----- SHOT 5: spotting board -----
+  const wOn = within(t, T.board, T.field2 + 0.3);
+  show(GW, wOn);
+  if (wOn) {
+    const kp = spring(t - T.board, { freq: 2.2, damp: 0.86 });
+    tf(panel, { x: (1 - kp) * 900 });
+    bugW.update(t, T.goal);
+    const dim = 1 - 0.6 * seg(t, T.board + 0.2, T.board + 0.6) + 0.6 * seg(t, T.hatCard, T.hatCard + 0.3);
+    cWdim.style.opacity = dim;
+    cW.forEach((c, i) => {
+      const push = spring(t - T.hatCard - i * 0.05, { freq: 2.4, damp: 0.8 });
+      tf(c.root, { y: push * (SLOT[i + 1] - SLOT[i]) });
+      countdown(c, t, T.board - 4 + i, 30);
+    });
+    const kh = spring(t - T.hatCard, { freq: 2.4, damp: 0.78 });
+    tf(hat.root, { x: (1 - kh) * -900, o: seg(t, T.hatCard - 0.05, T.hatCard + 0.1) });
+    countdown(hat, t, T.hatCard, 30);
+    // the watch: pulsing ring until the goal, a flash on it, then it clears
+    const beat = (t - T.board) / b(1);
+    const breathe = 0.5 + 0.5 * Math.cos(beat * Math.PI);
+    const hit = pulse(t, T.goal, 0.25);
+    const cleared = seg(t, T.goal + 0.35, T.goal + 0.75);
+    tf(ring, { s: 1 + 0.18 * (1 - breathe) * (1 - cleared) + 0.6 * hit, o: (0.35 + 0.65 * breathe) * (1 - cleared) + hit });
+    tf(watchDot, { s: 1 + 0.4 * (1 - breathe) * (1 - cleared), o: 1 - cleared * 0.7 });
+    watchStrike.style.transform = `scaleX(${snap(seg(t, T.goal + 0.1, T.goal + 0.4))})`;
+    tf(watchItem, { o: 1 - seg(t, T.goal + 0.8, T.goal + 1.1) });
+    onWatch.textContent = t >= T.goal + 0.9 ? 'On watch (0)' : 'On watch (1)';
+    mbRow.lastElementChild.previousElementSibling.style.opacity = 1 - cleared;
+    capW.update(t, T.board + 0.6, T.goal - 0.1);
+    // the hat-trick card's strip opens into the orange field
+    const ko = whip(seg(t, T.field2 - 0.4, T.field2 + 0.2));
+    if (ko > 0) {
+      hat.root.style.zIndex = 5; hat.root.style.overflow = 'visible';
+      Object.assign(hat.strip.style, { left: P(lerp(-1, -161, ko)), top: P(lerp(-1, -SLOT[0] - 1, ko)), width: P(lerp(130, 1920, ko)), height: P(lerp(140, 1080, ko)) });
+      hat.strip.style.background = mix(C.green, C.orange, ko);
+      hat.strip.firstChild.style.opacity = 1 - ko * 3;
+    } else {
+      hat.root.style.zIndex = ''; hat.root.style.overflow = 'hidden';
+      Object.assign(hat.strip.style, { left: '-1px', top: '-1px', width: '130px', height: '140px', borderRadius: '0', background: C.green });
+      hat.strip.firstChild.style.opacity = 1;
+    }
+  }
+
+  // ----- SHOT 6: orange -----
+  const f2on = within(t, T.field2, T.field3 + 0.05);
+  show(F2.root, f2on);
+  if (f2on) {
+    const kg = spring(t - T.field2, { freq: 1.8, damp: 0.9 });
+    tf(F2.big, { y: (1 - kg) * 700, s: lerp(1.2, 1, kg) });
+    tf(F2.band, { y: (1 - spring(t - T.band2, { freq: 2.8, damp: 0.85 })) * 420 });
+  }
+  // ----- SHOT 7: red wipes in on the beat, then folds into the mic booth -----
+  const f3on = within(t, T.field3 - 0.3, T.mic + 0.3);
+  show(F3.root, f3on);
+  if (f3on) {
+    const wipe = whip(seg(t, T.field3 - 0.3, T.field3 + 0.05));
+    F3.root.style.clipPath = `inset(0 0 0 ${(1 - wipe) * 100}%)`;
+    const kg = spring(t - T.field3, { freq: 1.8, damp: 0.9 });
+    tf(F3.big, { x: (1 - kg) * 900 });
+    tf(F3.band, { y: (1 - spring(t - T.band3, { freq: 2.8, damp: 0.85 })) * 420 });
+    const kf = whip(seg(t, T.mic - 0.45, T.mic + 0.25));
+    fold(F3.root, kf, STRIP);
+    tf(F3.inner, { o: 1 - seg(t, T.mic - 0.45, T.mic - 0.1) });
+    F3.root.style.zIndex = 4;
+  }
+
+  // ----- SHOT 8: mic -----
+  const mOn = within(t, T.mic - 0.45, T.breath + 0.6);
+  show(GM, mOn);
+  if (mOn) {
+    const fly = snap(seg(t, T.heard + 0.2, T.heard + 0.7));
+    cM.forEach((c, i) => {
+      const arrive = T.mic + (i === 0 ? 0 : 0.35 + i * 0.3);
+      const k = spring(t - arrive, { freq: 2.4, damp: 0.78 });
+      if (i === 0) {
+        c.line.style.opacity = seg(t, T.mic + 0.15, T.mic + 0.45);
+        const flash = pulse(t, T.heard, 0.2);
+        c.root.style.background = mix(C.rack, C.rack2, clamp(flash * 2));
+        tf(c.root, { x: fly * 1140, y: fly * 396, s: lerp(1, 0.4, fly), o: 1 - seg(t, T.heard + 0.45, T.heard + 0.7) });
+      } else {
+        const up = spring(t - (T.heard + 0.6 + (i - 1) * 0.06), { freq: 2.4, damp: 0.8 });
+        tf(c.root, { x: (1 - k) * 1100, y: -up * (SLOT[i] - SLOT[i - 1]), o: seg(t, arrive - 0.05, arrive + 0.15) });
+      }
+      countdown(c, t, arrive, 30);
+    });
+    tf(hM.micDot, { s: 1 + 0.35 * (0.5 + 0.5 * Math.cos((t - T.mic) / b(1) * Math.PI)) });
+    const talk0 = T.mic + b(2), talk1 = T.heard - 0.15;
+    WORDS.forEach((w, i) => { wordEls[i].style.opacity = t >= lerp(talk0, talk1, i / (WORDS.length - 1)) ? 1 : 0.0; });
+    const talking = t >= talk0 - 0.1 && t < talk1 + 0.2;
+    meterBars.forEach((m, i) => { m.style.transform = `scaleY(${talking ? 0.2 + 0.8 * noise1(t * 9 + i * 1.7, i) : 0.15})`; });
+    matched.style.opacity = seg(t, T.heard, T.heard + 0.2);
+    saidM.textContent = t >= T.heard + 0.6 ? 'Said (1)' : 'Said (0)';
+    tf(saidItemM, { y: (1 - spring(t - (T.heard + 0.6), { freq: 2.4, damp: 0.85 })) * 24, o: seg(t, T.heard + 0.6, T.heard + 0.9) });
+    capM.update(t, T.mic + b(3), T.breath - 0.1);
+    // collapse onto the line
+    const col = ease.inCubic(seg(t, T.breath - 0.35, T.breath + 0.15));
+    tf(GM, { sy: lerp(1, 0.004, col), o: 1 - seg(t, T.breath, T.breath + 0.3) });
+  }
+
+  // ----- SHOTS 9–10: the line breathes, then Spotter -----
+  const eOn = t >= T.breath - 0.1;
+  show(GE, eOn);
+  if (eOn) {
+    const grow = glide(seg(t, T.breath - 0.1, T.breath + 0.8));
+    const breathe = 1 + 0.015 * Math.sin((t - T.breath) * 2.2);
+    lineE.style.transform = `scaleX(${grow * breathe})`;
+    lineE.style.opacity = t < T.end ? 1 : 0;
+    ends.forEach((e, i) => {
+      const k = spring(t - (T.end + i * 0.07), { freq: 2.6, damp: 0.9 });
+      e.style.transform = `scaleX(${t < T.end ? 0 : lerp(1600 / 520 * (i === 0 ? 1 : 0.2), 1, k)})`;
+      e.style.opacity = t < T.end ? 0 : 1;
+    });
+    const kw = spring(t - T.end, { freq: 1.7, damp: 0.92 });
+    tf(wordmark, { y: (1 - kw) * 420 });
+    tag.update(t, T.tag, DUR + 1);
+    url.update(t, T.url, DUR + 1);
+  }
+};
+
 window.render(0);
 window.READY = true;
 </script>

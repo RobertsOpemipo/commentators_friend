@@ -19,8 +19,8 @@ Voiceover: none.
 
 <confirmations>
 Requirements confirmed by the user on 2026-12-22 ("Yes please" to the summary): 45 s, 16:9, composed music, no effects, no voiceover, real app content, no team logos.
-Style-frame choice: pending (directions A/B/C in qa/directions.png).
-Final preview and export: pending.
+Style-frame choice: the user picked "Mix A and C" on 2026-12-22. A (broadcast gallery) carries the film; C's accent fields with giant cropped numbers appear at the hook's payoff (1966) and the sport switch (53, 2). Transition grammar between them: a card's accent strip opens into the full field, and the field folds back into a strip.
+Final preview and export: pending. The editor workspace runs only inside the cloud container, which the user can't open, so the preview is a private claude.ai page running the same render(t) with the music (https://claude.ai/artifact/UW1GKU32jZBeQAECveRZ1W, version 1797939476-398d, 'First cut').
 </confirmations>
 
 <direction>
@@ -31,10 +31,10 @@ Reel Read:
     1. Every number vs one: a wall of real numbers collapses into the single card worth saying, then the booth builds around it. (chosen: it is the product's own positioning, and the collapse is a natural signature)
     2. One match in 45 seconds: the World Cup final's clock runs fast from 1' to penalties; cards land at the real moments. (strong, but only shows one sport)
     3. The commentator's hands: everything from the keyboard and mic side, keys and waveform drive each cut. (good for 15 s, too narrow for 45)
-  style: pending the user's pick of A / B / C (below).
+  style: A broadcast gallery (the app's design system) as the main system; C kinetic accent fields as the secondary, used only for three beats. A's rules win on any conflict.
   hook: frame 0, a dense wall of the match's real numbers is already moving.
   signature: ~2–3 s, the wall drains into one card; the card's countdown starts. Echoed at ~37.5 s when the three sports collapse into the end card.
-  sound: tier-1 synth, 128 BPM, tight broadcast-sting feel: muted kick and side-sticked snare, a pulsing bass on the bar, a bright pluck motif that changes register with each sport (low for UFC, mid for football, high for basketball), a filtered breath at 35–37.5 s before the end-card lift. No impact on every downbeat; no bell for the ending.
+  sound: tier-1 synth, 128 BPM, tight broadcast-sting feel: muted kick and side-sticked snare, a pulsing bass on the bar, a bright pluck motif that changes register with each sport (low for UFC, mid for football, high for basketball), a filtered breath at 37.5–39.4 s (bars 21) before the end-card drop at 39.4 s. No impact on every downbeat; no bell for the ending.
   forbidden: centred hero type; every element fading in together; purple/blue gradients or glow; fake HUD labels; invented numbers or features; team crests or broadcaster marks; a different typeface; middle-dot meta strings; bounce easing.
 
 Directions offered (one key frame each, index.html?dir=a|b|c):

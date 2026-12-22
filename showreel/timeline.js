@@ -1,36 +1,53 @@
-// timeline.js — the single source of truth for time. Imported by the page (picture) AND score.mjs (sound),
-// so every cut, hit and sound effect lands on the same number. Plain ES module: no DOM, no Node APIs.
-
+// timeline.js: the single source of time for picture (index.html) and music (score.mjs).
 export const BPM = 128;
 export const BEAT = 60 / BPM;
 export const BAR = BEAT * 4;
-/** beat number → seconds (fractions allowed: b(4.5) is the "and" of beat 5) */
+/** beat number → seconds */
 export const b = n => n * BEAT;
-/** When to START a transition so the new picture first shows ON the hit (a beat / bar time).
- *  reveal = how far into the transition the new picture first becomes visible (0 = at once; 0.3 = an iris that opens
- *  after a third). Started on the beat, a transition reveals late and reads as "the sound came first". */
 export const revealOn = (hit, dur, reveal = 0) => hit - reveal * dur;
 
 export const DUR = b(96); // 24 bars at 128 BPM = 45.0 s
 
-// Shots / sections on the grid. Replace with your shot list.
+// Key moments (seconds). Picture and music both read these.
+export const T = {
+  drain: b(4),        // the number wall starts draining into the card
+  card: b(6),         // the one card lands
+  bug: b(8),          // score bug + first caption
+  zoom: b(15),        // push into "1966"
+  field1: b(16),      // green field, giant 1966
+  band1: b(17),       // band slams in
+  booth: b(24),       // field folds into card 1's strip: the booth at 81'
+  key: b(32),         // key 1 pressed, card flies to Said
+  board: b(40),       // spotting board slides in, 108'
+  goal: b(47),        // 118': hat-trick, watch clears
+  hatCard: b(48),     // "Hat-trick for Mbappé!" lands
+  field2: b(52),      // orange field, basketball
+  band2: b(53),
+  field3: b(61),      // red field, UFC
+  band3: b(62),
+  mic: b(70),         // field folds into the mic booth
+  heard: b(75.5),     // transcript matches, card clears
+  breath: b(80),      // everything collapses to one line
+  end: b(84),         // drop: Spotter
+  tag: b(86),
+  url: b(87.5),
+};
+
 export const SHOTS = [
-  { id: 'hook', t0: b(0), t1: b(4) },
-  { id: 'word', t0: b(4), t1: b(11) },
-  { id: 'resolve', t0: b(11), t1: b(16) },
+  { id: 'hook', t0: 0, t1: T.bug },
+  { id: 'one', t0: T.bug, t1: T.field1 },
+  { id: 'number', t0: T.field1, t1: T.booth },
+  { id: 'booth', t0: T.booth, t1: T.board },
+  { id: 'watch', t0: T.board, t1: T.field2 },
+  { id: 'basketball', t0: T.field2, t1: T.field3 },
+  { id: 'ufc', t0: T.field3, t1: T.mic },
+  { id: 'mic', t0: T.mic, t1: T.breath },
+  { id: 'breath', t0: T.breath, t1: T.end },
+  { id: 'end', t0: T.end, t1: DUR },
 ];
 
-// Picture events that need a sound. The page reads them for flashes / kicks, the score for SFX.
-export const CUES = [
-  { t: b(0.5), sfx: 'pop' },
-  { t: b(4), sfx: 'whoosh' },
-  ...[0, 1, 2, 3, 4, 5].map(i => ({ t: b(4.5) + i * BEAT / 2, sfx: 'tick' })),
-  { t: b(11), sfx: 'impact' },
-  { t: b(14), sfx: 'shimmer' },
-];
+// No sound effects in this film (user's choice). CUES stays for tools that read it.
+export const CUES = [];
 
-// What the QA tools should know you meant (inspect.mjs / audio.mjs read these from this file):
-// deliberate still moments, e.g. the end card [[b(28), DUR]]: reported as intended holds, not dead air
-export const HOLDS = [];
-// the big hits that should follow a breath, e.g. [b(24)]: audio check measures the dip before each and the lift on it
-export const DROPS = [];
+export const HOLDS = [[b(89), DUR]];
+export const DROPS = [T.end];

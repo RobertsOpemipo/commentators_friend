@@ -1,42 +1,89 @@
-// score.mjs — music + sound design from the same timeline as the picture.
-// Build: node <skill>/scripts/audio.mjs build score.mjs   →  audio/music.wav (−14 LUFS)
-// The session S has every instrument / effect of scripts/lib/synth.mjs (see references/sound.md).
-// This file only proves the pipeline. Its key, progression, four-on-the-floor groove, instruments and riser → impact arc
-// are placeholders: write the music from the brief's sound direction (sound.md §2), not by editing these numbers.
-import { DUR, BPM, CUES } from './timeline.js';
+// score.mjs: original music for the Spotter reel, read off the same timeline as the picture.
+// Direction: tight broadcast-sting feel at 128 BPM in a half-time groove, a D pedal under quartal and
+// add9 colours (no Am–F–C–G), and a three-note motif (D–A–C) whose register follows the sport:
+// mid for football, high for basketball, low for UFC. Arc: ticking intro → groove → thins out for
+// the mic → breath → one full chord under "Spotter". No sound effects (user's choice).
+import { DUR, BPM, T, b } from './timeline.js';
 export { DUR };
 
 export default function score(S) {
   S.tempo(BPM);
-  const drums = S.bus('drums', { gain: 0.9 });
-  const bass = S.bus('bass', { gain: 0.7, duck: 0.55 });
-  const music = S.bus('music', { gain: 0.45, reverb: 0.3, duck: 0.6, highpass: 180 });
-  const sfx = S.bus('sfx', { gain: 0.8, reverb: 0.18 });
+  S.space({ room: 0.6, damp: 0.35 });
+  const drums = S.bus('drums', { gain: 0.85 });
+  const bass = S.bus('bass', { gain: 0.52, duck: 0.35 });
+  const pad = S.bus('pad', { gain: 0.34, reverb: 0.3, highpass: 200, duck: 0.3 });
+  const lead = S.bus('lead', { gain: 0.5, reverb: 0.26, delay: 0.18 });
+  const stab = S.bus('stab', { gain: 0.45, reverb: 0.3, highpass: 160 });
 
-  const bars = Math.round(DUR / S.bar(1));
-  const prog = [['A2', 'min7'], ['F2', 'maj7'], ['C3', 'maj7'], ['G2', 'sus4']];
+  const beats = Math.round(DUR / S.beat(1));
+  const at = n => S.beat(n);
+  const inS = (n, a, z) => at(n) >= a && at(n) < z;
 
-  for (let bar = 0; bar < bars; bar++) {
-    const [root, q] = prog[bar % prog.length], t = S.bar(bar);
-    const intro = bar < 2;                       // thin intro, full groove after the first section
-    music.add(S.pad(S.chord(S.midi(root) + 12, q), S.bar(1) * 0.98, { cutoff: intro ? 900 : 2200 }), t);
-    for (let k = 0; k < 4; k++) {
-      const bt = t + S.beat(k);
-      if (!intro) { drums.add(S.kick({ decay: 0.3 }), bt, { gain: 0.7 }); S.duck(bt); }
-      drums.add(S.hat({ decay: 0.035 }), bt + S.beat(0.5), { gain: intro ? 0.25 : 0.5, pan: 0.2 });
-      if (!intro && k % 2 === 1) drums.add(S.clap(), bt, { gain: 0.6 });
-      if (!intro) bass.add(S.bass(root, S.beat(0.45), { cutoff: 520, sub: 0.3 }), bt + S.beat(0.5));
+  // Harmony: four bars over a D pedal, then repeat.
+  const CH = [S.chord('D4', 'm9'), S.chord('G3', 'quartal'), S.chord('Bb3', 'maj7#11'), S.chord('C4', 'add9')];
+  const ROOT = ['D2', 'D2', 'Bb1', 'C2'];
+
+  for (let n = 0; n < beats; n++) {
+    const t = at(n), bar = Math.floor(n / 4), k = n % 4;
+    const intro = t < T.bug, mic = inS(n, T.mic, T.breath), breath = inS(n, T.breath, T.end), end = t >= T.end;
+    const groove = t >= T.field1 && !mic && !breath && t < T.end + S.bar(2);
+
+    // pad: one chord per bar, darker in the intro and the breath
+    if (k === 0 && !breath && t < T.end) {
+      pad.add(S.pad(CH[bar % 4], S.bar(1) * 0.98, { cutoff: intro ? 700 : mic ? 1100 : 1900, voices: 4, cents: 10 }), t);
+    }
+    // ticking hats from frame 0 (the wall of numbers), 16ths once the groove is in
+    if (!breath && t < T.end + S.bar(2)) {
+      const subs = groove ? 4 : 2;
+      for (let s = 0; s < subs; s++) {
+        const acc = s === 0 ? 0.42 : 0.22;
+        drums.add(S.hat({ decay: 0.03, tone: 9000 }), t + S.beat(s / subs), { gain: intro ? acc * 0.7 : acc, pan: s % 2 ? 0.25 : -0.15 });
+      }
+    }
+    // half-time groove: kick on 1 and the "and" of 2, snare on 3
+    if (groove || (t >= T.bug && t < T.field1)) {
+      if (k === 0) { drums.add(S.kick({ decay: 0.32, drive: 0.25 }), t, { gain: groove ? 0.8 : 0.55 }); S.duck(t, 0.6); }
+      if (k === 1 && groove) { drums.add(S.kick({ decay: 0.25 }), t + S.beat(0.5), { gain: 0.5 }); S.duck(t + S.beat(0.5), 0.4); }
+      if (k === 2 && groove) drums.add(S.snare({ decay: 0.16, snappy: 0.7 }), t, { gain: 0.55 });
+    }
+    if (mic && k === 0) { drums.add(S.kick({ decay: 0.3 }), t, { gain: 0.45 }); S.duck(t, 0.4); }
+    if (mic && k === 2) drums.add(S.rim(), t, { gain: 0.35, pan: 0.2 });
+    // bass: pulsing 8ths on the pedal once the score bug is up
+    if (t >= T.bug && !breath && t < T.end + S.bar(2)) {
+      for (const h of [0, 0.5]) {
+        if (mic && h) continue;
+        bass.add(S.bass(ROOT[bar % 4], S.beat(0.42), { cutoff: inS(n, T.field3, T.mic) ? 900 : 560, sub: 0.45, drive: inS(n, T.field3, T.mic) ? 0.35 : 0.1 }), t + S.beat(h), { gain: h ? 0.7 : 1 });
+      }
     }
   }
-  // the bar before the big hit: lift the energy
-  const hit = CUES.find(c => c.sfx === 'impact')?.t;
-  if (hit) sfx.add(S.riser(S.bar(1)), hit - S.bar(1), { gain: 0.5 });
 
-  for (const c of CUES) {
-    if (c.sfx === 'pop') sfx.add(S.pop('C6'), c.t, { gain: 0.6 });
-    if (c.sfx === 'tick') sfx.add(S.tick(), c.t, { gain: 0.35, pan: Math.sin(c.t * 7) * 0.5 });
-    if (c.sfx === 'whoosh') sfx.add(S.whoosh(0.6), c.t - 0.6 * 0.7, { gain: 0.7 });
-    if (c.sfx === 'impact') { sfx.add(S.impact(), c.t, { gain: 0.9 }); drums.add(S.crash(), c.t, { gain: 0.35 }); S.duck(c.t, 1); }
-    if (c.sfx === 'shimmer') sfx.add(S.shimmer(1.6), c.t, { gain: 0.5 });
-  }
+  // The motif: D–A–C. Register follows the sport on screen.
+  const motif = (t0, oct, inst = 'pluck', g = 0.8) => {
+    ['D', 'A', 'C'].forEach((p, i) => {
+      const note = `${p}${oct + (p === 'C' ? 1 : 0)}`, tt = t0 + S.beat(i * 0.5);
+      if (inst === 'pluck') lead.add(S.pluck(note, S.beat(1.5), { bright: 0.62 }), tt, { gain: g });
+      else if (inst === 'mallet') lead.add(S.mallet(note, S.beat(1.5), { material: 'vibes', bright: 0.6 }), tt, { gain: g });
+      else lead.add(S.lead(note, S.beat(0.45), { wave: 'saw', cutoff: 1400 }), tt, { gain: g * 0.6 });
+    });
+  };
+  motif(T.card, 4, 'mallet', 0.7);                       // the one card lands
+  for (let n = 16; n < 24; n += 4) motif(at(n), 4);      // green field
+  motif(at(32), 4, 'mallet', 0.6);                       // key 1
+  motif(T.goal, 4, 'pluck', 0.9);                        // hat-trick
+  for (let n = 52; n < 61; n += 4) motif(at(n), 5);      // basketball: up high
+  for (let n = 61; n < 70; n += 4) motif(at(n + 0), 3, 'lead', 0.8); // UFC: low and hard
+  motif(T.heard, 4, 'mallet', 0.6);                      // the mic clears the card
+
+  // Accents that are part of the music: the goal and the end card.
+  stab.add(S.pad(S.chord('D4', 'add9'), S.beat(1.5), { attack: 0.01, release: 0.5, cutoff: 3200, voices: 3 }), T.goal, { gain: 0.8 });
+
+  // Breath: a filtered swell that stops half a beat before the drop.
+  pad.add(S.pad(S.chord('A3', 'sus4'), T.end - T.breath - S.beat(0.5), { attack: 1.2, release: 0.05, cutoff: 900, voices: 4 }), T.breath, { gain: 0.6 });
+
+  // The drop: one open D chord under "Spotter", the motif's last word, then a long tail.
+  stab.add(S.pad(S.chord('D3', 'add9').concat(S.chord('A4', 'sus2')), DUR - T.end, { attack: 0.005, release: 2.5, cutoff: 3600, voices: 5, cents: 12 }), T.end, { gain: 1 });
+  bass.add(S.sub('D1', S.bar(2), { harm: 0.25 }), T.end, { gain: 0.9 });
+  drums.add(S.kick({ decay: 0.4, drive: 0.3 }), T.end, { gain: 0.9 });
+  motif(T.end + S.beat(2), 5, 'mallet', 0.55);
+  lead.add(S.mallet('D6', S.bar(3), { material: 'vibes', decay: 3 }), T.url, { gain: 0.35 });
 }

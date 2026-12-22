@@ -2,3 +2,5 @@ out/
 audio/*.wav
 qa/*
 !qa/directions.png
+.artifact-preview/
+.showreel-editor/
