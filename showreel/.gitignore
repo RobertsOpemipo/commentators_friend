@@ -1,0 +1,4 @@
+out/
+audio/*.wav
+qa/*
+!qa/directions.png

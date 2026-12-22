@@ -1,0 +1,2898 @@
+{
+ "reel": [
+  {
+   "key": "2022-wc-final-e035-goal",
+   "sport": "football",
+   "title": "Argentina v France",
+   "home": "ARG",
+   "away": "FRA",
+   "score": {
+    "home": 3,
+    "away": 3
+   },
+   "clock": "118'",
+   "fact": "The first hat-trick in a men's World Cup final since Geoff Hurst in 1966.",
+   "milestone": false,
+   "source": "StatsBomb Open Data (match 3869685) + curated public records"
+  },
+  {
+   "key": "2016-finals-g7-e112-block",
+   "sport": "basketball",
+   "title": "Cavaliers at Warriors",
+   "home": "GSW",
+   "away": "CLE",
+   "score": {
+    "home": 89,
+    "away": 89
+   },
+   "clock": "Q4 3:00",
+   "fact": "Block by Iguodala on LeBron, with the score tied at 89 and 3:00 left.",
+   "milestone": false,
+   "source": "NBA play-by-play (via shufinskiy/nba_data) + curated public records"
+  },
+  {
+   "key": "ufc-205-main-event-e002-knockdown",
+   "sport": "ufc",
+   "title": "Alvarez v McGregor",
+   "home": "ALV",
+   "away": "MCG",
+   "score": {
+    "home": 0,
+    "away": 1,
+    "label": "KD"
+   },
+   "clock": "R1",
+   "fact": "Knockdown! McGregor drops Alvarez.",
+   "milestone": false,
+   "source": "UFCStats round totals (via Greco1899/scrape_ufc_stats; knockdown timing within a round is approximate) + curated public records"
+  },
+  {
+   "key": "2022-wc-final-e049-shootout-kick",
+   "sport": "football",
+   "title": "Argentina v France",
+   "home": "ARG",
+   "away": "FRA",
+   "score": {
+    "home": 3,
+    "away": 3
+   },
+   "clock": "Pens",
+   "fact": "Argentina win the shootout 4–2!",
+   "milestone": false,
+   "source": "StatsBomb Open Data (match 3869685) + curated public records"
+  },
+  {
+   "key": "2016-finals-g7-e115-made-3",
+   "sport": "basketball",
+   "title": "Cavaliers at Warriors",
+   "home": "GSW",
+   "away": "CLE",
+   "score": {
+    "home": 89,
+    "away": 92
+   },
+   "clock": "Q4 0:53",
+   "fact": "Kyrie gives Cleveland the lead with 53 seconds left.",
+   "milestone": false,
+   "source": "NBA play-by-play (via shufinskiy/nba_data) + curated public records"
+  },
+  {
+   "key": "ufc-205-main-event-e004-round-end",
+   "sport": "ufc",
+   "title": "Alvarez v McGregor",
+   "home": "ALV",
+   "away": "MCG",
+   "score": {
+    "home": 0,
+    "away": 2,
+    "label": "KD"
+   },
+   "clock": "R1 5:00",
+   "fact": "McGregor scored 2 knockdowns in round 1.",
+   "milestone": false,
+   "source": "UFCStats round totals (via Greco1899/scrape_ufc_stats; knockdown timing within a round is approximate) + curated public records"
+  },
+  {
+   "key": "2022-wc-final-e050-full-time",
+   "sport": "football",
+   "title": "Argentina v France",
+   "home": "ARG",
+   "away": "FRA",
+   "score": {
+    "home": 3,
+    "away": 3
+   },
+   "clock": "FT",
+   "fact": "Argentina win 4–2 on penalties after a 3–3 draw.",
+   "milestone": false,
+   "source": "StatsBomb Open Data (match 3869685) + curated public records"
+  },
+  {
+   "key": "2016-finals-g7-e121-full-time",
+   "sport": "basketball",
+   "title": "Cavaliers at Warriors",
+   "home": "GSW",
+   "away": "CLE",
+   "score": {
+    "home": 89,
+    "away": 93
+   },
+   "clock": "Q4 0:00",
+   "fact": "Cleveland win 93–89.",
+   "milestone": false,
+   "source": "NBA play-by-play (via shufinskiy/nba_data) + curated public records"
+  },
+  {
+   "key": "ufc-205-main-event-e007-finish",
+   "sport": "ufc",
+   "title": "Alvarez v McGregor",
+   "home": "ALV",
+   "away": "MCG",
+   "score": {
+    "home": 0,
+    "away": 3,
+    "label": "KD"
+   },
+   "clock": "R2 3:04",
+   "fact": "McGregor wins by KO/TKO (punches to head at distance) at 3:04 of round 2.",
+   "milestone": false,
+   "source": "UFCStats round totals (via Greco1899/scrape_ufc_stats; knockdown timing within a round is approximate) + curated public records"
+  }
+ ],
+ "matches": {
+  "2022-wc-final": {
+   "title": "Argentina v France",
+   "sides": [
+    {
+     "name": "Argentina",
+     "short": "ARG"
+    },
+    {
+     "name": "France",
+     "short": "FRA"
+    }
+   ],
+   "source": "StatsBomb Open Data (match 3869685) + curated public records",
+   "events": [
+    {
+     "i": 1,
+     "t": 1253,
+     "clock": "21'",
+     "type": "penalty_awarded",
+     "facts": [
+      {
+       "id": "e002-penalty-awarded:awarded",
+       "text": "Penalty to Argentina. Di María fouled by Dembélé.",
+       "kind": "fact",
+       "interest": 0.65
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "t": 1344,
+     "clock": "23'",
+     "type": "goal",
+     "facts": [
+      {
+       "id": "e003-goal:score",
+       "text": "Argentina lead 1–0.",
+       "kind": "fact",
+       "interest": 0.7
+      },
+      {
+       "id": "e003-goal:tournament-goals",
+       "text": "Messi's 6th goal of the tournament.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e003-goal:career-goals",
+       "text": "Messi now has 12 World Cup goals.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "e003-goal:penalty",
+       "text": "Messi scores from the spot.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "ms:golden-boot-e003-goal",
+       "text": "Golden Boot race: Messi 6, Mbappé 5.",
+       "kind": "milestone",
+       "interest": 0.75
+      },
+      {
+       "id": "note:messi-every-round",
+       "text": "Messi is the first player to score in the group stage, last 16, quarter-final, semi-final and final of one World Cup.",
+       "kind": "fact",
+       "interest": 0.95
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "t": 2122,
+     "clock": "36'",
+     "type": "goal",
+     "facts": [
+      {
+       "id": "e004-goal:score",
+       "text": "Argentina extend the lead to 2–0.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e004-goal:assist",
+       "text": "Mac Allister with the assist.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "note:di-maria-third-final",
+       "text": "Di María has now scored in 3 finals for Argentina in under 18 months.",
+       "kind": "fact",
+       "interest": 0.75
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "t": 2432,
+     "clock": "41'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e005-sub:sub",
+       "text": "Kolo Muani replaces Dembélé.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e005-sub:early-sub",
+       "text": "France make a change before half-time.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e005-sub:sub-count",
+       "text": "France's 1st substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "t": 2461,
+     "clock": "42'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e006-sub:sub",
+       "text": "Thuram replaces Giroud.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e006-sub:early-sub",
+       "text": "France make 2 changes before half-time.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e006-sub:sub-count",
+       "text": "France's 2nd substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "t": 3081,
+     "clock": "45+7'",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e007-yellow:booked",
+       "text": "Enzo is booked.",
+       "kind": "fact",
+       "interest": 0.4
+      },
+      {
+       "id": "ms:second-yellow-enzo-fernandez",
+       "text": "Enzo is one yellow card from a red.",
+       "kind": "milestone",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "t": 3154,
+     "clock": "HT",
+     "type": "period_end",
+     "facts": [
+      {
+       "id": "e008-period-end:score",
+       "text": "Half-time: Argentina 2–0 France.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "t": 3736,
+     "clock": "55'",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e010-yellow:booked",
+       "text": "Rabiot is booked.",
+       "kind": "fact",
+       "interest": 0.4
+      },
+      {
+       "id": "ms:second-yellow-adrien-rabiot",
+       "text": "Rabiot is one yellow card from a red.",
+       "kind": "milestone",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "t": 4315,
+     "clock": "64'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e011-sub:sub",
+       "text": "Acuña replaces Di María.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e011-sub:sub-count",
+       "text": "Argentina's 1st substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "t": 4711,
+     "clock": "71'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e012-sub:sub",
+       "text": "Camavinga replaces Theo.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e012-sub:sub-count",
+       "text": "France's 3rd substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "t": 4713,
+     "clock": "71'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e013-sub:sub",
+       "text": "Coman replaces Griezmann.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e013-sub:sub-count",
+       "text": "France's 4th substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "t": 5177,
+     "clock": "79'",
+     "type": "penalty_awarded",
+     "facts": [
+      {
+       "id": "e014-penalty-awarded:awarded",
+       "text": "Penalty to France. Kolo Muani fouled by Otamendi.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "e014-penalty-awarded:count",
+       "text": "The 2nd penalty of the match.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "t": 5248,
+     "clock": "80'",
+     "type": "goal",
+     "facts": [
+      {
+       "id": "e015-goal:score",
+       "text": "France pull one back: 1–2.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e015-goal:tournament-goals",
+       "text": "Mbappé's 6th goal of the tournament.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e015-goal:career-goals",
+       "text": "Mbappé now has 10 World Cup goals.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "e015-goal:penalty",
+       "text": "Mbappé scores from the spot.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "ms:golden-boot-e015-goal",
+       "text": "Golden Boot race: Mbappé and Messi level on 6.",
+       "kind": "milestone",
+       "interest": 0.75
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "t": 5343,
+     "clock": "81'",
+     "type": "goal",
+     "facts": [
+      {
+       "id": "e016-goal:score",
+       "text": "France level it at 2–2.",
+       "kind": "fact",
+       "interest": 0.75
+      },
+      {
+       "id": "e016-goal:comeback",
+       "text": "France were 2 goals down and are level.",
+       "kind": "fact",
+       "interest": 0.85
+      },
+      {
+       "id": "e016-goal:tournament-goals",
+       "text": "Mbappé's 7th goal of the tournament.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e016-goal:career-goals",
+       "text": "Mbappé now has 11 World Cup goals.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "e016-goal:low-xg",
+       "text": "Scored from a chance worth just 0.1 xG.",
+       "kind": "fact",
+       "interest": 0.5
+      },
+      {
+       "id": "e016-goal:assist",
+       "text": "Substitute Thuram sets it up.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e016-goal:quick-double",
+       "text": "Mbappé scores twice inside 2 minutes.",
+       "kind": "fact",
+       "interest": 0.8
+      },
+      {
+       "id": "ms:golden-boot-e016-goal",
+       "text": "Golden Boot race: Mbappé 7, Messi 6.",
+       "kind": "milestone",
+       "interest": 0.75
+      },
+      {
+       "id": "ms:hat-trick-kylian-mbappe",
+       "text": "Hat-trick watch: Mbappé has 2 goals.",
+       "kind": "milestone",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "t": 5668,
+     "clock": "87'",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e017-yellow:booked",
+       "text": "Thuram is booked.",
+       "kind": "fact",
+       "interest": 0.4
+      },
+      {
+       "id": "ms:second-yellow-marcus-thuram",
+       "text": "Thuram is one yellow card from a red.",
+       "kind": "milestone",
+       "interest": 0.4
+      },
+      {
+       "id": "e017-yellow:side-count",
+       "text": "2 bookings for France.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "t": 6159,
+     "clock": "90+5'",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e018-yellow:booked",
+       "text": "Giroud is booked on the bench after being substituted.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e018-yellow:side-count",
+       "text": "3 bookings for France.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "t": 6337,
+     "clock": "90+8'",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e019-yellow:booked",
+       "text": "Acuña is booked.",
+       "kind": "fact",
+       "interest": 0.4
+      },
+      {
+       "id": "ms:second-yellow-marcos-acuna",
+       "text": "Acuña is one yellow card from a red.",
+       "kind": "milestone",
+       "interest": 0.4
+      },
+      {
+       "id": "e019-yellow:side-count",
+       "text": "2 bookings for Argentina.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e019-yellow:match-count",
+       "text": "5 yellow cards in this match.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "t": 6401,
+     "clock": "90'",
+     "type": "period_end",
+     "facts": [
+      {
+       "id": "e020-period-end:score",
+       "text": "End of 90 minutes: Argentina 2–2 France.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e020-period-end:next",
+       "text": "Level at 2–2, so we go to extra time.",
+       "kind": "fact",
+       "interest": 0.6
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "t": 6431,
+     "clock": "91'",
+     "type": "kickoff",
+     "facts": [
+      {
+       "id": "e021-kickoff:et",
+       "text": "Extra time begins.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "t": 6431,
+     "clock": "91'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e022-sub:sub",
+       "text": "Montiel replaces Molina.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e022-sub:sub-count",
+       "text": "Argentina's 2nd substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "t": 6741,
+     "clock": "96'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e023-sub:sub",
+       "text": "Fofana replaces Rabiot.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e023-sub:sub-count",
+       "text": "France's 5th substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "t": 7128,
+     "clock": "102'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e024-sub:sub",
+       "text": "Paredes replaces De Paul.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e024-sub:sub-count",
+       "text": "Argentina's 3rd substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "t": 7140,
+     "clock": "102'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e025-sub:sub",
+       "text": "Lautaro replaces Álvarez.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e025-sub:sub-count",
+       "text": "Argentina's 4th substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "t": 7299,
+     "clock": "105'",
+     "type": "big_chance",
+     "facts": [
+      {
+       "id": "e026-big-chance:chance",
+       "text": "Big chance for Lautaro, set up by Messi.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e026-big-chance:xg",
+       "text": "That chance was worth 0.23 xG.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "t": 7395,
+     "clock": "ET HT",
+     "type": "period_end",
+     "facts": [
+      {
+       "id": "e027-period-end:score",
+       "text": "Half-time in extra time: Argentina 2–2 France.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "t": 7603,
+     "clock": "108'",
+     "type": "goal",
+     "facts": [
+      {
+       "id": "e029-goal:score",
+       "text": "Argentina lead 3–2.",
+       "kind": "fact",
+       "interest": 0.7
+      },
+      {
+       "id": "e029-goal:tournament-goals",
+       "text": "Messi's 7th goal of the tournament.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e029-goal:career-goals",
+       "text": "Messi now has 13 World Cup goals.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "ms:golden-boot-e029-goal",
+       "text": "Golden Boot race: Mbappé and Messi level on 7.",
+       "kind": "milestone",
+       "interest": 0.75
+      },
+      {
+       "id": "ms:hat-trick-lionel-messi",
+       "text": "Hat-trick watch: Messi has 2 goals.",
+       "kind": "milestone",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "t": 7873,
+     "clock": "113'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e030-sub:sub",
+       "text": "Varane goes off injured. Konaté comes on.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e030-sub:sub-count",
+       "text": "France's 6th substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 30,
+     "t": 7932,
+     "clock": "114'",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e031-yellow:booked",
+       "text": "Paredes is booked.",
+       "kind": "fact",
+       "interest": 0.4
+      },
+      {
+       "id": "ms:second-yellow-leandro-paredes",
+       "text": "Paredes is one yellow card from a red.",
+       "kind": "milestone",
+       "interest": 0.4
+      },
+      {
+       "id": "e031-yellow:side-count",
+       "text": "3 bookings for Argentina.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e031-yellow:match-count",
+       "text": "6 yellow cards in this match.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "t": 8047,
+     "clock": "116'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e032-sub:sub",
+       "text": "Pezzella replaces Mac Allister.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e032-sub:sub-count",
+       "text": "Argentina's 5th substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "t": 8064,
+     "clock": "116'",
+     "type": "penalty_awarded",
+     "facts": [
+      {
+       "id": "e033-penalty-awarded:awarded",
+       "text": "Penalty to France for a handball by Montiel.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "e033-penalty-awarded:count",
+       "text": "The 3rd penalty of the match.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "t": 8064,
+     "clock": "116'",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e034-yellow:booked",
+       "text": "Montiel is booked.",
+       "kind": "fact",
+       "interest": 0.4
+      },
+      {
+       "id": "ms:second-yellow-gonzalo-montiel",
+       "text": "Montiel is one yellow card from a red.",
+       "kind": "milestone",
+       "interest": 0.4
+      },
+      {
+       "id": "e034-yellow:side-count",
+       "text": "4 bookings for Argentina.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e034-yellow:match-count",
+       "text": "7 yellow cards in this match.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "t": 8150,
+     "clock": "118'",
+     "type": "goal",
+     "facts": [
+      {
+       "id": "e035-goal:score",
+       "text": "France level it at 3–3.",
+       "kind": "fact",
+       "interest": 0.75
+      },
+      {
+       "id": "e035-goal:comeback",
+       "text": "France were 2 goals down and are level.",
+       "kind": "fact",
+       "interest": 0.85
+      },
+      {
+       "id": "e035-goal:hat-trick",
+       "text": "Hat-trick for Mbappé!",
+       "kind": "fact",
+       "interest": 0.95
+      },
+      {
+       "id": "e035-goal:tournament-goals",
+       "text": "Mbappé's 8th goal of the tournament.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e035-goal:career-goals",
+       "text": "Mbappé now has 12 World Cup goals.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "e035-goal:penalty",
+       "text": "Mbappé scores from the spot again: 2 from 2 today.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "ms:golden-boot-e035-goal",
+       "text": "Golden Boot race: Mbappé 8, Messi 7.",
+       "kind": "milestone",
+       "interest": 0.75
+      },
+      {
+       "id": "note:mbappe-hat-trick-1966",
+       "text": "The first hat-trick in a men's World Cup final since Geoff Hurst in 1966.",
+       "kind": "fact",
+       "interest": 1
+      },
+      {
+       "id": "note:mbappe-finals-record",
+       "text": "Mbappé now has 4 goals in World Cup finals, more than anyone in history.",
+       "kind": "fact",
+       "interest": 0.9
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "t": 8360,
+     "clock": "120+1'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e036-sub:sub",
+       "text": "Disasi replaces Koundé.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e036-sub:sub-count",
+       "text": "France's 7th substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "t": 8371,
+     "clock": "120+1'",
+     "type": "sub",
+     "facts": [
+      {
+       "id": "e037-sub:sub",
+       "text": "Dybala replaces Tagliafico.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e037-sub:sub-count",
+       "text": "Argentina's 6th substitution.",
+       "kind": "fact",
+       "interest": 0.25
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "t": 8489,
+     "clock": "120+3'",
+     "type": "save",
+     "facts": [
+      {
+       "id": "e038-save:save",
+       "text": "Huge save by E. Martínez to deny Kolo Muani.",
+       "kind": "fact",
+       "interest": 0.85
+      },
+      {
+       "id": "e038-save:xg",
+       "text": "That chance was worth 0.28 xG.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 38,
+     "t": 8572,
+     "clock": "120'",
+     "type": "period_end",
+     "facts": [
+      {
+       "id": "e039-period-end:score",
+       "text": "End of extra time: Argentina 3–3 France.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e039-period-end:next",
+       "text": "Level at 3–3, so we go to penalties.",
+       "kind": "fact",
+       "interest": 0.6
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "t": 8602,
+     "clock": "Pens",
+     "type": "kickoff",
+     "facts": [
+      {
+       "id": "e040-kickoff:pens",
+       "text": "It goes to a penalty shootout.",
+       "kind": "fact",
+       "interest": 0.6
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "t": 8615,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e041-shootout-kick:kick",
+       "text": "Mbappé scores. Shootout: Argentina 0–1 France.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "t": 8664,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e042-shootout-kick:kick",
+       "text": "Messi scores. Shootout: Argentina 1–1 France.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 42,
+     "t": 8704,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e043-shootout-kick:kick",
+       "text": "Coman's penalty is saved by E. Martínez!",
+       "kind": "fact",
+       "interest": 0.85
+      }
+     ]
+    },
+    {
+     "i": 43,
+     "t": 8749,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e044-shootout-kick:kick",
+       "text": "Dybala scores. Shootout: Argentina 2–1 France.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 44,
+     "t": 8811,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e045-shootout-kick:kick",
+       "text": "Tchouaméni misses!",
+       "kind": "fact",
+       "interest": 0.85
+      }
+     ]
+    },
+    {
+     "i": 45,
+     "t": 8858,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e046-shootout-kick:kick",
+       "text": "Paredes scores. Shootout: Argentina 3–1 France.",
+       "kind": "fact",
+       "interest": 0.7
+      },
+      {
+       "id": "ms:shootout-alive-e046-shootout-kick",
+       "text": "France must score to stay alive.",
+       "kind": "milestone",
+       "interest": 0.85
+      }
+     ]
+    },
+    {
+     "i": 46,
+     "t": 8899,
+     "clock": "Pens",
+     "type": "yellow",
+     "facts": [
+      {
+       "id": "e047-yellow:booked",
+       "text": "E. Martínez is booked during the shootout.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "e047-yellow:side-count",
+       "text": "5 bookings for Argentina.",
+       "kind": "fact",
+       "interest": 0.35
+      },
+      {
+       "id": "e047-yellow:match-count",
+       "text": "8 yellow cards in this match.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 47,
+     "t": 8911,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e048-shootout-kick:kick",
+       "text": "Kolo Muani scores. Shootout: Argentina 3–2 France.",
+       "kind": "fact",
+       "interest": 0.7
+      },
+      {
+       "id": "ms:shootout-win-e048-shootout-kick",
+       "text": "Argentina are 1 kick from winning.",
+       "kind": "milestone",
+       "interest": 0.9
+      }
+     ]
+    },
+    {
+     "i": 48,
+     "t": 8959,
+     "clock": "Pens",
+     "type": "shootout_kick",
+     "facts": [
+      {
+       "id": "e049-shootout-kick:kick",
+       "text": "Montiel scores. Shootout: Argentina 4–2 France.",
+       "kind": "fact",
+       "interest": 0.7
+      },
+      {
+       "id": "e049-shootout-kick:decided",
+       "text": "Argentina win the shootout 4–2!",
+       "kind": "fact",
+       "interest": 1
+      }
+     ]
+    },
+    {
+     "i": 49,
+     "t": 8960,
+     "clock": "FT",
+     "type": "full_time",
+     "facts": [
+      {
+       "id": "e050-full-time:result",
+       "text": "Argentina win 4–2 on penalties after a 3–3 draw.",
+       "kind": "fact",
+       "interest": 1
+      }
+     ]
+    }
+   ]
+  },
+  "2016-finals-g7": {
+   "title": "Cavaliers at Warriors",
+   "sides": [
+    {
+     "name": "Golden State",
+     "short": "GSW"
+    },
+    {
+     "name": "Cleveland",
+     "short": "CLE"
+    }
+   ],
+   "source": "NBA play-by-play (via shufinskiy/nba_data) + curated public records",
+   "events": [
+    {
+     "i": 1,
+     "t": 55,
+     "clock": "Q1 11:05",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e002-made-2:lead",
+       "text": "Cleveland take the lead, 2–0.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "t": 76,
+     "clock": "Q1 10:44",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e003-block:block",
+       "text": "T. Thompson blocks Ezeli.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "t": 142,
+     "clock": "Q1 9:38",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e006-made-3:lead",
+       "text": "Golden State take the lead, 5–4.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e006-made-3:lead-changes",
+       "text": "The 1st lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "t": 174,
+     "clock": "Q1 9:06",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e007-made-3:run",
+       "text": "Golden State are on a 8–0 run.",
+       "kind": "fact",
+       "interest": 0.65
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "t": 226,
+     "clock": "Q1 8:14",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e008-block:block",
+       "text": "T. Thompson blocks Ezeli.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e008-block:block-count",
+       "text": "T. Thompson's 2nd block of the game.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "t": 293,
+     "clock": "Q1 7:07",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e010-made-2:tie",
+       "text": "Cleveland tie it at 8.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "t": 318,
+     "clock": "Q1 6:42",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e011-made-3:lead",
+       "text": "Golden State take the lead, 11–8.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "t": 417,
+     "clock": "Q1 5:03",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e013-steal:steal",
+       "text": "Draymond steals it from LeBron.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "t": 457,
+     "clock": "Q1 4:23",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e015-steal:steal",
+       "text": "Jefferson steals it from Curry.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "t": 485,
+     "clock": "Q1 3:55",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e017-made-2:lead",
+       "text": "Cleveland take the lead, 14–13.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e017-made-2:lead-changes",
+       "text": "The 2nd lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "t": 502,
+     "clock": "Q1 3:38",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e018-made-3:lead",
+       "text": "Golden State take the lead, 16–14.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e018-made-3:lead-changes",
+       "text": "The 3rd lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "t": 528,
+     "clock": "Q1 3:12",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e019-made-2:tie",
+       "text": "Cleveland tie it at 16.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "t": 582,
+     "clock": "Q1 2:18",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e020-steal:steal",
+       "text": "Iguodala steals it from Kyrie.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "t": 600,
+     "clock": "Q1 2:00",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e021-made-3:lead",
+       "text": "Golden State take the lead, 19–16.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "t": 683,
+     "clock": "Q1 0:37",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e025-made-ft:tie",
+       "text": "Cleveland tie it at 21.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "t": 695,
+     "clock": "Q1 0:25",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e026-made-ft:lead",
+       "text": "Golden State take the lead, 22–21.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "t": 716,
+     "clock": "Q1 0:04",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e027-made-ft:lead",
+       "text": "Cleveland take the lead, 23–22.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e027-made-ft:lead-changes",
+       "text": "The 4th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "t": 720,
+     "clock": "Q1 0:00",
+     "type": "period_end",
+     "facts": [
+      {
+       "id": "e028-period-end:score",
+       "text": "End of Q1: Golden State 22–23 Cleveland.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "t": 750,
+     "clock": "Q2 12:00",
+     "type": "tipoff",
+     "facts": [
+      {
+       "id": "e029-tipoff:tipoff",
+       "text": "Q2 under way: Cleveland lead 23–22.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "t": 768,
+     "clock": "Q2 11:42",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e030-made-2:lead",
+       "text": "Golden State take the lead, 24–23.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e030-made-2:lead-changes",
+       "text": "The 5th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 30,
+     "t": 784,
+     "clock": "Q2 11:26",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e031-block:block",
+       "text": "Speights blocks Jefferson.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 31,
+     "t": 837,
+     "clock": "Q2 10:33",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e032-made-2:lead",
+       "text": "Cleveland take the lead, 25–24.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e032-made-2:lead-changes",
+       "text": "The 6th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 32,
+     "t": 879,
+     "clock": "Q2 9:51",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e033-block:block",
+       "text": "Speights blocks LeBron.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e033-block:block-count",
+       "text": "Speights' 2nd block of the game.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 33,
+     "t": 897,
+     "clock": "Q2 9:33",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e034-made-2:lead",
+       "text": "Golden State take the lead, 26–25.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e034-made-2:lead-changes",
+       "text": "The 7th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 34,
+     "t": 915,
+     "clock": "Q2 9:15",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e035-steal:steal",
+       "text": "LeBron steals it from Draymond.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 35,
+     "t": 920,
+     "clock": "Q2 9:10",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e036-made-2:lead",
+       "text": "Cleveland take the lead, 27–26.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e036-made-2:lead-changes",
+       "text": "The 8th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 36,
+     "t": 941,
+     "clock": "Q2 8:49",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e037-made-3:lead",
+       "text": "Golden State take the lead, 29–27.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e037-made-3:lead-changes",
+       "text": "The 9th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 37,
+     "t": 1048,
+     "clock": "Q2 7:02",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e038-made-3:lead",
+       "text": "Cleveland take the lead, 30–29.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e038-made-3:lead-changes",
+       "text": "The 10th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 39,
+     "t": 1058,
+     "clock": "Q2 6:52",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e040-made-2:tie",
+       "text": "Golden State tie it at 31.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 40,
+     "t": 1058,
+     "clock": "Q2 6:52",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e041-made-ft:lead",
+       "text": "Golden State take the lead, 32–31.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e041-made-ft:lead-changes",
+       "text": "The 11th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 41,
+     "t": 1091,
+     "clock": "Q2 6:19",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e042-steal:steal",
+       "text": "Love steals it from Livingston.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 42,
+     "t": 1100,
+     "clock": "Q2 6:10",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e043-made-2:lead",
+       "text": "Cleveland take the lead, 33–32.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e043-made-2:lead-changes",
+       "text": "The 12th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 43,
+     "t": 1114,
+     "clock": "Q2 5:56",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e044-made-3:lead",
+       "text": "Golden State take the lead, 35–33.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e044-made-3:lead-changes",
+       "text": "The 13th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e044-made-3:threes",
+       "text": "Draymond is 3 of 3 from three.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 44,
+     "t": 1163,
+     "clock": "Q2 5:07",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e045-block:block",
+       "text": "LeBron blocks Curry.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 45,
+     "t": 1202,
+     "clock": "Q2 4:28",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e046-made-2:tie",
+       "text": "Cleveland tie it at 35.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 46,
+     "t": 1221,
+     "clock": "Q2 4:09",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e047-made-3:lead",
+       "text": "Golden State take the lead, 38–35.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e047-made-3:threes",
+       "text": "Draymond is 4 of 4 from three.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 48,
+     "t": 1231,
+     "clock": "Q2 3:59",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e049-made-ft:tie",
+       "text": "Cleveland tie it at 38.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 49,
+     "t": 1245,
+     "clock": "Q2 3:45",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e050-made-3:lead",
+       "text": "Golden State take the lead, 41–38.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e050-made-3:threes",
+       "text": "Draymond is 5 of 5 from three.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 51,
+     "t": 1274,
+     "clock": "Q2 3:16",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e052-block:block",
+       "text": "LeBron blocks Barbosa.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e052-block:block-count",
+       "text": "LeBron's 2nd block of the game.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 52,
+     "t": 1323,
+     "clock": "Q2 2:27",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e053-made-2:points",
+       "text": "Draymond has 21 points.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 54,
+     "t": 1333,
+     "clock": "Q2 2:17",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e055-steal:steal",
+       "text": "Iguodala steals it from LeBron.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 56,
+     "t": 1375,
+     "clock": "Q2 1:35",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e057-steal:steal",
+       "text": "Draymond steals it from Kyrie.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 59,
+     "t": 1470,
+     "clock": "Q2 0:00",
+     "type": "period_end",
+     "facts": [
+      {
+       "id": "e060-period-end:score",
+       "text": "Half-time: Golden State 49–42 Cleveland.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 60,
+     "t": 1500,
+     "clock": "Q3 12:00",
+     "type": "tipoff",
+     "facts": [
+      {
+       "id": "e061-tipoff:tipoff",
+       "text": "Second half under way: Golden State lead 49–42.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 65,
+     "t": 1612,
+     "clock": "Q3 10:08",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e066-made-3:assists",
+       "text": "LeBron has 7 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 66,
+     "t": 1646,
+     "clock": "Q3 9:34",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e067-made-3:assists",
+       "text": "LeBron has 8 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 67,
+     "t": 1669,
+     "clock": "Q3 9:11",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e068-steal:steal",
+       "text": "J.R. Smith steals it from Klay.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 68,
+     "t": 1687,
+     "clock": "Q3 8:53",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e069-made-2:tie",
+       "text": "Cleveland tie it at 54.",
+       "kind": "fact",
+       "interest": 0.5
+      },
+      {
+       "id": "e069-made-2:run",
+       "text": "Cleveland are on a 8–0 run.",
+       "kind": "fact",
+       "interest": 0.65
+      }
+     ]
+    },
+    {
+     "i": 69,
+     "t": 1715,
+     "clock": "Q3 8:25",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e070-block:block",
+       "text": "Curry blocks J.R. Smith.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 70,
+     "t": 1719,
+     "clock": "Q3 8:21",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e071-made-2:lead",
+       "text": "Golden State take the lead, 56–54.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 71,
+     "t": 1736,
+     "clock": "Q3 8:04",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e072-steal:steal",
+       "text": "Curry steals it from J.R. Smith.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 72,
+     "t": 1742,
+     "clock": "Q3 7:58",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e073-steal:steal",
+       "text": "LeBron steals it from Klay.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 73,
+     "t": 1760,
+     "clock": "Q3 7:40",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e074-made-3:threes",
+       "text": "Curry is 3 of 7 from three.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 74,
+     "t": 1786,
+     "clock": "Q3 7:14",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e075-made-2:assists",
+       "text": "LeBron has 9 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 75,
+     "t": 1810,
+     "clock": "Q3 6:50",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e076-block:block",
+       "text": "Kyrie blocks Varejão.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 77,
+     "t": 1830,
+     "clock": "Q3 6:30",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e078-steal:steal",
+       "text": "Love steals it from Curry.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 78,
+     "t": 1836,
+     "clock": "Q3 6:24",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e079-made-2:lead",
+       "text": "Cleveland take the lead, 60–59.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e079-made-2:lead-changes",
+       "text": "The 14th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 79,
+     "t": 1929,
+     "clock": "Q3 4:51",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e080-made-ft:run",
+       "text": "Cleveland are on a 8–0 run.",
+       "kind": "fact",
+       "interest": 0.65
+      }
+     ]
+    },
+    {
+     "i": 80,
+     "t": 1942,
+     "clock": "Q3 4:38",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e081-steal:steal",
+       "text": "Kyrie steals it from Curry.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 84,
+     "t": 1980,
+     "clock": "Q3 4:00",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e085-made-3:points",
+       "text": "Kyrie has 21 points.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 87,
+     "t": 2037,
+     "clock": "Q3 3:03",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e088-made-ft:points",
+       "text": "Draymond has 25 points.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 89,
+     "t": 2070,
+     "clock": "Q3 2:30",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e090-made-3:threes",
+       "text": "Draymond is 6 of 7 from three.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 90,
+     "t": 2104,
+     "clock": "Q3 1:56",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e091-made-2:tie",
+       "text": "Golden State tie it at 71.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 91,
+     "t": 2124,
+     "clock": "Q3 1:36",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e092-made-2:lead",
+       "text": "Cleveland take the lead, 73–71.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 92,
+     "t": 2141,
+     "clock": "Q3 1:19",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e093-made-3:lead",
+       "text": "Golden State take the lead, 74–73.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e093-made-3:lead-changes",
+       "text": "The 15th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e093-made-3:assists",
+       "text": "Draymond has 7 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 93,
+     "t": 2167,
+     "clock": "Q3 0:53",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e094-made-2:lead",
+       "text": "Cleveland take the lead, 75–74.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e094-made-2:lead-changes",
+       "text": "The 16th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e094-made-2:assists",
+       "text": "LeBron has 10 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 94,
+     "t": 2216,
+     "clock": "Q3 0:04",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e095-made-2:lead",
+       "text": "Golden State take the lead, 76–75.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e095-made-2:lead-changes",
+       "text": "The 17th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 95,
+     "t": 2220,
+     "clock": "Q3 0:00",
+     "type": "period_end",
+     "facts": [
+      {
+       "id": "e096-period-end:score",
+       "text": "End of Q3: Golden State 76–75 Cleveland.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 96,
+     "t": 2250,
+     "clock": "Q4 12:00",
+     "type": "tipoff",
+     "facts": [
+      {
+       "id": "e097-tipoff:tipoff",
+       "text": "Q4 under way: Golden State lead 76–75.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 97,
+     "t": 2276,
+     "clock": "Q4 11:34",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e098-made-2:lead",
+       "text": "Cleveland take the lead, 77–76.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e098-made-2:lead-changes",
+       "text": "The 18th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 98,
+     "t": 2335,
+     "clock": "Q4 10:35",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e099-made-2:assists",
+       "text": "LeBron has 11 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 99,
+     "t": 2364,
+     "clock": "Q4 10:06",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e100-steal:steal",
+       "text": "Klay steals it from Love.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 101,
+     "t": 2393,
+     "clock": "Q4 9:37",
+     "type": "steal",
+     "facts": [
+      {
+       "id": "e102-steal:steal",
+       "text": "Barnes steals it from LeBron.",
+       "kind": "fact",
+       "interest": 0.35
+      }
+     ]
+    },
+    {
+     "i": 103,
+     "t": 2447,
+     "clock": "Q4 8:43",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e104-made-2:points",
+       "text": "Draymond has 30 points.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 104,
+     "t": 2535,
+     "clock": "Q4 7:15",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e105-made-2:points",
+       "text": "LeBron has 20 points.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 105,
+     "t": 2553,
+     "clock": "Q4 6:57",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e106-made-3:tie",
+       "text": "Golden State tie it at 83.",
+       "kind": "fact",
+       "interest": 0.5
+      },
+      {
+       "id": "e106-made-3:threes",
+       "text": "Curry is 4 of 10 from three.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 106,
+     "t": 2592,
+     "clock": "Q4 6:18",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e107-made-2:lead",
+       "text": "Golden State take the lead, 85–83.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e107-made-2:lead-changes",
+       "text": "The 19th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e107-made-2:assists",
+       "text": "Draymond has 8 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 109,
+     "t": 2677,
+     "clock": "Q4 4:53",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e110-made-3:lead",
+       "text": "Cleveland take the lead, 89–87.",
+       "kind": "fact",
+       "interest": 0.55
+      },
+      {
+       "id": "e110-made-3:lead-changes",
+       "text": "The 20th lead change of the game.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e110-made-3:points",
+       "text": "LeBron has 26 points.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 110,
+     "t": 2691,
+     "clock": "Q4 4:39",
+     "type": "made_2",
+     "facts": [
+      {
+       "id": "e111-made-2:tie",
+       "text": "Golden State tie it at 89.",
+       "kind": "fact",
+       "interest": 0.5
+      },
+      {
+       "id": "e111-made-2:assists",
+       "text": "Draymond has 9 assists.",
+       "kind": "fact",
+       "interest": 0.45
+      }
+     ]
+    },
+    {
+     "i": 111,
+     "t": 2790,
+     "clock": "Q4 3:00",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e112-block:block",
+       "text": "Block by Iguodala on LeBron, with the score tied at 89 and 3:00 left.",
+       "kind": "fact",
+       "interest": 0.9
+      }
+     ]
+    },
+    {
+     "i": 112,
+     "t": 2800,
+     "clock": "Q4 2:50",
+     "type": "foul",
+     "facts": [
+      {
+       "id": "e113-foul:foul",
+       "text": "Curry picks up a 4th foul.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 113,
+     "t": 2860,
+     "clock": "Q4 1:50",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e114-block:block",
+       "text": "Block by LeBron on Iguodala, with the score tied at 89 and 1:50 left.",
+       "kind": "fact",
+       "interest": 0.9
+      },
+      {
+       "id": "e114-block:block-count",
+       "text": "LeBron's 3rd block of the game.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 114,
+     "t": 2917,
+     "clock": "Q4 0:53",
+     "type": "made_3",
+     "facts": [
+      {
+       "id": "e115-made-3:go-ahead",
+       "text": "Kyrie gives Cleveland the lead with 53 seconds left.",
+       "kind": "fact",
+       "interest": 0.95
+      },
+      {
+       "id": "ms:possession-89-92",
+       "text": "Golden State need a three to tie, with 53 seconds left.",
+       "kind": "milestone",
+       "interest": 0.85
+      },
+      {
+       "id": "e115-made-3:drought",
+       "text": "The first points by either team in 3:46.",
+       "kind": "fact",
+       "interest": 0.8
+      },
+      {
+       "id": "e115-made-3:points",
+       "text": "Kyrie has 26 points.",
+       "kind": "fact",
+       "interest": 0.55
+      }
+     ]
+    },
+    {
+     "i": 115,
+     "t": 2948,
+     "clock": "Q4 0:22",
+     "type": "block",
+     "facts": [
+      {
+       "id": "e116-block:block",
+       "text": "Block by Iguodala on Kyrie, with the score at 92–89 and 22 seconds left.",
+       "kind": "fact",
+       "interest": 0.9
+      },
+      {
+       "id": "e116-block:block-count",
+       "text": "Iguodala's 2nd block of the game.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 116,
+     "t": 2952,
+     "clock": "Q4 0:18",
+     "type": "foul",
+     "facts": [
+      {
+       "id": "e117-foul:foul",
+       "text": "Barnes picks up a 4th foul.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 117,
+     "t": 2960,
+     "clock": "Q4 0:10",
+     "type": "made_ft",
+     "facts": [
+      {
+       "id": "e118-made-ft:clutch",
+       "text": "Cleveland lead by 4 with 10 seconds left.",
+       "kind": "fact",
+       "interest": 0.8
+      },
+      {
+       "id": "e118-made-ft:ft",
+       "text": "LeBron makes 1 of 2 at the line.",
+       "kind": "fact",
+       "interest": 0.6
+      }
+     ]
+    },
+    {
+     "i": 118,
+     "t": 2964,
+     "clock": "Q4 0:06",
+     "type": "foul",
+     "facts": [
+      {
+       "id": "e119-foul:foul",
+       "text": "T. Thompson picks up a 4th foul.",
+       "kind": "fact",
+       "interest": 0.4
+      }
+     ]
+    },
+    {
+     "i": 120,
+     "t": 2970,
+     "clock": "Q4 0:00",
+     "type": "full_time",
+     "facts": [
+      {
+       "id": "e121-full-time:result",
+       "text": "Cleveland win 93–89.",
+       "kind": "fact",
+       "interest": 1
+      },
+      {
+       "id": "e121-full-time:top-scorer",
+       "text": "Draymond led all scorers with 32 points.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "note:first-3-1",
+       "text": "Cleveland are the first team to win the NBA Finals after trailing 3–1.",
+       "kind": "fact",
+       "interest": 1
+      },
+      {
+       "id": "note:cle-52-years",
+       "text": "Cleveland's first major sports title since 1964 ends a 52-year wait.",
+       "kind": "fact",
+       "interest": 0.9
+      },
+      {
+       "id": "note:lebron-triple-double",
+       "text": "LeBron James finishes with a triple-double: 27 points, 11 rebounds and 11 assists.",
+       "kind": "fact",
+       "interest": 0.95
+      }
+     ]
+    }
+   ]
+  },
+  "ufc-205-main-event": {
+   "title": "Alvarez v McGregor",
+   "sides": [
+    {
+     "name": "Eddie Alvarez",
+     "short": "ALV"
+    },
+    {
+     "name": "Conor McGregor",
+     "short": "MCG"
+    }
+   ],
+   "source": "UFCStats round totals (via Greco1899/scrape_ufc_stats; knockdown timing within a round is approximate) + curated public records",
+   "events": [
+    {
+     "i": 1,
+     "t": 150,
+     "clock": "R1",
+     "type": "knockdown",
+     "facts": [
+      {
+       "id": "e002-knockdown:kd",
+       "text": "Knockdown! McGregor drops Alvarez.",
+       "kind": "fact",
+       "interest": 0.9
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "t": 225,
+     "clock": "R1",
+     "type": "knockdown",
+     "facts": [
+      {
+       "id": "e003-knockdown:kd",
+       "text": "Knockdown! McGregor drops Alvarez.",
+       "kind": "fact",
+       "interest": 0.9
+      },
+      {
+       "id": "ms:kd-count-conor-mcgregor-2",
+       "text": "McGregor's 2nd knockdown of the fight.",
+       "kind": "milestone",
+       "interest": 0.75
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "t": 300,
+     "clock": "R1 5:00",
+     "type": "round_end",
+     "facts": [
+      {
+       "id": "e004-round-end:strikes",
+       "text": "Round 1: McGregor landed 18 of 57 significant strikes, Alvarez 6 of 29.",
+       "kind": "fact",
+       "interest": 0.65
+      },
+      {
+       "id": "e004-round-end:td-home",
+       "text": "Alvarez landed 0 of 1 takedowns in round 1.",
+       "kind": "fact",
+       "interest": 0.45
+      },
+      {
+       "id": "e004-round-end:kd-away",
+       "text": "McGregor scored 2 knockdowns in round 1.",
+       "kind": "fact",
+       "interest": 0.7
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "t": 330,
+     "clock": "R2 0:00",
+     "type": "round_start",
+     "facts": [
+      {
+       "id": "e005-round-start:round-start",
+       "text": "Round 2. Significant strikes so far: McGregor 18, Alvarez 6.",
+       "kind": "fact",
+       "interest": 0.5
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "t": 453,
+     "clock": "R2",
+     "type": "knockdown",
+     "facts": [
+      {
+       "id": "e006-knockdown:kd",
+       "text": "Knockdown! McGregor drops Alvarez.",
+       "kind": "fact",
+       "interest": 0.9
+      },
+      {
+       "id": "ms:kd-count-conor-mcgregor-3",
+       "text": "McGregor's 3rd knockdown of the fight.",
+       "kind": "milestone",
+       "interest": 0.75
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "t": 514,
+     "clock": "R2 3:04",
+     "type": "finish",
+     "facts": [
+      {
+       "id": "e007-finish:result",
+       "text": "McGregor wins by KO/TKO (punches to head at distance) at 3:04 of round 2.",
+       "kind": "fact",
+       "interest": 1
+      },
+      {
+       "id": "e007-finish:duration",
+       "text": "The fight lasted 8:04.",
+       "kind": "fact",
+       "interest": 0.4
+      },
+      {
+       "id": "e007-finish:strike-total",
+       "text": "McGregor out-landed Alvarez 32–9 in significant strikes.",
+       "kind": "fact",
+       "interest": 0.75
+      },
+      {
+       "id": "e007-finish:kd-total",
+       "text": "McGregor scored 3 knockdowns.",
+       "kind": "fact",
+       "interest": 0.6
+      },
+      {
+       "id": "note:two-belts",
+       "text": "McGregor becomes the first fighter to hold two UFC titles at the same time.",
+       "kind": "fact",
+       "interest": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
