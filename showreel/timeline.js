@@ -49,5 +49,5 @@ export const SHOTS = [
 // No sound effects in this film (user's choice). CUES stays for tools that read it.
 export const CUES = [];
 
-export const HOLDS = [[b(89), DUR]];
+export const HOLDS = [[b(88), DUR]];
 export const DROPS = [T.end];

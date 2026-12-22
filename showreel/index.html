@@ -102,7 +102,7 @@ function bug(parent, x, y, { home, away, score, clock, accent, label, w = 1060, 
     if (score[1] == null) return;
     const k = spring(t - tc, { freq: 2.6, damp: 0.8 });
     tf(a, { y: -k * big }); tf(bb, { y: -k * big });
-    ck.textContent = t >= tc ? clock[1] : clock[0];
+    ck.textContent = CT >= tc ? clock[1] : clock[0];
   } };
 }
 function caption(parent, text) { return maskLine(parent, 160, 872, 1600, 96, text, { fontSize: '72px', fontWeight: 800, lineHeight: '90px' }, 'semi nowrap'); }
@@ -230,9 +230,9 @@ const capM = caption(GM, "Say it, and it's gone.");
 
 // =============== SHOTS 9–10: breath, end card ===============
 const GE = rect(stage, 0, 0, 1920, 1080);
-const lineE = rect(GE, 160, 700, 1600, 8, { background: C.red, transformOrigin: '0 50%' });
-const ends = [[C.green, 160, 520], [C.orange, 700, 520], [C.red, 1240, 520]].map(([c, x, w]) => rect(GE, x, 700, w, 8, { background: c, transformOrigin: '0 50%' }));
-const wordMask = rect(GE, 140, 290, 1700, 400, {}, null, 'mask');
+const lineE = rect(GE, 160, 664, 1600, 80, { background: C.red, transformOrigin: '0 100%' });
+const ends = [[C.green, 160, 520], [C.orange, 700, 520], [C.red, 1240, 520]].map(([c, x, w]) => rect(GE, x, 664, w, 44, { background: c, transformOrigin: '0 100%' }));
+const wordMask = rect(GE, 140, 290, 1700, 374, {}, null, 'mask');
 const wordmark = mk(wordMask, { left: '12px', top: '-78px', fontSize: '440px', fontWeight: 900, lineHeight: 1, letterSpacing: '-0.02em' }, 'Spotter', 'cond nowrap');
 const tag = maskLine(GE, 160, 736, 1700, 90, 'The stat worth saying, the second it matters.', { fontSize: '64px', fontWeight: 700, lineHeight: '84px' }, 'semi nowrap');
 const url = maskLine(GE, 160, 846, 1700, 60, 'spotter-seven-vert.vercel.app', { fontSize: '40px', color: C.muted, lineHeight: '56px' });
@@ -246,7 +246,10 @@ const STRIP = { x: 160, y: SLOT[0], w: 130, h: 140 };
 const countdown = (c, t, t0, life) => { c.bar.style.transform = `scaleX(${clamp(1 - (t - t0) / life)})`; };
 
 window.DUR = DUR;
-window.render = t => {
+window.RENDER_CONTEXT = true;
+let CT = 0; // copy time: text swaps follow the output frame, not the motion-blur subframe
+window.render = (t, frame = {}) => {
+  CT = frame.frameTime ?? t;
   // ----- SHOT 1–2 -----
   show(G1, t < T.field1);
   if (t < T.field1) {
@@ -278,7 +281,7 @@ window.render = t => {
   show(F1.root, f1on);
   if (f1on) {
     const kg = spring(t - T.field1, { freq: 1.6, damp: 0.92 });
-    tf(F1.big, { s: lerp(1.35, 1, kg), y: (1 - kg) * 60 });
+    tf(F1.big, { s: lerp(1.35, 1, kg) + 0.016 * Math.max(0, t - T.field1), y: (1 - kg) * 60 });
     const kband = spring(t - T.band1, { freq: 2.8, damp: 0.85 });
     tf(F1.band, { y: (1 - kband) * 420 });
     const kf = whip(seg(t, T.booth - 0.45, T.booth + 0.25));
@@ -304,11 +307,11 @@ window.render = t => {
       }
       countdown(c, t, arrive, 30);
     });
-    saidB.textContent = t >= T.key + 0.5 ? 'Said (1)' : 'Said (0)';
+    saidB.textContent = CT >= T.key + 0.5 ? 'Said (1)' : 'Said (0)';
     tf(saidItemB, { y: (1 - spring(t - (T.key + 0.5), { freq: 2.4, damp: 0.85 })) * 24, o: seg(t, T.key + 0.5, T.key + 0.8) });
     const kk = spring(t - (T.key - b(2)), { freq: 2.4, damp: 0.8 });
     tf(keycap, { y: press * 10 * (1 - seg(t, T.key + 0.25, T.key + 0.5)), s: lerp(0.6, 1, kk), o: Math.min(seg(t, T.key - b(2), T.key - b(2) + 0.15), 1 - seg(t, T.board - 1.2, T.board - 0.9)) });
-    const lit = t >= T.key && t < T.key + 0.35;
+    const lit = CT >= T.key && CT < T.key + 0.35;
     keycap.style.background = lit ? C.green : 'transparent';
     keycap.style.color = lit ? C.glass : C.ink;
     keyHint.style.opacity = keycap.style.opacity;
@@ -341,7 +344,7 @@ window.render = t => {
     tf(watchDot, { s: 1 + 0.4 * (1 - breathe) * (1 - cleared), o: 1 - cleared * 0.7 });
     watchStrike.style.transform = `scaleX(${snap(seg(t, T.goal + 0.1, T.goal + 0.4))})`;
     tf(watchItem, { o: 1 - seg(t, T.goal + 0.8, T.goal + 1.1) });
-    onWatch.textContent = t >= T.goal + 0.9 ? 'On watch (0)' : 'On watch (1)';
+    onWatch.textContent = CT >= T.goal + 0.9 ? 'On watch (0)' : 'On watch (1)';
     mbRow.lastElementChild.previousElementSibling.style.opacity = 1 - cleared;
     capW.update(t, T.board + 0.6, T.goal - 0.1);
     // the hat-trick card's strip opens into the orange field
@@ -363,7 +366,7 @@ window.render = t => {
   show(F2.root, f2on);
   if (f2on) {
     const kg = spring(t - T.field2, { freq: 1.8, damp: 0.9 });
-    tf(F2.big, { y: (1 - kg) * 700, s: lerp(1.2, 1, kg) });
+    tf(F2.big, { y: (1 - kg) * 700, s: lerp(1.2, 1, kg) + 0.016 * Math.max(0, t - T.field2) });
     tf(F2.band, { y: (1 - spring(t - T.band2, { freq: 2.8, damp: 0.85 })) * 420 });
   }
   // ----- SHOT 7: red wipes in on the beat, then folds into the mic booth -----
@@ -373,7 +376,7 @@ window.render = t => {
     const wipe = whip(seg(t, T.field3 - 0.3, T.field3 + 0.05));
     F3.root.style.clipPath = `inset(0 0 0 ${(1 - wipe) * 100}%)`;
     const kg = spring(t - T.field3, { freq: 1.8, damp: 0.9 });
-    tf(F3.big, { x: (1 - kg) * 900 });
+    tf(F3.big, { x: (1 - kg) * 900, s: 1 + 0.016 * Math.max(0, t - T.field3) });
     tf(F3.band, { y: (1 - spring(t - T.band3, { freq: 2.8, damp: 0.85 })) * 420 });
     const kf = whip(seg(t, T.mic - 0.45, T.mic + 0.25));
     fold(F3.root, kf, STRIP);
@@ -402,11 +405,11 @@ window.render = t => {
     });
     tf(hM.micDot, { s: 1 + 0.35 * (0.5 + 0.5 * Math.cos((t - T.mic) / b(1) * Math.PI)) });
     const talk0 = T.mic + b(2), talk1 = T.heard - 0.15;
-    WORDS.forEach((w, i) => { wordEls[i].style.opacity = t >= lerp(talk0, talk1, i / (WORDS.length - 1)) ? 1 : 0.0; });
+    WORDS.forEach((w, i) => { wordEls[i].style.opacity = CT >= lerp(talk0, talk1, i / (WORDS.length - 1)) ? 1 : 0.0; });
     const talking = t >= talk0 - 0.1 && t < talk1 + 0.2;
     meterBars.forEach((m, i) => { m.style.transform = `scaleY(${talking ? 0.2 + 0.8 * noise1(t * 9 + i * 1.7, i) : 0.15})`; });
     matched.style.opacity = seg(t, T.heard, T.heard + 0.2);
-    saidM.textContent = t >= T.heard + 0.6 ? 'Said (1)' : 'Said (0)';
+    saidM.textContent = CT >= T.heard + 0.6 ? 'Said (1)' : 'Said (0)';
     tf(saidItemM, { y: (1 - spring(t - (T.heard + 0.6), { freq: 2.4, damp: 0.85 })) * 24, o: seg(t, T.heard + 0.6, T.heard + 0.9) });
     capM.update(t, T.mic + b(3), T.breath - 0.1);
     // collapse onto the line
@@ -420,11 +423,13 @@ window.render = t => {
   if (eOn) {
     const grow = glide(seg(t, T.breath - 0.1, T.breath + 0.8));
     const breathe = 1 + 0.015 * Math.sin((t - T.breath) * 2.2);
-    lineE.style.transform = `scaleX(${grow * breathe})`;
-    lineE.style.opacity = t < T.end ? 1 : 0;
+    const inhale = lerp(1, 0.5, ease.inOutCubic(seg(t, T.breath + 0.6, T.end)));
+    lineE.style.transform = `scaleX(${grow * breathe}) scaleY(${inhale * lerp(0.1, 1, grow)})`;
+    lineE.style.opacity = 1 - clamp((t - T.end - 0.1) / 0.12, 0, 1);
     ends.forEach((e, i) => {
       const k = spring(t - (T.end + i * 0.07), { freq: 2.6, damp: 0.9 });
-      e.style.transform = `scaleX(${t < T.end ? 0 : lerp(1600 / 520 * (i === 0 ? 1 : 0.2), 1, k)})`;
+      const thin = spring(t - (T.end + 0.25), { freq: 2.2, damp: 0.9 });
+      e.style.transform = `scaleX(${t < T.end ? 0 : k}) scaleY(${lerp(1, 8 / 44, thin)})`;
       e.style.opacity = t < T.end ? 0 : 1;
     });
     const kw = spring(t - T.end, { freq: 1.7, damp: 0.92 });

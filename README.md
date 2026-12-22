@@ -6,6 +6,10 @@ Live: https://spotter-seven-vert.vercel.app (every push to `main` redeploys)
 
 ![Landing page: a self-playing mini booth cycles through real moments from the three matches](docs/screenshots/landing.png)
 
+**Showreel (45 s, with sound):** [docs/showreel.mp4](docs/showreel.mp4). Every fact in it is real output from the app's engines; the music is original. Source and rebuild steps are in [`showreel/`](showreel/brief.md).
+
+[![Showreel poster: the 1966 hat-trick fact on a green field](docs/showreel-poster.png)](docs/showreel.mp4)
+
 ## What it does
 
 - **Fact cards as the match unfolds.** Every event runs through rules written for its sport (streaks, records, droughts, runs, clutch moments). The ranker keeps the best three on screen, each with a countdown. Press `1` `2` `3` to use one, `X` to dismiss, `P` to pin, or swipe it away.

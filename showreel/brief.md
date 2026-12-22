@@ -20,7 +20,7 @@ Voiceover: none.
 <confirmations>
 Requirements confirmed by the user on 2026-12-22 ("Yes please" to the summary): 45 s, 16:9, composed music, no effects, no voiceover, real app content, no team logos.
 Style-frame choice: the user picked "Mix A and C" on 2026-12-22. A (broadcast gallery) carries the film; C's accent fields with giant cropped numbers appear at the hook's payoff (1966) and the sport switch (53, 2). Transition grammar between them: a card's accent strip opens into the full field, and the field folds back into a strip.
-Final preview and export: pending. The editor workspace runs only inside the cloud container, which the user can't open, so the preview is a private claude.ai page running the same render(t) with the music (https://claude.ai/artifact/UW1GKU32jZBeQAECveRZ1W, version 1797939476-398d, 'First cut').
+Final preview and export: the user approved export on 2026-12-22 ("Export the MP4"). Exported with `sh build.sh --subframes 2`; all technical checks pass (see qa/review_log.md). The editor workspace runs only inside the cloud container, which the user can't open, so the preview is a private claude.ai page running the same render(t) with the music (https://claude.ai/artifact/UW1GKU32jZBeQAECveRZ1W, version 1797939476-398d, 'First cut').
 </confirmations>
 
 <direction>
