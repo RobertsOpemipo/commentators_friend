@@ -3,6 +3,7 @@ import Link from "next/link";
 import { listFixtures, type Sport } from "@/stats-store";
 import { SportTexture } from "@/ui/booth/sport-texture";
 import { Wordmark } from "@/ui/logo";
+import { Reveal, SpotlightLink } from "@/landing/interactive";
 
 export const metadata: Metadata = {
   title: "Pick a match · Spotter",
@@ -32,12 +33,12 @@ export default function MatchPicker() {
           Press play and Spotter puts the stats worth saying in front of you as the match unfolds. Every number comes from the real match data.
         </p>
       </div>
-      <ul className="grid gap-3 md:grid-cols-3">
+      <Reveal as="ul" className="grid gap-3 md:grid-cols-3">
         {fixtures.map((f) => (
           <li key={f.id} data-sport={f.sport} className="flex flex-col">
-            <Link
+            <SpotlightLink
               href={`/booth/${f.sport}/${f.id}`}
-              className="group relative flex flex-1 min-h-64 flex-col overflow-hidden rounded-sm border border-hairline bg-rack p-5 pl-7 transition-colors hover:border-ink-faint hover:bg-rack-2"
+              className="group flex flex-1 min-h-64 flex-col overflow-hidden rounded-sm border border-hairline bg-rack p-5 pl-7 hover:border-ink-faint hover:bg-rack-2"
             >
               <SportTexture sport={f.sport} />
               <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-accent transition-[width] duration-200 group-hover:w-2.5 motion-reduce:transition-none" />
@@ -48,7 +49,7 @@ export default function MatchPicker() {
               </span>
               <span className="relative mt-4 text-pretty text-ink">{BLURB[f.id]}</span>
               <span className="relative mt-auto pt-6 text-sm font-semibold text-ink underline-offset-4 group-hover:underline">Open the booth</span>
-            </Link>
+            </SpotlightLink>
             <Link
               href={`/prep/${f.sport}/${f.id}`}
               className="mt-1 min-h-10 content-center rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink"
@@ -57,7 +58,7 @@ export default function MatchPicker() {
             </Link>
           </li>
         ))}
-      </ul>
+      </Reveal>
     </main>
   );
 }

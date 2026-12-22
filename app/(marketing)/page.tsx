@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildReel } from "@/landing/reel";
 import { ReelPlayer } from "@/landing/reel-player";
+import { numberWall } from "@/landing/numbers";
+import { KeyRows, NumberWall, Reveal, SpotlightLink } from "@/landing/interactive";
 import { Wordmark } from "@/ui/logo";
 
 export const metadata: Metadata = {
@@ -9,6 +11,8 @@ export const metadata: Metadata = {
   description:
     "Spotter watches the match with a commentator and puts checked facts in front of them as it happens. Football, basketball and UFC.",
 };
+
+const STEP_COLOURS = ["#2bd46a", "#ff7a1a", "#ff3b47"];
 
 const STEPS = [
   {
@@ -41,6 +45,7 @@ const MATCHES = [
 
 export default function Home() {
   const frames = buildReel();
+  const wall = numberWall();
 
   return (
     <div className="flex flex-1 flex-col">
@@ -58,7 +63,9 @@ export default function Home() {
 
       <main className="flex flex-col">
         {/* Hero: the demo is the hero. */}
-        <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-6 pb-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pt-14">
+        <section className="relative isolate">
+          <NumberWall numbers={wall} />
+          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-6 pb-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14 lg:pt-14">
           <div className="min-w-0">
             <h1 className="semi-condensed text-[2.75rem] leading-[0.95] font-extrabold text-balance sm:text-7xl">
               The stat worth saying, the second it matters.
@@ -84,6 +91,7 @@ export default function Home() {
           <div className="min-w-0">
             <ReelPlayer frames={frames} />
           </div>
+          </div>
         </section>
 
         {/* How it works: a real sequence, so it is numbered. */}
@@ -92,15 +100,15 @@ export default function Home() {
             <h2 id="how-h" className="semi-condensed max-w-3xl text-balance text-4xl leading-none font-extrabold sm:text-5xl">
               It doesn&apos;t commentate. It spots.
             </h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+            <Reveal as="ol" className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
               {STEPS.map((s, n) => (
-                <li key={s.title} className="border-t-2 border-ink/80 pt-4">
-                  <span className="condensed text-5xl font-extrabold text-ink-muted">{n + 1}</span>
+                <li key={s.title} className="step border-t-2 border-ink/80 pt-4" style={{ "--step": STEP_COLOURS[n] } as React.CSSProperties}>
+                  <span className="step-n condensed inline-block text-5xl font-extrabold text-ink-muted">{n + 1}</span>
                   <h3 className="mt-2 text-lg font-semibold">{s.title}</h3>
                   <p className="mt-2 text-pretty text-ink-muted">{s.body}</p>
                 </li>
               ))}
-            </ol>
+            </Reveal>
           </div>
         </section>
 
@@ -113,21 +121,9 @@ export default function Home() {
             <p className="mt-4 max-w-md text-pretty text-ink-muted">
               Everything in the booth works from the keyboard or a single tap, so you never hunt for a button mid-sentence. Swipe a card away on a tablet.
             </p>
+            <p className="mt-4 hidden text-sm text-ink-muted [@media(hover:hover)]:block">Try them: press 1, S or M.</p>
           </div>
-          <dl className="flex flex-col">
-            {KEYS.map((k) => (
-              <div key={k.label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-hairline py-4 first:pt-0">
-                <dt className="flex gap-1.5">
-                  {k.keys.map((key) => (
-                    <kbd key={key} className="semi-condensed min-w-8 rounded-sm border border-hairline bg-rack px-2 py-1 text-center text-sm font-bold">
-                      {key}
-                    </kbd>
-                  ))}
-                </dt>
-                <dd className="text-pretty">{k.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <KeyRows rows={KEYS} />
         </section>
 
         {/* Positioning */}
@@ -159,16 +155,16 @@ export default function Home() {
             <ul className="mt-10 grid gap-3 md:grid-cols-3">
               {MATCHES.map((m) => (
                 <li key={m.href} data-sport={m.sport}>
-                  <Link
+                  <SpotlightLink
                     href={m.href}
-                    className="group flex h-full items-stretch overflow-hidden rounded-sm border border-hairline bg-rack transition-colors hover:bg-rack-2"
+                    className="group flex h-full items-stretch overflow-hidden rounded-sm border border-hairline bg-rack hover:bg-rack-2"
                   >
                     <span aria-hidden className="w-1.5 shrink-0 bg-accent transition-[width] duration-200 group-hover:w-2.5 motion-reduce:transition-none" />
                     <span className="flex flex-col px-5 py-4">
                       <span className="semi-condensed text-2xl font-extrabold">{m.label}</span>
                       <span className="text-sm text-ink-muted">{m.note}</span>
                     </span>
-                  </Link>
+                  </SpotlightLink>
                 </li>
               ))}
             </ul>

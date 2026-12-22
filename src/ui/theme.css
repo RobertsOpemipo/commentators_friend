@@ -43,3 +43,46 @@
   font-stretch: 80%;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Landing and picker interactions ---------- */
+
+/* Logo: hovering the wordmark rebuilds the S, sports first, then the joins. */
+.logo-mark rect { transform-box: fill-box; transform-origin: 0 50%; }
+.logo-mark rect[data-join] { transform-origin: 50% 0; }
+@keyframes seg-x { from { transform: scaleX(0); } }
+@keyframes seg-y { from { transform: scaleY(0); } }
+.logo-hover:hover .logo-mark rect { animation: seg-x 420ms cubic-bezier(.2, .9, .25, 1) both; animation-delay: calc(var(--i) * 55ms); }
+.logo-hover:hover .logo-mark rect[data-join] { animation-name: seg-y; }
+
+/* Scroll reveal: children rise in, one after another. */
+.reveal > * { opacity: 0; translate: 0 18px; transition: opacity 500ms ease, translate 600ms cubic-bezier(.2, .8, .2, 1); }
+.reveal > :nth-child(2) { transition-delay: 90ms; }
+.reveal > :nth-child(3) { transition-delay: 180ms; }
+.reveal > :nth-child(4) { transition-delay: 270ms; }
+.reveal > :nth-child(5) { transition-delay: 360ms; }
+.reveal[data-in] > * { opacity: 1; translate: 0 0; }
+
+/* How-it-works steps: the top rule fills with a sport colour on hover. */
+.step { position: relative; }
+.step::before { content: ""; position: absolute; left: 0; top: -2px; height: 2px; width: 100%; background: var(--step); transform: scaleX(0); transform-origin: 0 50%; transition: transform 420ms cubic-bezier(.2, .8, .2, 1); }
+.step:hover::before { transform: scaleX(1); }
+.step .step-n { transition: color 200ms ease, translate 300ms cubic-bezier(.2, .8, .2, 1); }
+.step:hover .step-n { color: var(--step); translate: 4px 0; }
+
+/* Keycaps press on hover, and when the real key is down. */
+.keycap { transition: translate 90ms ease, box-shadow 90ms ease, background-color 120ms ease, color 120ms ease; box-shadow: 0 3px 0 var(--color-hairline, #222b35); }
+.key-row:hover .keycap, .keycap[data-down] { translate: 0 2px; box-shadow: 0 1px 0 var(--color-hairline, #222b35); }
+.keycap[data-down] { background: #e6eaee; color: #0a0e12; }
+
+/* Spotlight cards: a sport-colour glow under the pointer. */
+.spotlight { position: relative; isolation: isolate; transition: transform 250ms cubic-bezier(.2, .8, .2, 1), background-color 150ms ease, border-color 150ms ease; will-change: transform; }
+.spotlight::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 250ms ease;
+  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in oklab, var(--accent) 24%, transparent), transparent 70%); }
+.spotlight:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-hover:hover .logo-mark rect { animation: none; }
+  .reveal > * { translate: none; transition: opacity 300ms ease; }
+  .step::before, .step .step-n { transition: none; }
+  .step:hover .step-n { translate: none; }
+}
