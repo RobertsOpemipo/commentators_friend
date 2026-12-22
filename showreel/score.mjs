@@ -3,7 +3,7 @@
 // add9 colours (no Am–F–C–G), and a three-note motif (D–A–C) whose register follows the sport:
 // mid for football, high for basketball, low for UFC. Arc: ticking intro → groove → thins out for
 // the mic → breath → one full chord under "Spotter". No sound effects (user's choice).
-import { DUR, BPM, T, b } from './timeline.js';
+import { DUR, BPM, T } from './timeline.js';
 export { DUR };
 
 export default function score(S) {
@@ -25,7 +25,7 @@ export default function score(S) {
 
   for (let n = 0; n < beats; n++) {
     const t = at(n), bar = Math.floor(n / 4), k = n % 4;
-    const intro = t < T.bug, mic = inS(n, T.mic, T.breath), breath = inS(n, T.breath, T.end), end = t >= T.end;
+    const intro = t < T.bug, mic = inS(n, T.mic, T.breath), breath = inS(n, T.breath, T.end);
     const groove = t >= T.field1 && !mic && !breath && t < T.end + S.bar(2);
 
     // pad: one chord per bar, darker in the intro and the breath
