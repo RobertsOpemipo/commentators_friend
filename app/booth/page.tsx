@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listFixtures, type Sport } from "@/stats-store";
 import { SportTexture } from "@/ui/booth/sport-texture";
+import { Wordmark } from "@/ui/logo";
 
 export const metadata: Metadata = {
   title: "Pick a match · Spotter",
@@ -21,8 +22,8 @@ export default function MatchPicker() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-10 px-6 py-10">
       <header>
-        <Link href="/" className="semi-condensed text-xl font-extrabold tracking-tight">
-          Spotter
+        <Link href="/" aria-label="Spotter home" className="rounded-sm">
+          <Wordmark />
         </Link>
       </header>
       <div className="max-w-2xl">

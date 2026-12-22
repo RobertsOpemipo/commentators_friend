@@ -29,3 +29,4 @@ All PASS: decodes (1350 frames), 1920x1080, 30 fps, 45.000 s, frame count, audio
 
 ## User feedback
 - 2026-12-22: "I love the sound on the show reel. It's perfect." Keep score.mjs as it is.
+- 2026-12-22: the user picked logo idea 2, "Scoreboard S" (docs/logo-ideas). The mark is now in the booth headers, and on the end card it builds segment by segment: green, orange and red on the bars' stagger, then the two joins. Fixed on the way: the wordmark's mask had been clipping the tops of the letters. Re-exported; all checks pass.

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listFixtures, loadFixture } from "@/stats-store";
 import { SpottingBoard } from "@/ui/board/spotting-board";
+import { Wordmark } from "@/ui/logo";
 
 export function generateStaticParams() {
   return listFixtures().map((f) => ({ sport: f.sport, matchId: f.id }));
@@ -24,8 +25,8 @@ export default async function PrepPage(props: PageProps<"/prep/[sport]/[matchId]
   return (
     <main data-sport={fixture.sport} className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <Link href="/" className="semi-condensed text-xl font-extrabold tracking-tight">
-          Spotter
+        <Link href="/" aria-label="Spotter home" className="rounded-sm">
+          <Wordmark />
         </Link>
         <nav className="flex items-center gap-2 text-sm">
           <Link href="/booth" className="min-h-9 content-center rounded-sm px-3 text-ink-muted transition-colors hover:text-ink">

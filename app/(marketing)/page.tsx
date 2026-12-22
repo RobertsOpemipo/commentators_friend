@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildReel } from "@/landing/reel";
 import { ReelPlayer } from "@/landing/reel-player";
+import { Wordmark } from "@/ui/logo";
 
 export const metadata: Metadata = {
   title: "Spotter: the stat worth saying, the second it matters",
@@ -44,7 +45,7 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <span className="semi-condensed text-xl font-extrabold tracking-tight">Spotter</span>
+        <Wordmark />
         <nav className="flex items-center gap-1 text-sm">
           <a href="#how" className="hidden min-h-9 content-center rounded-sm px-3 text-ink-muted transition-colors hover:text-ink sm:block">
             How it works

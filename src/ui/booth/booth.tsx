@@ -18,6 +18,7 @@ import { Controls } from "./controls";
 import { describeEvent } from "./describe";
 import { Momentum } from "./momentum";
 import { ScoreBug } from "./score-bug";
+import { Wordmark } from "@/ui/logo";
 
 /** The live console for one match. */
 export function Booth({ fixtureId }: { fixtureId: string }) {
@@ -88,8 +89,8 @@ function Header() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div className="flex items-center gap-4">
-        <Link href="/" className="semi-condensed text-xl font-extrabold tracking-tight">
-          Spotter
+        <Link href="/" aria-label="Spotter home" className="rounded-sm">
+          <Wordmark />
         </Link>
         <div className="border-l border-hairline pl-4 leading-tight">
           <h1 className="text-sm font-semibold">{title}</h1>

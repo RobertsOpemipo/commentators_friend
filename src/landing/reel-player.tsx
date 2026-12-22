@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { spring } from "@/ui/motion";
 import { SportTexture } from "@/ui/booth/sport-texture";
 import type { ReelFrame } from "./reel";
+import { Wordmark } from "@/ui/logo";
 
 const BEAT_MS = 3400;
 const SPORT_LABEL = { football: "Football", basketball: "Basketball", ufc: "UFC" } as const;
@@ -43,7 +44,7 @@ export function ReelPlayer({ frames }: { frames: ReelFrame[] }) {
           {/* Window bar: which match, and the tally light */}
           <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5 text-xs">
             <span className="flex min-w-0 items-center gap-2">
-              <span className="semi-condensed font-extrabold">Spotter</span>
+              <Wordmark size="text-xs" />
               <span className="truncate text-ink-muted">
                 <span className="text-accent">{SPORT_LABEL[f.sport]}</span> {f.title}
               </span>
