@@ -32,6 +32,9 @@ test.describe("booth: 2022 World Cup final", () => {
     await page.getByRole("button", { name: "4× speed", exact: true }).click();
     await page.getByRole("button", { name: "Play replay" }).click();
     await expect(page.getByTestId("scoreboard")).toHaveText(/ARG\s*1–0\s*FRA/);
+    // The goal gets the broadcast sting across the score bug, which then clears.
+    await expect(page.getByTestId("big-moment")).toContainText("Goal");
+    await expect(page.getByTestId("big-moment")).toHaveCount(0, { timeout: 4000 });
     await expect(page.getByLabel("Match clock")).toHaveText("23'");
     await expect(page.getByTestId("fact-card").first()).toContainText("Messi is the first player");
   });

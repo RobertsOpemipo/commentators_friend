@@ -26,8 +26,18 @@ export function CardStack() {
           ))}
         </AnimatePresence>
         {cards.length === 0 && (
-          <li className="absolute inset-0 grid place-items-center rounded-sm border border-dashed border-hairline text-sm text-ink-muted">
-            Facts appear here as the match unfolds.
+          <li className="absolute inset-0 flex flex-col gap-2" aria-label="Facts appear here as the match unfolds.">
+            {/* Three empty slots with a scanning light: the booth is waiting, not broken. */}
+            {[0, 1, 2].map((i) => (
+              <span key={i} aria-hidden className="ghost-slot relative flex flex-1 overflow-hidden rounded-sm border border-dashed border-hairline" style={{ "--i": i } as React.CSSProperties}>
+                <span className="w-11 shrink-0 border-r border-dashed border-hairline sm:w-14" />
+              </span>
+            ))}
+            <span className="pointer-events-none absolute inset-0 grid place-items-center text-sm text-ink-muted">
+              <span className="rounded-sm bg-glass/80 px-3 py-1.5">
+                Facts appear here as the match unfolds.{!playing && " Press Play or Space to start."}
+              </span>
+            </span>
           </li>
         )}
       </ol>
@@ -45,6 +55,14 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
   const fixtureId = useConsole((s) => s.store.fixture.id);
   const aiWording = useConsole((s) => s.aiWording);
   const words = usePhrasing(fixtureId, card.id, card.text, aiWording);
+
+  // A soft accent glow follows the pointer across the card.
+  const onPointerMove = (e: React.PointerEvent<HTMLLIElement>) => {
+    if (e.pointerType === "touch") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x < -swipe.distance || info.velocity.x < -swipe.velocity) {
@@ -68,13 +86,14 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={{ left: 0.7, right: 0.05 }}
       onDragEnd={onDragEnd}
+      onPointerMove={onPointerMove}
       style={{ touchAction: "pan-y" }}
       data-testid="fact-card"
-      className="relative flex overflow-hidden rounded-sm border border-hairline bg-rack"
+      className="card-glow group relative flex overflow-hidden rounded-sm border border-hairline bg-rack transition-colors hover:border-ink-faint"
     >
       <span
         aria-hidden
-        className="condensed grid w-11 shrink-0 place-items-center bg-accent text-2xl font-extrabold text-on-accent sm:w-14 sm:text-3xl"
+        className="card-key condensed grid w-11 shrink-0 place-items-center bg-accent text-2xl font-extrabold text-on-accent sm:w-14 sm:text-3xl"
       >
         {index + 1}
       </span>
@@ -113,15 +132,27 @@ function FactCard({ card, index, playing }: { card: Card; index: number; playing
         </div>
       </div>
       {!card.pinned && (
-        <div
-          aria-hidden
-          className="countdown absolute right-0 bottom-0 left-11 h-0.5 origin-left bg-accent sm:left-14"
-          style={{
-            animationDuration: `${life}ms`,
-            animationDelay: `-${elapsed}ms`,
-            animationPlayState: playing ? "running" : "paused",
-          }}
-        />
+        <>
+          <div
+            aria-hidden
+            className="countdown absolute right-0 bottom-0 left-11 h-0.5 origin-left bg-accent sm:left-14"
+            style={{
+              animationDuration: `${life}ms`,
+              animationDelay: `-${elapsed}ms`,
+              animationPlayState: playing ? "running" : "paused",
+            }}
+          />
+          {/* Last quarter of its life: the card's edge flashes, so you know it is about to go. */}
+          <div
+            aria-hidden
+            className="countdown-warn pointer-events-none absolute inset-0 rounded-sm"
+            style={{
+              animationDuration: `${life}ms`,
+              animationDelay: `-${elapsed}ms`,
+              animationPlayState: playing ? "running" : "paused",
+            }}
+          />
+        </>
       )}
     </motion.li>
   );

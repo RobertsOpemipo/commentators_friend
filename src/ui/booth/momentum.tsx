@@ -21,6 +21,7 @@ export function Momentum() {
   const store = useConsole((s) => s.store);
   const t = useConsole((s) => s.t);
   const duration = useConsole((s) => s.duration);
+  const playing = useConsole((s) => s.playing);
   const series = useMemo(() => momentumSeries(store), [store]);
   const [hover, setHover] = useState<number | null>(null);
   const [home, away] = store.fixture.sides;
@@ -89,6 +90,15 @@ export function Momentum() {
             <line x1={x(hover)} x2={x(hover)} y1="0" y2={H} stroke="var(--ink-muted)" strokeWidth="1" />
           )}
         </svg>
+        {visible.length > 0 && (
+          // "Now": where the line is being drawn. Pulses while the replay runs.
+          <span
+            aria-hidden
+            data-live={playing || undefined}
+            className="momentum-now pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink"
+            style={{ left: `${(Math.min(t, duration) / duration) * 100}%`, top: `${(y(visible.at(-1)!.value) / H) * 100}%` }}
+          />
+        )}
         {hovered && hover !== null && hover <= t && (
           <div
             className="semi-condensed pointer-events-none absolute -top-7 rounded-sm border border-hairline bg-glass px-2 py-0.5 text-xs whitespace-nowrap text-ink"

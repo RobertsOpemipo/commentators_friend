@@ -32,7 +32,7 @@ export function Booth({ fixtureId }: { fixtureId: string }) {
     <ConsoleContext value={store}>
       <MotionConfig reducedMotion="user">
         <LayoutGroup>
-          <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-4 sm:px-6 sm:py-5">
+          <div className="booth-in mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-4 sm:px-6 sm:py-5">
             <Header />
             <div className="grid flex-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
               <main className="flex min-w-0 flex-col gap-3">
@@ -133,7 +133,7 @@ function Header() {
         <span className="flex items-center gap-2 rounded-sm border border-hairline px-3 py-1.5 text-xs text-ink-muted">
           <span
             aria-hidden
-            className={`size-2 rounded-full transition-colors ${playing ? "bg-accent shadow-[0_0_8px_var(--accent)]" : "bg-ink-faint"}`}
+            className={`tally relative size-2 rounded-full transition-colors ${playing ? "tally-on bg-accent shadow-[0_0_8px_var(--accent)]" : "bg-ink-faint"}`}
           />
           Replay with real data
         </span>
