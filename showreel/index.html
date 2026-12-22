@@ -62,13 +62,13 @@ function maskLine(parent, x, y, w, h, text, style = {}, cls = '') {
 }
 
 // A fact card exactly like the booth's: accent strip with the key, the line, a countdown along the bottom.
-function card(parent, x, y, { key, text, label, accent, w = 1060, h = 140 }) {
+function card(parent, x, y, { key, text, label, accent, w = 1060, h = 168, size = 54 }) {
   const root = rect(parent, x, y, w, h, { background: C.rack, border: `1px solid ${C.hair}`, borderRadius: '10px', overflow: 'hidden', transformOrigin: '0 50%' });
   const strip = rect(root, -1, -1, 130, h, { background: accent });
   mk(strip, { inset: 0, display: 'grid', placeItems: 'center', fontSize: '92px', fontWeight: 800, color: C.glass, lineHeight: 1 }, key, 'cond');
   const body = rect(root, 166, 0, w - 200, h, { display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '4px' });
-  if (label) mk(body, { position: 'static', fontSize: '24px', fontWeight: 600, color: accent }, label);
-  const line = mk(body, { position: 'static', fontSize: '42px', lineHeight: 1.12, fontWeight: 500, textWrap: 'balance' }, text);
+  if (label) mk(body, { position: 'static', fontSize: '28px', fontWeight: 600, color: accent }, label);
+  const line = mk(body, { position: 'static', fontSize: `${size}px`, lineHeight: 1.06, fontWeight: 500, textWrap: 'balance' }, text);
   const bar = rect(root, 129, h - 7, w - 129, 6, { background: accent, transformOrigin: '0 0' });
   return { root, strip, line, bar, x, y, w, h };
 }
@@ -152,7 +152,7 @@ F1.root.style.zIndex = 4;
 const GB = rect(stage, 0, 0, 1920, 1080);
 const hB = header(GB, 'Argentina v France', 'FIFA World Cup 2022, Final');
 const bugB = bug(GB, 160, 130, { home: 'ARG', away: 'FRA', score: ['2–2'], clock: ["81'"], accent: C.green });
-const SLOT = [300, 456, 612];
+const SLOT = [290, 472, 654];
 const cB = [
   card(GB, 160, SLOT[0], { key: '1', text: 'France were 2 goals down and are level.', accent: C.green }),
   card(GB, 160, SLOT[1], { key: '2', text: 'Golden Boot race: Mbappé 7, Messi 6.', label: 'Coming up', accent: C.green }),
@@ -170,10 +170,10 @@ const hW = header(GW, 'Argentina v France', 'FIFA World Cup 2022, Final');
 const bugW = bug(GW, 160, 130, { home: 'ARG', away: 'FRA', score: ['3–2', '3–3'], clock: ["108'", "118'"], accent: C.green, w: 820 });
 const cWdim = rect(GW, 0, 0, 1920, 1080);
 const cW = [
-  card(cWdim, 160, SLOT[0], { key: '1', text: 'Argentina lead 3–2.', accent: C.green, w: 820 }),
-  card(cWdim, 160, SLOT[1], { key: '2', text: 'Golden Boot race: Mbappé and Messi level on 7.', label: 'Coming up', accent: C.green, w: 820 }),
+  card(cWdim, 160, SLOT[0], { key: '1', text: 'Argentina lead 3–2.', accent: C.green, w: 860 }),
+  card(cWdim, 160, SLOT[1], { key: '2', text: 'Golden Boot race: Mbappé and Messi level on 7.', label: 'Coming up', accent: C.green, w: 860, h: 204, size: 50 }),
 ];
-const hat = card(GW, 160, SLOT[0], { key: '1', text: 'Hat-trick for Mbappé!', accent: C.green, w: 820 });
+const hat = card(GW, 160, SLOT[0], { key: '1', text: 'Hat-trick for Mbappé!', accent: C.green, w: 860 });
 const panel = rect(GW, 1040, 0, 880, 1080, { background: C.rack, borderLeft: `1px solid ${C.hair}` });
 mk(panel, { left: '56px', top: '44px', fontSize: '44px', fontWeight: 800 }, 'Spotting board', 'semi');
 const onWatch = mk(panel, { left: '56px', top: '128px', fontSize: '28px', fontWeight: 700 }, 'On watch (1)');
@@ -241,7 +241,7 @@ const url = maskLine(GE, 160, 846, 1700, 60, 'spotter-seven-vert.vercel.app', { 
 await loadFonts(['800 62px Archivo', '500 42px Archivo', '900 100px Archivo', '600 40px Archivo', '700 40px Archivo']);
 const sr = stage.getBoundingClientRect(), yr = document.getElementById('y1966').getBoundingClientRect();
 const ZX = (yr.left + yr.width / 2 - sr.left) * 1920 / sr.width, ZY = (yr.top + yr.height / 2 - sr.top) * 1080 / sr.height;
-const STRIP = { x: 160, y: SLOT[0], w: 130, h: 140 };
+const STRIP = { x: 160, y: SLOT[0], w: 130, h: 168 };
 
 const countdown = (c, t, t0, life) => { c.bar.style.transform = `scaleX(${clamp(1 - (t - t0) / life)})`; };
 
@@ -351,7 +351,7 @@ window.render = (t, frame = {}) => {
     const ko = whip(seg(t, T.field2 - 0.4, T.field2 + 0.2));
     if (ko > 0) {
       hat.root.style.zIndex = 5; hat.root.style.overflow = 'visible';
-      Object.assign(hat.strip.style, { left: P(lerp(-1, -161, ko)), top: P(lerp(-1, -SLOT[0] - 1, ko)), width: P(lerp(130, 1920, ko)), height: P(lerp(140, 1080, ko)) });
+      Object.assign(hat.strip.style, { left: P(lerp(-1, -161, ko)), top: P(lerp(-1, -SLOT[0] - 1, ko)), width: P(lerp(130, 1920, ko)), height: P(lerp(168, 1080, ko)) });
       hat.strip.style.background = mix(C.green, C.orange, ko);
       hat.strip.firstChild.style.opacity = 1 - ko * 3;
     } else {

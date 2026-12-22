@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spotter logo ideas</title>
+<meta name="claude:search" content="Four logo concepts for Spotter, a fact co-pilot for sports commentators. Each idea shows a large mark, a wordmark lockup, app icon and favicon sizes, and dark and light versions in a dark broadcast style with green, orange and red sport accents. A brand identity exploration sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0e12;--rack:#121820;--hair:#222b35;--ink:#e6eaee;--muted:#8a96a3;--g:#2bd46a;--o:#ff7a1a;--r:#ff3b47;--paper:#f2f3f5;--dark:#0a0e12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:40px;padding-bottom:8px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-stretch:72%;font-weight:850}
+header p{margin:0;color:var(--muted);max-width:64ch}
+.bars{display:flex;gap:8px;margin:22px 0 0}.bars i{height:6px;flex:1;border-radius:2px}
+.bars i:nth-child(1){background:var(--g)}.bars i:nth-child(2){background:var(--o)}.bars i:nth-child(3){background:var(--r)}
+main{display:grid;gap:20px;padding-top:28px;padding-bottom:60px;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}
+article{background:var(--rack);border:1px solid var(--hair);border-radius:12px;overflow:hidden;display:grid}
+.hero{display:grid;place-items:center;padding:44px 20px;min-height:300px;background:var(--dark)}
+.hero svg{width:min(180px,40vw);height:auto}
+.info{padding:22px 24px 26px;display:grid;gap:16px}
+h2{margin:0;font-size:30px;line-height:1.05;font-stretch:72%;font-weight:850;display:flex;gap:12px;align-items:baseline}
+h2 b{font-size:17px;color:var(--muted);font-weight:600;font-stretch:100%}
+.info p{margin:0;color:#c3cad2}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.lock{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:10px;flex:1 1 260px}
+.lock svg{width:56px;height:56px;flex:none}
+.word{font-weight:850;font-stretch:72%;font-size:52px;line-height:1;letter-spacing:-.5px}
+.lock.on-dark{background:var(--dark);color:var(--ink)}
+.lock.on-light{background:var(--paper);color:var(--dark)}
+.sizes{display:flex;gap:16px;align-items:flex-end}
+.sizes figure{margin:0;display:grid;gap:6px;justify-items:center;color:var(--muted);font-size:13px}
+.app{border-radius:22%;background:var(--dark);display:grid;place-items:center;border:1px solid var(--hair)}
+.app svg{width:64%;height:64%}
+.fav{width:32px;height:32px}
+.word svg.o{height:.74em;width:.74em;vertical-align:-.02em;margin:0 .01em}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Four logo ideas for Spotter</h1>
+  <p>Each idea is shown big, as a lockup with the wordmark on dark and light, and at real app-icon and browser-tab sizes. Tell me which one to take forward, or which parts to mix. The pick becomes the favicon, the app header mark and the showreel's end card.</p>
+  <div class="bars"><i></i><i></i><i></i></div>
+</header>
+<main id="ideas"></main>
+<footer>The type is Archivo (open font licence), the same family the app and showreel use. The colours are the app's sport accents: green for football, orange for basketball, red for UFC.</footer>
+<script>
+{
+  const ink = c => c === 'light' ? '#0a0e12' : '#e6eaee';
+  const G = '#2bd46a', O = '#ff7a1a', R = '#ff3b47';
+  const marks = {
+    // 1. Focus frame: viewfinder corners, the dot sits off-centre: the one thing worth saying.
+    focus: m => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 34V10h24M66 10h24v24M90 66v24H66M34 90H10V66" fill="none" stroke="${ink(m)}" stroke-width="9"/><circle cx="58" cy="44" r="14" fill="${G}"/></svg>`,
+    // 2. Scoreboard S: a seven-segment S, one segment per sport.
+    segment: m => `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(8 0) skewX(-8)"><rect x="26" y="8" width="50" height="13" rx="3" fill="${G}"/><rect x="13" y="24" width="13" height="18" rx="3" fill="${ink(m)}"/><rect x="26" y="44" width="50" height="13" rx="3" fill="${O}"/><rect x="76" y="60" width="13" height="18" rx="3" fill="${ink(m)}"/><rect x="26" y="80" width="50" height="13" rx="3" fill="${R}"/></g></svg>`,
+    // 3. The card: the app's fact card reduced to its parts, key strip and countdown bar.
+    card: m => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="9" y="22" width="82" height="56" rx="9" fill="none" stroke="${ink(m)}" stroke-width="6"/><path d="M15 22h17v56H15a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="${G}"/><rect x="41" y="37" width="38" height="8" rx="2" fill="${ink(m)}"/><rect x="41" y="51" width="24" height="8" rx="2" fill="${ink(m)}"/><rect x="32" y="66" width="36" height="6" fill="${G}"/></svg>`,
+    // 4. On-air o: the o of Spotter becomes a live ring with a red dot.
+    onair: m => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="${ink(m)}" stroke-width="13"/><circle cx="50" cy="50" r="15" fill="${R}"/></svg>`,
+  };
+  const oInline = m => marks.onair(m).replace('<svg ', '<svg class="o" ');
+  const ideas = [
+    { id: 'focus', name: 'Focus frame', tag: 'Symbol', why: 'A camera viewfinder with one dot inside it, placed off centre. It says what Spotter does: out of everything on screen, it finds the one thing worth saying. Very simple, so it survives at 16 px.', word: () => 'Spotter' },
+    { id: 'segment', name: 'Scoreboard S', tag: 'Letterform', why: 'An S built like a stadium scoreboard digit. Its three horizontal segments are the three sports, so the mark carries the whole colour system. It feels like broadcast without copying anyone.', word: () => 'Spotter' },
+    { id: 'card', name: 'The card', tag: 'From the product', why: 'The fact card from the booth, reduced to its parts: the key strip you press, two lines of text and the countdown bar. People who have used the app will recognise it straight away.', word: () => 'Spotter' },
+    { id: 'onair', name: 'On-air o', tag: 'Wordmark', why: 'The o in Spotter becomes a live ring with a red dot, like an on-air light. The name is the logo, and the ring alone works as the app icon. It nods to the mic feature too.', word: m => `Sp${oInline(m)}tter` },
+  ];
+  const lock = (i, m) => i.id === 'onair'
+    ? `<div class="lock on-${m}"><span class="word">${i.word(m)}</span></div>`
+    : `<div class="lock on-${m}">${marks[i.id](m)}<span class="word">${i.word(m)}</span></div>`;
+  document.getElementById('ideas').innerHTML = ideas.map((i, n) => `
+    <article>
+      <div class="hero">${marks[i.id]('dark')}</div>
+      <div class="info">
+        <h2>${n + 1}. ${i.name} <b>${i.tag}</b></h2>
+        <p>${i.why}</p>
+        <div class="row">${lock(i, 'dark')}${lock(i, 'light')}</div>
+        <div class="sizes">
+          <figure><div class="app" style="width:96px;height:96px">${marks[i.id]('dark')}</div><figcaption>App icon</figcaption></figure>
+          <figure><div class="app" style="width:48px;height:48px">${marks[i.id]('dark')}</div><figcaption>48 px</figcaption></figure>
+          <figure><div class="fav">${marks[i.id]('dark')}</div><figcaption>Tab, 32 px</figcaption></figure>
+          <figure><div style="width:16px;height:16px">${marks[i.id]('dark')}</div><figcaption>16 px</figcaption></figure>
+        </div>
+      </div>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>

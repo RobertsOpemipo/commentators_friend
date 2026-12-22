@@ -23,6 +23,9 @@ All PASS: decodes (1350 frames), 1920x1080, 30 fps, 45.000 s, frame count, audio
 - Not verified by me: how the music sounds. Loudness, peaks and the drop dip were measured; listening is the user's call.
 
 ## Worst three remaining issues
-1. The booth shots are text-dense for a 45 s reel; a viewer won't read every card on first watch.
+1. (Eased 2026-12-22 at the user's request: booth card text 42→54 px, cards 140→168 px tall; the 3-line Golden Boot card on the board shot is 50 px on a 204 px card. Re-exported, all checks pass.) The booth shots are still text-dense for a 45 s reel.
 2. (Fixed 2026-12-22 at the user's request: board names 32→44 px, positions 22→28 px, re-exported, all checks pass.)
 3. The wall of numbers has a few tokens touching each other.
+
+## User feedback
+- 2026-12-22: "I love the sound on the show reel. It's perfect." Keep score.mjs as it is.
