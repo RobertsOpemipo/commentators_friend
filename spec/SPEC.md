@@ -59,6 +59,7 @@ Rules: 60fps target, only transform/opacity animated, **`prefers-reduced-motion`
 
 - **Next.js (App Router, latest stable)**, TypeScript strict, React Server Components for landing, client components for the console.
 - **Tailwind CSS** + CSS variables for per-sport theming.
+- **daisyUI 5** (Tailwind plugin) as the component layer, with one custom theme, `spotter`, in `app/globals.css`. Use its components for all new UI (added 2026-12-23 at the owner's request).
 - **Motion** (`motion/react`, formerly Framer Motion) for UI animation and layout transitions. **GSAP** only if the landing hero needs timeline work Motion can't do (ask first).
 - **Zustand** for console state (one store, slices per module).
 - **Visx or Recharts** for the momentum chart (choose by the `dataviz` skill's guidance).

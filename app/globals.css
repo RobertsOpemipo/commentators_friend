@@ -1,6 +1,58 @@
 @import "tailwindcss";
 @import "../src/ui/theme.css";
 
+/*
+ * daisyUI is the component layer (see spec/DESIGN.md, "Components"). Built-in themes are off:
+ * the one theme below is Spotter's own palette, so daisyUI classes (btn, kbd, badge, tooltip,
+ * toggle, modal…) come out in the broadcast look. Accent follows the sport.
+ */
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "spotter";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0a0e12;   /* glass */
+  --color-base-200: #121820;   /* rack */
+  --color-base-300: #18202a;   /* rack-2 */
+  --color-base-content: #e6eaee;
+  --color-primary: #e6eaee;    /* ink: the main action is a light button on glass */
+  --color-primary-content: #0a0e12;
+  --color-secondary: #18202a;
+  --color-secondary-content: #e6eaee;
+  --color-accent: #e6eaee;     /* replaced by the sport accent below */
+  --color-accent-content: #0a0e12;
+  --color-neutral: #121820;
+  --color-neutral-content: #e6eaee;
+  --color-info: #338ced;
+  --color-info-content: #0a0e12;
+  --color-success: #2bd46a;
+  --color-success-content: #0a0e12;
+  --color-warning: #f5b83d;
+  --color-warning-content: #0a0e12;
+  --color-error: #eb6263;
+  --color-error-content: #0a0e12;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* daisyUI's accent is the sport's accent, wherever a sport is set (page or single card). */
+:root, [data-sport] {
+  --color-accent: var(--accent);
+}
+
 @theme inline {
   --color-glass: var(--glass);
   --color-rack: var(--rack);

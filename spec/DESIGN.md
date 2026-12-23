@@ -88,3 +88,13 @@ Presets live in `src/ui/motion.ts`; components never carry their own spring valu
 Reduced motion: `MotionConfig reducedMotion="user"` drops transforms and keeps fades; the countdown, odometer roll, flash, accent blend and watch pulse are switched off in CSS (the ring stays, still). Every state change still shows.
 
 Sounds (new card, milestone) are synthesised with Web Audio and **off by default**.
+
+## Components: daisyUI
+
+From 2026-12-23, **all new UI uses daisyUI 5 components** (owner's rule). Reach for a daisyUI class first (`btn`, `kbd`, `badge`, `tooltip`, `toggle`, `modal`, `dropdown`, `tabs`, `progress`, `alert`, `menu`, `card`…) and add Tailwind utilities on top only for layout and the broadcast details daisyUI doesn't cover.
+
+- **One theme, `spotter`**, defined in `app/globals.css`. Built-in themes are off. It maps daisyUI's names onto this palette: `base-100` glass, `base-200` rack, `base-300` rack-2, `base-content` ink, `primary` ink (the main action is a light button), `neutral` rack, `accent` the sport accent. Radii are 0.25 rem, depth and noise are off, so components are flat like the rest of the console.
+- **Accent follows the sport.** `--color-accent` is bound to `--accent` on `:root` and on any `[data-sport]` element, so `btn-accent`, `badge-accent`, `toggle-accent`, `progress-accent` and `tooltip-accent` take football green, basketball orange or UFC red, per page or per card.
+- **Status colours are not sport colours.** `success`, `warning`, `error`, `info` are for state (mic blocked, errors), never to mean a sport.
+- **Keep the house rules.** daisyUI doesn't change the type (Archivo, condensed for numbers), the score bug, motion presets, reduced motion or 44 px touch targets. `btn-outline` draws a full-ink border; prefer `btn-ghost` or a `border-hairline` utility where the design wants a quiet edge.
+- **Existing components** were built before this rule with Tailwind utilities. They keep working unchanged; move them to daisyUI when you touch them.
