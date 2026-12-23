@@ -181,7 +181,7 @@ export function KeyRows({ rows }: { rows: readonly { keys: readonly string[]; la
           <div key={k.label} data-lit={lit || undefined} className="key-row group grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-hairline py-4 first:pt-0">
             <dt className="flex gap-1.5">
               {k.keys.map((key) => (
-                <kbd key={key} data-down={down.has(key) || undefined} className="keycap semi-condensed min-w-8 rounded-sm border border-hairline bg-rack px-2 py-1 text-center text-sm font-bold">
+                <kbd key={key} data-down={down.has(key) || undefined} className="kbd keycap semi-condensed min-w-8 text-sm font-bold">
                   {key}
                 </kbd>
               ))}

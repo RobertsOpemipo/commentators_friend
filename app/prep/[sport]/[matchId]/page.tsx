@@ -29,12 +29,12 @@ export default async function PrepPage(props: PageProps<"/prep/[sport]/[matchId]
           <Wordmark />
         </Link>
         <nav className="flex items-center gap-2 text-sm">
-          <Link href="/booth" className="min-h-9 content-center rounded-sm px-3 text-ink-muted transition-colors hover:text-ink">
+          <Link href="/booth" className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink">
             Change match
           </Link>
           <Link
             href={`/booth/${fixture.sport}/${fixture.id}`}
-            className="min-h-9 content-center rounded-sm bg-accent px-4 font-semibold text-on-accent transition-opacity hover:opacity-90"
+            className="btn btn-accent btn-sm h-9 px-4 text-sm"
           >
             Open the booth
           </Link>

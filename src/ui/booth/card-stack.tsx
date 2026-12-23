@@ -177,8 +177,8 @@ function CardButton({
       aria-label={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className={`min-h-10 min-w-10 rounded-sm px-2.5 text-sm transition-colors hover:bg-rack-2 aria-pressed:bg-rack-2 aria-pressed:text-ink ${
-        primary ? "font-semibold text-ink" : "text-ink-muted hover:text-ink"
+      className={`btn btn-ghost btn-sm h-10 min-w-10 px-2.5 aria-pressed:btn-active aria-pressed:text-ink ${
+        primary ? "font-semibold text-ink" : "font-normal text-ink-muted hover:text-ink"
       }`}
     >
       {children}

@@ -47,7 +47,7 @@ export function Momentum() {
     p.value === 0 ? "Level" : `${p.value > 0 ? home.shortName : away.shortName} +${Math.abs(p.value).toFixed(decimals)}`;
 
   return (
-    <section aria-labelledby="momentum-h" className="rounded-sm border border-hairline bg-rack p-3">
+    <section aria-labelledby="momentum-h" className="card border border-hairline bg-base-200 p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 id="momentum-h" className="text-sm font-semibold text-ink">
           {series.label}
@@ -101,7 +101,7 @@ export function Momentum() {
         )}
         {hovered && hover !== null && hover <= t && (
           <div
-            className="semi-condensed pointer-events-none absolute -top-7 rounded-sm border border-hairline bg-glass px-2 py-0.5 text-xs whitespace-nowrap text-ink"
+            className="badge badge-sm semi-condensed pointer-events-none absolute -top-7 border-hairline bg-glass whitespace-nowrap text-ink"
             style={{ left: `${(Math.min(hover, duration) / duration) * 100}%`, transform: "translateX(-50%)" }}
           >
             {hovered.clock} · {format(hovered)}
@@ -111,18 +111,18 @@ export function Momentum() {
       <details className="mt-2 text-xs text-ink-muted">
         <summary className="cursor-pointer hover:text-ink">Show as table</summary>
         <div className="mt-2 max-h-40 overflow-auto">
-          <table className="semi-condensed w-full text-left">
+          <table className="table table-xs semi-condensed">
             <thead>
               <tr>
-                <th className="py-0.5 font-semibold">Clock</th>
-                <th className="py-0.5 font-semibold">Who is ahead</th>
+                <th className="font-semibold">Clock</th>
+                <th className="font-semibold">Who is ahead</th>
               </tr>
             </thead>
             <tbody>
               {visible.map((p, i) => (
                 <tr key={i}>
-                  <td className="py-0.5">{p.clock}</td>
-                  <td className="py-0.5 text-ink">{format(p)}</td>
+                  <td>{p.clock}</td>
+                  <td className="text-ink">{format(p)}</td>
                 </tr>
               ))}
             </tbody>

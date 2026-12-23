@@ -52,10 +52,10 @@ export default function Home() {
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
         <Wordmark />
         <nav className="flex items-center gap-1 text-sm">
-          <a href="#how" className="hidden min-h-9 content-center rounded-sm px-3 text-ink-muted transition-colors hover:text-ink sm:block">
+          <a href="#how" className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink hidden sm:inline-flex">
             How it works
           </a>
-          <Link href="/booth" className="min-h-9 content-center rounded-sm px-3 text-ink-muted transition-colors hover:text-ink">
+          <Link href="/booth" className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink">
             Matches
           </Link>
         </nav>
@@ -76,13 +76,13 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/booth"
-                className="min-h-11 content-center rounded-sm bg-ink px-5 font-semibold text-glass transition-opacity hover:opacity-90"
+                className="btn btn-primary h-11 px-5 text-base"
               >
                 Open the booth
               </Link>
               <Link
                 href="/prep/football/2022-wc-final"
-                className="min-h-11 content-center rounded-sm border border-hairline px-5 text-ink transition-colors hover:bg-rack"
+                className="btn btn-ghost h-11 border-hairline px-5 text-base font-normal hover:bg-base-200"
               >
                 See a spotting board
               </Link>
@@ -157,7 +157,7 @@ export default function Home() {
                 <li key={m.href} data-sport={m.sport}>
                   <SpotlightLink
                     href={m.href}
-                    className="group flex h-full items-stretch overflow-hidden rounded-sm border border-hairline bg-rack hover:bg-rack-2"
+                    className="card card-side group h-full overflow-hidden border border-hairline bg-base-200 hover:bg-base-300"
                   >
                     <span aria-hidden className="w-1.5 shrink-0 bg-accent transition-[width] duration-200 group-hover:w-2.5 motion-reduce:transition-none" />
                     <span className="flex flex-col px-5 py-4">
@@ -177,7 +177,7 @@ export default function Home() {
           <p className="max-w-2xl text-pretty">
             Match data: StatsBomb Open Data; NBA play-by-play via shufinskiy/nba_data; UFCStats via Greco1899/scrape_ufc_stats; plus curated public records. Replays of real matches, for demonstration. No team logos or broadcast branding.
           </p>
-          <a href="https://github.com/RobertsOpemipo/commentators_friend" className="shrink-0 underline-offset-4 hover:text-ink hover:underline">
+          <a href="https://github.com/RobertsOpemipo/commentators_friend" className="link link-hover shrink-0 hover:text-ink">
             Source on GitHub
           </a>
         </div>

@@ -38,7 +38,7 @@ export default function MatchPicker() {
           <li key={f.id} data-sport={f.sport} className="flex flex-col">
             <SpotlightLink
               href={`/booth/${f.sport}/${f.id}`}
-              className="group flex flex-1 min-h-64 flex-col overflow-hidden rounded-sm border border-hairline bg-rack p-5 pl-7 hover:border-ink-faint hover:bg-rack-2"
+              className="card group min-h-64 flex-1 overflow-hidden border border-hairline bg-base-200 p-5 pl-7 hover:border-ink-faint hover:bg-base-300"
             >
               <SportTexture sport={f.sport} />
               <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-accent transition-[width] duration-200 group-hover:w-2.5 motion-reduce:transition-none" />
@@ -52,7 +52,7 @@ export default function MatchPicker() {
             </SpotlightLink>
             <Link
               href={`/prep/${f.sport}/${f.id}`}
-              className="mt-1 min-h-10 content-center rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink"
+              className="btn btn-ghost btn-sm mt-1 h-10 text-sm justify-start px-3 font-normal text-ink-muted hover:text-ink"
             >
               Prep the spotting board
             </Link>

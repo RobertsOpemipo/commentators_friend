@@ -105,7 +105,7 @@ function Header() {
           onClick={toggleBoard}
           aria-pressed={board}
           aria-controls={board ? "spotting-board" : undefined}
-          className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+          className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink aria-pressed:text-ink"
         >
           Spotting board
         </button>
@@ -114,7 +114,7 @@ function Header() {
           onClick={toggleAiWording}
           aria-pressed={aiWording}
           title="Reword cards with AI. Numbers are checked; if a check fails, the original wording stays."
-          className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+          className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink aria-pressed:text-ink"
         >
           AI wording {aiWording ? "on" : "off"}
         </button>
@@ -122,18 +122,18 @@ function Header() {
           type="button"
           onClick={toggleSound}
           aria-pressed={sound}
-          className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+          className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink aria-pressed:text-ink"
         >
           Sounds {sound ? "on" : "off"}
         </button>
-        <Link href="/booth" className="min-h-9 content-center rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink">
+        <Link href="/booth" className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink">
           Change match
         </Link>
         {/* Tally light: lit while the replay runs, like a camera's on-air lamp. */}
-        <span className="flex items-center gap-2 rounded-sm border border-hairline px-3 py-1.5 text-xs text-ink-muted">
+        <span className="badge badge-outline h-8 gap-2 border-hairline px-3 text-xs text-ink-muted">
           <span
             aria-hidden
-            className={`tally relative size-2 rounded-full transition-colors ${playing ? "tally-on bg-accent shadow-[0_0_8px_var(--accent)]" : "bg-ink-faint"}`}
+            className={`status tally relative size-2 transition-colors ${playing ? "status-accent tally-on shadow-[0_0_8px_var(--accent)]" : "bg-ink-faint"}`}
           />
           Replay with real data
         </span>
@@ -178,16 +178,16 @@ function BoardPanel() {
             <div className="flex items-center gap-1">
               <Link
                 href={`/prep/${fixture.sport}/${fixture.id}`}
-                className="min-h-9 content-center rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink"
+                className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink"
               >
                 Prep page
               </Link>
               <button
                 type="button"
                 onClick={close}
-                className="min-h-9 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink"
+                className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink"
               >
-                Close <kbd className="semi-condensed ml-1 font-semibold text-ink">S</kbd>
+                Close <kbd className="kbd kbd-xs semi-condensed ml-1 font-semibold">S</kbd>
               </button>
             </div>
           </div>
@@ -230,7 +230,7 @@ function MicButton() {
           ? "The browser refused the microphone. Allow it in the site settings (the icon in the address bar), then press M."
           : "Listen as you commentate: cards you say move to the Said log, and topics you cover cool down. Speech is turned into text by your browser."
       }
-      className="flex min-h-9 items-center gap-2 rounded-sm px-3 text-sm text-ink-muted transition-colors hover:text-ink aria-pressed:text-ink"
+      className="btn btn-ghost btn-sm h-9 px-3 text-sm font-normal text-ink-muted hover:text-ink gap-2 aria-pressed:text-ink"
     >
       <span
         aria-hidden
@@ -330,7 +330,7 @@ function Footer() {
       <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Keyboard shortcuts">
         {[...SHORTCUTS, { keys: "⌘K", label: "Search" }].map((s) => (
           <li key={s.keys}>
-            <kbd className="semi-condensed font-semibold text-ink">{s.keys}</kbd> {s.label}
+            <kbd className="kbd kbd-xs semi-condensed font-semibold">{s.keys}</kbd> {s.label}
           </li>
         ))}
       </ul>

@@ -37,10 +37,10 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="flex min-h-9 items-center gap-2 rounded-sm border border-hairline px-3 text-sm text-ink-muted transition-colors hover:border-ink-faint hover:text-ink"
+        className="btn btn-sm h-9 gap-2 text-sm border-hairline bg-transparent px-3 font-normal text-ink-muted hover:border-ink-faint hover:text-ink"
       >
         Search
-        <kbd className="semi-condensed hidden rounded-[2px] bg-rack-2 px-1.5 text-xs text-ink sm:inline">⌘K</kbd>
+        <kbd className="kbd kbd-xs semi-condensed hidden sm:inline-flex">⌘K</kbd>
       </button>
       <AnimatePresence>{open && <Palette onClose={() => setOpen(false)} />}</AnimatePresence>
     </>
@@ -137,7 +137,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         initial="initial"
         animate="enter"
         exit="exit"
-        className="w-full max-w-lg overflow-hidden rounded-sm border border-hairline bg-rack shadow-2xl shadow-black/50"
+        className="card w-full max-w-lg overflow-hidden border border-hairline bg-base-200 shadow-2xl shadow-black/50"
       >
         <input
           ref={input}
@@ -152,7 +152,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           aria-expanded="true"
           aria-controls={listId}
           aria-activedescendant={results[current] ? `${listId}-${results[current].id}` : undefined}
-          className="w-full border-b border-hairline bg-transparent px-4 py-3.5 text-base text-ink placeholder:text-ink-muted focus:outline-none"
+          className="input input-ghost h-12 w-full rounded-none border-0 border-b border-hairline px-4 text-base text-ink placeholder:text-ink-muted focus:outline-none"
         />
         <ul id={listId} role="listbox" aria-label="Commands" className="max-h-[50vh] overflow-auto py-1">
           {results.map((c, i) => (

@@ -72,7 +72,7 @@ export function SpottingBoard({ fixtureId, watch, mode }: Props) {
               onChange={(e) => setMatch(e.target.value)}
               rows={5}
               placeholder="Angles, stats you want to land, names to double-check…"
-              className="w-full rounded-sm border border-hairline bg-rack p-3 text-sm placeholder:text-ink-muted focus:border-accent focus:outline-none"
+              className="textarea w-full border-hairline bg-base-200 p-3 text-sm placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
             <p className="mt-1 text-xs text-ink-muted">Saved in this browser as you type. Nothing is uploaded.</p>
           </>
@@ -133,7 +133,7 @@ function SideColumn({ side, groups, watch, notes, onNote }: SideProps) {
     : [[null, [...side.starters, ...side.bench]]];
 
   return (
-    <section aria-labelledby={headId} className="rounded-sm border border-hairline bg-rack p-4">
+    <section aria-labelledby={headId} className="card border border-hairline bg-base-200 p-4">
       <h2 id={headId} className="flex items-baseline justify-between gap-3">
         <span className={`semi-condensed text-2xl font-extrabold ${sideWatch ? "watch-text" : ""}`}>{side.name}</span>
         <span aria-hidden className="condensed text-sm font-semibold text-ink-muted">{side.shortName}</span>
@@ -209,7 +209,7 @@ function PlayerRow({ p, watch, note, onNote, named }: RowProps) {
                 type="button"
                 onClick={() => sayRespelling(p.pronunciation!)}
                 aria-label={`Hear ${p.name}: ${p.pronunciation}`}
-                className="grid size-7 place-items-center rounded-sm text-ink-muted transition-colors hover:bg-rack-2 hover:text-ink"
+                className="btn btn-ghost btn-square btn-xs size-7 text-ink-muted hover:text-ink"
               >
                 <SpeakerIcon />
               </button>
@@ -237,7 +237,7 @@ function PlayerRow({ p, watch, note, onNote, named }: RowProps) {
             onChange={(e) => onNote(p.id, e.target.value)}
             aria-label={`Your note on ${p.name}`}
             placeholder="Add a note"
-            className="mt-0.5 w-full rounded-sm border border-transparent bg-transparent px-1.5 py-1 -ml-1.5 text-sm placeholder:text-ink-muted hover:border-hairline focus:border-accent focus:outline-none"
+            className="input input-ghost input-sm -ml-1.5 mt-0.5 w-full px-1.5 text-sm placeholder:text-ink-muted hover:border-hairline focus:border-accent focus:outline-none"
           />
         ) : note ? (
           <p className="mt-1 text-sm text-ink-muted italic">{note}</p>

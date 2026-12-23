@@ -105,7 +105,7 @@ export function ReelPlayer({ frames }: { frames: ReelFrame[] }) {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="min-h-9 shrink-0 rounded-sm border border-hairline px-3 text-sm text-ink-muted transition-colors hover:text-ink"
+            className="btn btn-sm h-9 shrink-0 text-sm border-hairline bg-transparent px-3 font-normal text-ink-muted hover:text-ink"
           >
             {paused ? "Play demo" : "Pause demo"}
           </button>

@@ -23,18 +23,18 @@ export function Controls() {
   const fresh = useConsole((s) => s.t === 0 && !s.playing);
 
   return (
-    <div className="sticky bottom-2 z-10 flex flex-col gap-3 rounded-sm border border-hairline bg-rack p-3 shadow-lg shadow-black/40 sm:flex-row sm:items-center lg:static lg:shadow-none">
+    <div className="card sticky bottom-2 z-10 flex flex-col gap-3 border border-hairline bg-base-200 p-3 shadow-lg shadow-black/40 sm:flex-row sm:items-center lg:static lg:shadow-none">
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={toggle}
           aria-label={playing ? "Pause replay" : "Play replay"}
           data-invite={fresh || undefined}
-          className="play-btn semi-condensed relative min-h-11 min-w-24 rounded-sm bg-ink px-4 text-base font-bold text-glass transition-[background-color,transform] hover:bg-white active:scale-95"
+          className="play-btn btn btn-primary semi-condensed relative h-11 min-w-24 px-4 text-base font-bold"
         >
           {playing ? "Pause" : "Play"}
         </button>
-        <div role="group" aria-label="Replay speed" className="flex gap-0.5">
+        <div role="group" aria-label="Replay speed" className="join">
           {SPEEDS.map((s) => (
             <button
               key={s}
@@ -42,7 +42,7 @@ export function Controls() {
               onClick={() => setSpeed(s)}
               aria-label={`${s}× speed`}
               aria-pressed={speed === s}
-              className="semi-condensed min-h-11 min-w-11 rounded-sm px-2 text-sm font-semibold text-ink-muted transition-colors hover:bg-rack-2 hover:text-ink aria-pressed:bg-rack-2 aria-pressed:text-ink aria-pressed:shadow-[inset_0_-2px_0_var(--accent)]"
+              className="btn btn-ghost join-item semi-condensed h-11 min-w-11 px-2 text-sm font-semibold text-ink-muted hover:text-ink aria-pressed:btn-active aria-pressed:text-ink aria-pressed:shadow-[inset_0_-2px_0_var(--accent)]"
             >
               {s}×
             </button>
